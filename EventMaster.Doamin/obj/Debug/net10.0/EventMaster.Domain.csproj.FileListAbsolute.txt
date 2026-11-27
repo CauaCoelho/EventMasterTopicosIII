@@ -1,0 +1,12 @@
+C:\Users\caua.cm\Documents\Github\Tópicos III\EventMaster\EventMaster.Doamin\bin\Debug\net10.0\EventMaster.Domain.deps.json
+C:\Users\caua.cm\Documents\Github\Tópicos III\EventMaster\EventMaster.Doamin\bin\Debug\net10.0\EventMaster.Domain.dll
+C:\Users\caua.cm\Documents\Github\Tópicos III\EventMaster\EventMaster.Doamin\bin\Debug\net10.0\EventMaster.Domain.pdb
+C:\Users\caua.cm\Documents\Github\Tópicos III\EventMaster\EventMaster.Doamin\obj\Debug\net10.0\EventMaster.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\caua.cm\Documents\Github\Tópicos III\EventMaster\EventMaster.Doamin\obj\Debug\net10.0\EventMaster.Domain.AssemblyInfoInputs.cache
+C:\Users\caua.cm\Documents\Github\Tópicos III\EventMaster\EventMaster.Doamin\obj\Debug\net10.0\EventMaster.Domain.AssemblyInfo.cs
+C:\Users\caua.cm\Documents\Github\Tópicos III\EventMaster\EventMaster.Doamin\obj\Debug\net10.0\EventMaster.Domain.csproj.CoreCompileInputs.cache
+C:\Users\caua.cm\Documents\Github\Tópicos III\EventMaster\EventMaster.Doamin\obj\Debug\net10.0\EventMaster.Domain.dll
+C:\Users\caua.cm\Documents\Github\Tópicos III\EventMaster\EventMaster.Doamin\obj\Debug\net10.0\refint\EventMaster.Domain.dll
+C:\Users\caua.cm\Documents\Github\Tópicos III\EventMaster\EventMaster.Doamin\obj\Debug\net10.0\EventMaster.Domain.pdb
+C:\Users\caua.cm\Documents\Github\Tópicos III\EventMaster\EventMaster.Doamin\obj\Debug\net10.0\ref\EventMaster.Domain.dll
+C:\Users\caua.cm\Documents\Github\Tópicos III\EventMaster\EventMaster.Doamin\obj\Debug\net10.0\EventMas.7CED015D.Up2Date

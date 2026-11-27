@@ -1,0 +1,17 @@
+C:\Users\caua.cm\Documents\Github\Tópicos III\EventMaster\EventMaster.Data\bin\Debug\net10.0\EventMaster.Data.deps.json
+C:\Users\caua.cm\Documents\Github\Tópicos III\EventMaster\EventMaster.Data\bin\Debug\net10.0\EventMaster.Data.runtimeconfig.json
+C:\Users\caua.cm\Documents\Github\Tópicos III\EventMaster\EventMaster.Data\bin\Debug\net10.0\EventMaster.Data.dll
+C:\Users\caua.cm\Documents\Github\Tópicos III\EventMaster\EventMaster.Data\bin\Debug\net10.0\EventMaster.Data.pdb
+C:\Users\caua.cm\Documents\Github\Tópicos III\EventMaster\EventMaster.Data\bin\Debug\net10.0\EventMaster.Domain.dll
+C:\Users\caua.cm\Documents\Github\Tópicos III\EventMaster\EventMaster.Data\bin\Debug\net10.0\EventMaster.Domain.pdb
+C:\Users\caua.cm\Documents\Github\Tópicos III\EventMaster\EventMaster.Data\obj\Debug\net10.0\EventMaster.Data.csproj.AssemblyReference.cache
+C:\Users\caua.cm\Documents\Github\Tópicos III\EventMaster\EventMaster.Data\obj\Debug\net10.0\EventMaster.Data.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\caua.cm\Documents\Github\Tópicos III\EventMaster\EventMaster.Data\obj\Debug\net10.0\EventMaster.Data.AssemblyInfoInputs.cache
+C:\Users\caua.cm\Documents\Github\Tópicos III\EventMaster\EventMaster.Data\obj\Debug\net10.0\EventMaster.Data.AssemblyInfo.cs
+C:\Users\caua.cm\Documents\Github\Tópicos III\EventMaster\EventMaster.Data\obj\Debug\net10.0\EventMaster.Data.csproj.CoreCompileInputs.cache
+C:\Users\caua.cm\Documents\Github\Tópicos III\EventMaster\EventMaster.Data\obj\Debug\net10.0\EventMas.4458FEA5.Up2Date
+C:\Users\caua.cm\Documents\Github\Tópicos III\EventMaster\EventMaster.Data\obj\Debug\net10.0\EventMaster.Data.dll
+C:\Users\caua.cm\Documents\Github\Tópicos III\EventMaster\EventMaster.Data\obj\Debug\net10.0\refint\EventMaster.Data.dll
+C:\Users\caua.cm\Documents\Github\Tópicos III\EventMaster\EventMaster.Data\obj\Debug\net10.0\EventMaster.Data.pdb
+C:\Users\caua.cm\Documents\Github\Tópicos III\EventMaster\EventMaster.Data\obj\Debug\net10.0\EventMaster.Data.genruntimeconfig.cache
+C:\Users\caua.cm\Documents\Github\Tópicos III\EventMaster\EventMaster.Data\obj\Debug\net10.0\ref\EventMaster.Data.dll

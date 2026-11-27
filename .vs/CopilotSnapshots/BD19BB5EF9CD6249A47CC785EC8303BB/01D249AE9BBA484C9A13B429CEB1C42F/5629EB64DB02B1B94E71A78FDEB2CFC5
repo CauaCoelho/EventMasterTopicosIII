@@ -1,0 +1,81 @@
+﻿using System.ComponentModel.DataAnnotations;
+using EventMaster.Domain.Enums;
+
+namespace EventMaster.Domain.Entities
+{
+    internal class Evento
+    {
+        //Construtor utilizado pelo Entity Framework
+        private Evento() { }
+
+        //private set obriga que a propriedade só possa ser alterada dentro da própria classe, garantindo encapsulamento e integridade dos dados.
+        public int Id { get; private set; }
+
+        [Required(ErrorMessage = "O nome do evento é obrigatório.")]
+        [StringLength(120, MinimumLength = 3)]
+        public string Nome { get; private set; } = string.Empty;
+
+        [StringLength(2000)]
+        public string Descricao { get; private set; } = string.Empty;
+
+        [Required]
+        public DateTime DataInicio { get; private set; }
+
+        [Required]
+        public DateTime DataFim { get; private set; }
+
+        [Range(1, 100000)]
+        public int Capacidade { get; private set; }
+
+        public StatusEvento Status { get; private set; }
+
+        public static Evento Criar (
+            string nome,
+            string descricao,
+            DateTime dataInicio,
+            DateTime dataFim,
+            int capacidade)
+        {
+            Validar(nome, dataInicio, dataFim, capacidade);
+            return new Evento
+            {
+                Nome = nome.Trim(),
+                Descricao = descricao?.Trim() ?? string.Empty,
+                DataInicio = dataInicio,
+                DataFim = dataFim,
+                Capacidade = capacidade,
+                Status = StatusEvento.Rascunho
+            };
+            
+        }
+        public void Atualizar(
+            string nome,
+            string descricao,
+            DateTime dataInicio,
+            DateTime dataFim,
+            int capacidade)
+        {
+            Validar(nome, dataInicio, dataFim, capacidade);
+            Nome = nome.Trim();
+            Descricao = descricao?.Trim() ?? string.Empty;
+            DataInicio = dataInicio;
+            DataFim = dataFim;
+            Capacidade = capacidade;
+        }
+
+        private static void Validar(string nome, DateTime dataInicio, DateTime dataFim, int capacidade)
+        {
+            if (string.IsNullOrWhiteSpace(nome))
+                throw new ArgumentException("O nome do evento é obrigatório.", nameof(nome));
+
+            if (nome.Trim().Length < 3 || nome.Trim().Length > 120)
+                throw new ArgumentException("O nome do evento deve ter entre 3 e 120 caracteres.", nameof(nome));
+
+            if (dataInicio >= dataFim)
+                throw new ArgumentException("A data de início deve ser anterior à data de fim.", nameof(dataInicio));
+
+            if (capacidade < 1 || capacidade > 100000)
+                throw new ArgumentOutOfRangeException(nameof(capacidade), "A capacidade deve estar entre 1 e 100.000.");
+        }
+    }
+}
