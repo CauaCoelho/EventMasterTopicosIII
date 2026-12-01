@@ -30,18 +30,7 @@ public class Organizador
         string email,
         string? telefone)
     {
-        if (string.IsNullOrWhiteSpace(nome) ||
-            nome.Trim().Length < 3)
-        {
-            throw new ArgumentException(
-                "O nome deve possuir pelo menos 3 caracteres.");
-        }
-
-        if (string.IsNullOrWhiteSpace(email) ||
-            !new EmailAddressAttribute().IsValid(email))
-        {
-            throw new ArgumentException("E-mail inválido.");
-        }
+        Validar(nome, email);
 
         return new Organizador
         {
@@ -56,20 +45,27 @@ public class Organizador
         string email,
         string? telefone)
     {
+        Validar(nome, email);
+
+        Nome = nome.Trim();
+        Email = email.Trim().ToLowerInvariant();
+        Telefone = telefone?.Trim();
+    }
+
+    private static void Validar(string nome, string email)
+    {
         if (string.IsNullOrWhiteSpace(nome) ||
             nome.Trim().Length < 3)
         {
-            throw new ArgumentException("Nome inválido.");
+            throw new ArgumentException(
+                "O nome deve possuir pelo menos 3 caracteres.",
+                nameof(nome));
         }
 
         if (string.IsNullOrWhiteSpace(email) ||
             !new EmailAddressAttribute().IsValid(email))
         {
-            throw new ArgumentException("E-mail inválido.");
+            throw new ArgumentException("E-mail inválido.", nameof(email));
         }
-
-        Nome = nome.Trim();
-        Email = email.Trim().ToLowerInvariant();
-        Telefone = telefone?.Trim();
     }
 }

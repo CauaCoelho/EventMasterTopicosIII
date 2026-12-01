@@ -57,6 +57,72 @@ public class LocalEvento
         string cep,
         int capacidade)
     {
+        Validar(
+            nome,
+            logradouro,
+            numero,
+            bairro,
+            cidade,
+            estado,
+            cep,
+            capacidade);
+
+        return new LocalEvento
+        {
+            Nome = nome.Trim(),
+            Logradouro = logradouro.Trim(),
+            Numero = numero.Trim(),
+            Complemento = complemento?.Trim(),
+            Bairro = bairro.Trim(),
+            Cidade = cidade.Trim(),
+            Estado = estado.Trim().ToUpperInvariant(),
+            CEP = cep.Trim(),
+            Capacidade = capacidade
+        };
+    }
+
+    public void Atualizar(
+        string nome,
+        string logradouro,
+        string numero,
+        string? complemento,
+        string bairro,
+        string cidade,
+        string estado,
+        string cep,
+        int capacidade)
+    {
+        Validar(
+            nome,
+            logradouro,
+            numero,
+            bairro,
+            cidade,
+            estado,
+            cep,
+            capacidade);
+
+        Nome = nome.Trim();
+        Logradouro = logradouro.Trim();
+        Numero = numero.Trim();
+        Complemento = complemento?.Trim();
+        Bairro = bairro.Trim();
+        Cidade = cidade.Trim();
+        Estado = estado.Trim().ToUpperInvariant();
+        CEP = cep.Trim();
+        Capacidade = capacidade;
+    }
+
+    private static void Validar(
+        string nome,
+        string logradouro,
+        string numero,
+        string bairro,
+        string cidade,
+        string estado,
+        string cep,
+        int capacidade)
+    {
         if (string.IsNullOrWhiteSpace(nome) ||
             string.IsNullOrWhiteSpace(logradouro) ||
             string.IsNullOrWhiteSpace(numero) ||
@@ -74,18 +140,5 @@ public class LocalEvento
 
         if (capacidade < 1 || capacidade > 100000)
             throw new ArgumentException("Capacidade inválida.");
-
-        return new LocalEvento
-        {
-            Nome = nome.Trim(),
-            Logradouro = logradouro.Trim(),
-            Numero = numero.Trim(),
-            Complemento = complemento?.Trim(),
-            Bairro = bairro.Trim(),
-            Cidade = cidade.Trim(),
-            Estado = estado.Trim().ToUpperInvariant(),
-            CEP = cep.Trim(),
-            Capacidade = capacidade
-        };
     }
 }

@@ -1,5 +1,84 @@
 [
   {
+    "ContainingType": "EventMaster.Web.Controllers.CategoriasEventoController",
+    "Method": "Listar",
+    "RelativePath": "api/CategoriasEvento",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "EventMaster.Web.Controllers.CategoriasEventoController",
+    "Method": "Criar",
+    "RelativePath": "api/CategoriasEvento",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "EventMaster.Web.DTOs.CategoriaEventoCreateDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "EventMaster.Web.Controllers.CategoriasEventoController",
+    "Method": "ObterPorId",
+    "RelativePath": "api/CategoriasEvento/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "EventMaster.Web.Controllers.CategoriasEventoController",
+    "Method": "Atualizar",
+    "RelativePath": "api/CategoriasEvento/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "EventMaster.Web.DTOs.CategoriaEventoUpdateDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "EventMaster.Web.Controllers.CategoriasEventoController",
+    "Method": "Excluir",
+    "RelativePath": "api/CategoriasEvento/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "EventMaster.Web.Controllers.EventosController",
     "Method": "Listar",
     "RelativePath": "api/Eventos",
@@ -164,6 +243,164 @@
         "StatusCode": 404
       }
     ]
+  },
+  {
+    "ContainingType": "EventMaster.Web.Controllers.LocaisEventoController",
+    "Method": "Listar",
+    "RelativePath": "api/LocaisEvento",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "EventMaster.Web.Controllers.LocaisEventoController",
+    "Method": "Criar",
+    "RelativePath": "api/LocaisEvento",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "EventMaster.Web.DTOs.LocalEventoCreateDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "EventMaster.Web.Controllers.LocaisEventoController",
+    "Method": "ObterPorId",
+    "RelativePath": "api/LocaisEvento/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "EventMaster.Web.Controllers.LocaisEventoController",
+    "Method": "Atualizar",
+    "RelativePath": "api/LocaisEvento/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "EventMaster.Web.DTOs.LocalEventoUpdateDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "EventMaster.Web.Controllers.LocaisEventoController",
+    "Method": "Excluir",
+    "RelativePath": "api/LocaisEvento/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "EventMaster.Web.Controllers.OrganizadoresController",
+    "Method": "Listar",
+    "RelativePath": "api/Organizadores",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "EventMaster.Web.Controllers.OrganizadoresController",
+    "Method": "Criar",
+    "RelativePath": "api/Organizadores",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "EventMaster.Web.DTOs.OrganizadorCreateDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "EventMaster.Web.Controllers.OrganizadoresController",
+    "Method": "ObterPorId",
+    "RelativePath": "api/Organizadores/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "EventMaster.Web.Controllers.OrganizadoresController",
+    "Method": "Atualizar",
+    "RelativePath": "api/Organizadores/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "EventMaster.Web.DTOs.OrganizadorUpdateDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "EventMaster.Web.Controllers.OrganizadoresController",
+    "Method": "Excluir",
+    "RelativePath": "api/Organizadores/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
   },
   {
     "ContainingType": "EventMaster.Web.Controllers.TesteController",

@@ -72,7 +72,8 @@ namespace EventMaster.Web.Controllers
                 var erroRelacionamentos = await ValidarRelacionamentosAsync(
                     dto.OrganizadorId,
                     dto.LocalEventoId,
-                    dto.CategoriaEventoId);
+                    dto.CategoriaEventoId,
+                    dto.Capacidade);
 
                 if (erroRelacionamentos != null)
                     return BadRequest(new { mensagem = erroRelacionamentos });
@@ -129,7 +130,8 @@ namespace EventMaster.Web.Controllers
                 var erroRelacionamentos = await ValidarRelacionamentosAsync(
                     dto.OrganizadorId,
                     dto.LocalEventoId,
-                    dto.CategoriaEventoId);
+                    dto.CategoriaEventoId,
+                    dto.Capacidade);
 
                 if (erroRelacionamentos != null)
                     return BadRequest(new { mensagem = erroRelacionamentos });
@@ -195,18 +197,36 @@ namespace EventMaster.Web.Controllers
         }
 
         private async Task<string?> ValidarRelacionamentosAsync(
-            int organizadorId,
-            int localEventoId,
-            int categoriaEventoId)
+    int organizadorId,
+    int localEventoId,
+    int categoriaEventoId,
+    int capacidadeEvento)
         {
-            if (!await _context.Organizadores.AnyAsync(o => o.Id == organizadorId))
+            if (!await _context.Organizadores
+                .AnyAsync(o => o.Id == organizadorId))
+            {
                 return $"Organizador com ID {organizadorId} não encontrado.";
+            }
 
-            if (!await _context.LocaisEvento.AnyAsync(l => l.Id == localEventoId))
+            var local = await _context.LocaisEvento
+                .FirstOrDefaultAsync(l => l.Id == localEventoId);
+
+            if (local == null)
+            {
                 return $"Local de evento com ID {localEventoId} não encontrado.";
+            }
 
-            if (!await _context.CategoriasEvento.AnyAsync(c => c.Id == categoriaEventoId))
+            if (!await _context.CategoriasEvento
+                .AnyAsync(c => c.Id == categoriaEventoId))
+            {
                 return $"Categoria de evento com ID {categoriaEventoId} não encontrada.";
+            }
+
+            if (capacidadeEvento > local.Capacidade)
+            {
+                return $"A capacidade do evento ({capacidadeEvento}) " +
+                       $"excede a capacidade do local ({local.Capacidade}).";
+            }
 
             return null;
         }

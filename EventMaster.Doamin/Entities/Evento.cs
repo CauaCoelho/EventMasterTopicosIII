@@ -39,7 +39,7 @@ namespace EventMaster.Domain.Entities
         public LocalEvento LocalEvento { get; private set; } = null!;
         public CategoriaEvento CategoriaEvento { get; private set; } = null!;
 
-        public static Evento Criar (
+        public static Evento Criar(
             string nome,
             string descricao,
             DateTime dataInicio,
@@ -49,7 +49,14 @@ namespace EventMaster.Domain.Entities
             int localEventoId,
             int categoriaEventoId)
         {
-            Validar(nome, dataInicio, dataFim, capacidade);
+            Validar(
+                nome,
+                dataInicio,
+                dataFim,
+                capacidade,
+                organizadorId,
+                localEventoId,
+                categoriaEventoId); ;
             return new Evento
             {
                 Nome = nome.Trim(),
@@ -62,7 +69,7 @@ namespace EventMaster.Domain.Entities
                 CategoriaEventoId = categoriaEventoId,
                 Status = StatusEvento.Rascunho
             };
-            
+
         }
         public void Atualizar(
             string nome,
@@ -74,7 +81,14 @@ namespace EventMaster.Domain.Entities
             int localEventoId,
             int categoriaEventoId)
         {
-            Validar(nome, dataInicio, dataFim, capacidade);
+            Validar(
+              nome,
+              dataInicio,
+              dataFim,
+              capacidade,
+              organizadorId,
+              localEventoId,
+              categoriaEventoId); ;
             Nome = nome.Trim();
             Descricao = descricao?.Trim() ?? string.Empty;
             DataInicio = dataInicio;
@@ -85,19 +99,47 @@ namespace EventMaster.Domain.Entities
             CategoriaEventoId = categoriaEventoId;
         }
 
-        private static void Validar(string nome, DateTime dataInicio, DateTime dataFim, int capacidade)
+
+        private static void Validar(
+            string nome,
+            DateTime dataInicio,
+            DateTime dataFim,
+            int capacidade,
+            int organizadorId,
+            int localEventoId,
+            int categoriaEventoId)
         {
             if (string.IsNullOrWhiteSpace(nome))
-                throw new ArgumentException("O nome do evento é obrigatório.", nameof(nome));
+                throw new ArgumentException(
+                    "O nome do evento é obrigatório.", nameof(nome));
 
             if (nome.Trim().Length < 3 || nome.Trim().Length > 120)
-                throw new ArgumentException("O nome do evento deve ter entre 3 e 120 caracteres.", nameof(nome));
+                throw new ArgumentException(
+                    "O nome do evento deve ter entre 3 e 120 caracteres.",
+                    nameof(nome));
 
             if (dataInicio >= dataFim)
-                throw new ArgumentException("A data de início deve ser anterior à data de fim.", nameof(dataInicio));
+                throw new ArgumentException(
+                    "A data de início deve ser anterior à data de fim.",
+                    nameof(dataInicio));
 
             if (capacidade < 1 || capacidade > 100000)
-                throw new ArgumentOutOfRangeException(nameof(capacidade), "A capacidade deve estar entre 1 e 100.000.");
+                throw new ArgumentOutOfRangeException(
+                    nameof(capacidade),
+                    "A capacidade deve estar entre 1 e 100.000.");
+
+            if (organizadorId <= 0)
+                throw new ArgumentException(
+                    "Selecione um organizador válido.", nameof(organizadorId));
+
+            if (localEventoId <= 0)
+                throw new ArgumentException(
+                    "Selecione um local válido.", nameof(localEventoId));
+
+            if (categoriaEventoId <= 0)
+                throw new ArgumentException(
+                    "Selecione uma categoria válida.", nameof(categoriaEventoId));
         }
+
     }
 }
