@@ -32,6 +32,9 @@ namespace EventMaster.Web.Controllers
                     DataInicio = e.DataInicio,
                     DataFim = e.DataFim,
                     Capacidade = e.Capacidade,
+                     OrganizadorId = e.OrganizadorId,
+                     LocalEventoId = e.LocalEventoId,
+                     CategoriaEventoId = e.CategoriaEventoId,
                     Status = e.Status
                 })
                 .ToListAsync();
@@ -66,12 +69,23 @@ namespace EventMaster.Web.Controllers
         {
             try
             {
+                var erroRelacionamentos = await ValidarRelacionamentosAsync(
+                    dto.OrganizadorId,
+                    dto.LocalEventoId,
+                    dto.CategoriaEventoId);
+
+                if (erroRelacionamentos != null)
+                    return BadRequest(new { mensagem = erroRelacionamentos });
+
                 var evento = Evento.Criar(
                     dto.Nome,
                     dto.Descricao,
                     dto.DataInicio,
                     dto.DataFim,
-                    dto.Capacidade
+                    dto.Capacidade,
+                    dto.OrganizadorId,
+                    dto.LocalEventoId,
+                    dto.CategoriaEventoId
                 );
 
                 _context.Eventos.Add(evento);
@@ -112,12 +126,23 @@ namespace EventMaster.Web.Controllers
 
             try
             {
+                var erroRelacionamentos = await ValidarRelacionamentosAsync(
+                    dto.OrganizadorId,
+                    dto.LocalEventoId,
+                    dto.CategoriaEventoId);
+
+                if (erroRelacionamentos != null)
+                    return BadRequest(new { mensagem = erroRelacionamentos });
+
                 evento.Atualizar(
                     dto.Nome,
                     dto.Descricao,
                     dto.DataInicio,
                     dto.DataFim,
-                    dto.Capacidade
+                    dto.Capacidade,
+                    dto.OrganizadorId,
+                    dto.LocalEventoId,
+                    dto.CategoriaEventoId
                 );
 
                 await _context.SaveChangesAsync();
@@ -162,8 +187,28 @@ namespace EventMaster.Web.Controllers
                 DataInicio = evento.DataInicio,
                 DataFim = evento.DataFim,
                 Capacidade = evento.Capacidade,
+                OrganizadorId = evento.OrganizadorId,
+                LocalEventoId = evento.LocalEventoId,
+                CategoriaEventoId = evento.CategoriaEventoId,
                 Status = evento.Status
             };
+        }
+
+        private async Task<string?> ValidarRelacionamentosAsync(
+            int organizadorId,
+            int localEventoId,
+            int categoriaEventoId)
+        {
+            if (!await _context.Organizadores.AnyAsync(o => o.Id == organizadorId))
+                return $"Organizador com ID {organizadorId} não encontrado.";
+
+            if (!await _context.LocaisEvento.AnyAsync(l => l.Id == localEventoId))
+                return $"Local de evento com ID {localEventoId} não encontrado.";
+
+            if (!await _context.CategoriasEvento.AnyAsync(c => c.Id == categoriaEventoId))
+                return $"Categoria de evento com ID {categoriaEventoId} não encontrada.";
+
+            return null;
         }
     }
 }

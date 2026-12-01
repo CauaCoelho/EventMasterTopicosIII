@@ -29,12 +29,25 @@ namespace EventMaster.Domain.Entities
 
         public StatusEvento Status { get; private set; }
 
+        // Chaves estrangeiras
+        public int OrganizadorId { get; private set; }
+        public int LocalEventoId { get; private set; }
+        public int CategoriaEventoId { get; private set; }
+
+        // Propriedades de navegação
+        public Organizador Organizador { get; private set; } = null!;
+        public LocalEvento LocalEvento { get; private set; } = null!;
+        public CategoriaEvento CategoriaEvento { get; private set; } = null!;
+
         public static Evento Criar (
             string nome,
             string descricao,
             DateTime dataInicio,
             DateTime dataFim,
-            int capacidade)
+            int capacidade,
+            int organizadorId,
+            int localEventoId,
+            int categoriaEventoId)
         {
             Validar(nome, dataInicio, dataFim, capacidade);
             return new Evento
@@ -44,6 +57,9 @@ namespace EventMaster.Domain.Entities
                 DataInicio = dataInicio,
                 DataFim = dataFim,
                 Capacidade = capacidade,
+                OrganizadorId = organizadorId,
+                LocalEventoId = localEventoId,
+                CategoriaEventoId = categoriaEventoId,
                 Status = StatusEvento.Rascunho
             };
             
@@ -53,7 +69,10 @@ namespace EventMaster.Domain.Entities
             string descricao,
             DateTime dataInicio,
             DateTime dataFim,
-            int capacidade)
+            int capacidade,
+            int organizadorId,
+            int localEventoId,
+            int categoriaEventoId)
         {
             Validar(nome, dataInicio, dataFim, capacidade);
             Nome = nome.Trim();
@@ -61,6 +80,9 @@ namespace EventMaster.Domain.Entities
             DataInicio = dataInicio;
             DataFim = dataFim;
             Capacidade = capacidade;
+            OrganizadorId = organizadorId;
+            LocalEventoId = localEventoId;
+            CategoriaEventoId = categoriaEventoId;
         }
 
         private static void Validar(string nome, DateTime dataInicio, DateTime dataFim, int capacidade)

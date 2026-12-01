@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("EventMaster.Data")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2661a13a680bbf84ec72ba5d7d4673bbbfd62d2a")]
 [assembly: System.Reflection.AssemblyProductAttribute("EventMaster.Data")]
 [assembly: System.Reflection.AssemblyTitleAttribute("EventMaster.Data")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "okBtDnYiIIs=",
+  "dgSpecHash": "ZrXud5rZG0w=",
   "success": true,
-  "projectFilePath": "C:\\Users\\caua.cm\\Documents\\Github\\Tópicos III\\EventMaster\\EventMaster.Data\\EventMaster.Data.csproj",
+  "projectFilePath": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Data\\EventMaster.Data.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\caua.cm\\.nuget\\packages\\azure.core\\1.47.1\\azure.core.1.47.1.nupkg.sha512",
     "C:\\Users\\caua.cm\\.nuget\\packages\\azure.identity\\1.14.2\\azure.identity.1.14.2.nupkg.sha512",

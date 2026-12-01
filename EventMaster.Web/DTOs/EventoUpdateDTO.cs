@@ -19,5 +19,14 @@ namespace EventMaster.Web.DTOs
 
         [Range(1, 100000)]
         public int Capacidade { get; set; }
+
+        [Range(1, int.MaxValue)]
+        public int OrganizadorId { get; set; }
+
+        [Range(1, int.MaxValue)]
+        public int LocalEventoId { get; set; }
+
+        [Range(1, int.MaxValue)]
+        public int CategoriaEventoId { get; set; }
     }
 }

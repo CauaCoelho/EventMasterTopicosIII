@@ -16,6 +16,12 @@ namespace EventMaster.Web.DTOs
 
         public int Capacidade { get; set; }
 
+        public int OrganizadorId { get; set; }
+
+        public int LocalEventoId { get; set; }
+
+        public int CategoriaEventoId { get; set; }
+
         public StatusEvento Status { get; set; }
     }
 }

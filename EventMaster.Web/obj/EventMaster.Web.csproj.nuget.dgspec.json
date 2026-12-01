@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\caua.cm\\Documents\\Github\\Tópicos III\\EventMaster\\EventMaster.Web\\EventMaster.Web.csproj": {}
+    "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Web\\EventMaster.Web.csproj": {}
   },
   "projects": {
-    "C:\\Users\\caua.cm\\Documents\\Github\\Tópicos III\\EventMaster\\EventMaster.Data\\EventMaster.Data.csproj": {
+    "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Data\\EventMaster.Data.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\caua.cm\\Documents\\Github\\Tópicos III\\EventMaster\\EventMaster.Data\\EventMaster.Data.csproj",
+        "projectUniqueName": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Data\\EventMaster.Data.csproj",
         "projectName": "EventMaster.Data",
-        "projectPath": "C:\\Users\\caua.cm\\Documents\\Github\\Tópicos III\\EventMaster\\EventMaster.Data\\EventMaster.Data.csproj",
+        "projectPath": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Data\\EventMaster.Data.csproj",
         "packagesPath": "C:\\Users\\caua.cm\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\caua.cm\\Documents\\Github\\Tópicos III\\EventMaster\\EventMaster.Data\\obj\\",
+        "outputPath": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Data\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -33,8 +33,8 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "C:\\Users\\caua.cm\\Documents\\Github\\Tópicos III\\EventMaster\\EventMaster.Doamin\\EventMaster.Domain.csproj": {
-                "projectPath": "C:\\Users\\caua.cm\\Documents\\Github\\Tópicos III\\EventMaster\\EventMaster.Doamin\\EventMaster.Domain.csproj"
+              "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Doamin\\EventMaster.Domain.csproj": {
+                "projectPath": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Doamin\\EventMaster.Domain.csproj"
               }
             }
           }
@@ -371,14 +371,14 @@
         }
       }
     },
-    "C:\\Users\\caua.cm\\Documents\\Github\\Tópicos III\\EventMaster\\EventMaster.Doamin\\EventMaster.Domain.csproj": {
+    "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Doamin\\EventMaster.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\caua.cm\\Documents\\Github\\Tópicos III\\EventMaster\\EventMaster.Doamin\\EventMaster.Domain.csproj",
+        "projectUniqueName": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Doamin\\EventMaster.Domain.csproj",
         "projectName": "EventMaster.Domain",
-        "projectPath": "C:\\Users\\caua.cm\\Documents\\Github\\Tópicos III\\EventMaster\\EventMaster.Doamin\\EventMaster.Domain.csproj",
+        "projectPath": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Doamin\\EventMaster.Domain.csproj",
         "packagesPath": "C:\\Users\\caua.cm\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\caua.cm\\Documents\\Github\\Tópicos III\\EventMaster\\EventMaster.Doamin\\obj\\",
+        "outputPath": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Doamin\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -712,14 +712,14 @@
         }
       }
     },
-    "C:\\Users\\caua.cm\\Documents\\Github\\Tópicos III\\EventMaster\\EventMaster.Web\\EventMaster.Web.csproj": {
+    "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Web\\EventMaster.Web.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\caua.cm\\Documents\\Github\\Tópicos III\\EventMaster\\EventMaster.Web\\EventMaster.Web.csproj",
+        "projectUniqueName": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Web\\EventMaster.Web.csproj",
         "projectName": "EventMaster.Web",
-        "projectPath": "C:\\Users\\caua.cm\\Documents\\Github\\Tópicos III\\EventMaster\\EventMaster.Web\\EventMaster.Web.csproj",
+        "projectPath": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Web\\EventMaster.Web.csproj",
         "packagesPath": "C:\\Users\\caua.cm\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\caua.cm\\Documents\\Github\\Tópicos III\\EventMaster\\EventMaster.Web\\obj\\",
+        "outputPath": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Web\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -741,11 +741,11 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "C:\\Users\\caua.cm\\Documents\\Github\\Tópicos III\\EventMaster\\EventMaster.Data\\EventMaster.Data.csproj": {
-                "projectPath": "C:\\Users\\caua.cm\\Documents\\Github\\Tópicos III\\EventMaster\\EventMaster.Data\\EventMaster.Data.csproj"
+              "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Data\\EventMaster.Data.csproj": {
+                "projectPath": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Data\\EventMaster.Data.csproj"
               },
-              "C:\\Users\\caua.cm\\Documents\\Github\\Tópicos III\\EventMaster\\EventMaster.Doamin\\EventMaster.Domain.csproj": {
-                "projectPath": "C:\\Users\\caua.cm\\Documents\\Github\\Tópicos III\\EventMaster\\EventMaster.Doamin\\EventMaster.Domain.csproj"
+              "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Doamin\\EventMaster.Domain.csproj": {
+                "projectPath": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Doamin\\EventMaster.Domain.csproj"
               }
             }
           }
