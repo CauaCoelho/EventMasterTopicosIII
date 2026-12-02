@@ -1,4 +1,4 @@
-﻿namespace EventMaster.Web.DTOs
+﻿namespace EventMaster.Web.DTOs.CategoriaEvento
 {
     public class CategoriaEventoResponseDTO
     {

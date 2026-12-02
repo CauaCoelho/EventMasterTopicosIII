@@ -15,11 +15,22 @@ public class EventMasterDbContext : DbContext
     public DbSet<Organizador> Organizadores => Set<Organizador>();
     public DbSet<LocalEvento> LocaisEvento => Set<LocalEvento>();
     public DbSet<CategoriaEvento> CategoriasEvento => Set<CategoriaEvento>();
-
+    public DbSet<Palestrante> Palestrantes => Set<Palestrante>();
+    public DbSet<EventoPalestrante> EventoPalestrantes
+    => Set<EventoPalestrante>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+
+        // Map each entity explicitly to the table names used by migrations.
+        modelBuilder.Entity<Evento>().ToTable("Eventos");
+        modelBuilder.Entity<Organizador>().ToTable("Organizadores");
+        modelBuilder.Entity<LocalEvento>().ToTable("LocaisEvento");
+        modelBuilder.Entity<CategoriaEvento>().ToTable("CategoriasEvento");
+        modelBuilder.Entity<Palestrante>().ToTable("Palestrantes");
+        modelBuilder.Entity<EventoPalestrante>()
+            .ToTable("EventoPalestrante");
 
         modelBuilder.Entity<Evento>()
             .HasOne(e => e.Organizador)
@@ -45,6 +56,22 @@ public class EventMasterDbContext : DbContext
 
         modelBuilder.Entity<Organizador>()
             .HasIndex(o => o.Email)
+            .IsUnique();
+
+        modelBuilder.Entity<EventoPalestrante>()
+            .HasOne(ep => ep.Evento)
+            .WithMany(e => e.EventoPalestrante)
+            .HasForeignKey(ep => ep.EventoId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<EventoPalestrante>()
+            .HasOne(ep => ep.Palestrante)
+            .WithMany(p => p.EventoPalestrante)
+            .HasForeignKey(ep => ep.PalestranteId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<EventoPalestrante>()
+            .HasIndex(ep => new { ep.EventoId, ep.PalestranteId })
             .IsUnique();
     }
 

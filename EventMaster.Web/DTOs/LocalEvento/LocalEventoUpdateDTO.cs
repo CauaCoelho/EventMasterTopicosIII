@@ -1,8 +1,8 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace EventMaster.Web.DTOs
+namespace EventMaster.Web.DTOs.LocalEvento
 {
-    public class LocalEventoCreateDTO
+    public class LocalEventoUpdateDTO
     {
         [Required]
         [StringLength(120, MinimumLength = 3)]

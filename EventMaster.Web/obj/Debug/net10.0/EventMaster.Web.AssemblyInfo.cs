@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("EventMaster.Web")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+50274abe21dcbf2e18a40641d9d3bec625650525")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+32d207e34ec9347bffd74e16fe45844f9517852f")]
 [assembly: System.Reflection.AssemblyProductAttribute("EventMaster.Web")]
 [assembly: System.Reflection.AssemblyTitleAttribute("EventMaster.Web")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -1,8 +1,8 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace EventMaster.Web.DTOs
+namespace EventMaster.Web.DTOs.Palestrante
 {
-    public class OrganizadorCreateDTO
+    public class PalestranteUpdateDTO
     {
         [Required]
         [StringLength(120, MinimumLength = 3)]
@@ -13,8 +13,8 @@ namespace EventMaster.Web.DTOs
         [StringLength(150)]
         public string Email { get; set; } = string.Empty;
 
-        [Phone]
-        [StringLength(20)]
-        public string Telefone { get; set; } = string.Empty;
+        [Required]
+        [StringLength(120)]
+        public string Especialidade { get; set; } = string.Empty;
     }
 }

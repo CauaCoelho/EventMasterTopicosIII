@@ -1,7 +1,7 @@
 ﻿
 using EventMaster.Data.Context;
 using EventMaster.Domain.Entities;
-using EventMaster.Web.DTOs;
+using EventMaster.Web.DTOs.Organizador;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 

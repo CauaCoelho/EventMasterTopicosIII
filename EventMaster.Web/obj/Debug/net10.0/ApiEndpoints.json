@@ -19,7 +19,7 @@
     "Parameters": [
       {
         "Name": "dto",
-        "Type": "EventMaster.Web.DTOs.CategoriaEventoCreateDTO",
+        "Type": "EventMaster.Web.DTOs.CategoriaEvento.CategoriaEventoCreateDTO",
         "IsRequired": true
       }
     ],
@@ -56,7 +56,7 @@
       },
       {
         "Name": "dto",
-        "Type": "EventMaster.Web.DTOs.CategoriaEventoUpdateDTO",
+        "Type": "EventMaster.Web.DTOs.CategoriaEvento.CategoriaEventoUpdateDTO",
         "IsRequired": true
       }
     ],
@@ -79,6 +79,115 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "EventMaster.Web.Controllers.EventoPalestrantesController",
+    "Method": "Listar",
+    "RelativePath": "api/EventoPalestrantes",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[EventMaster.Web.DTOs.EventoPalestrante.EventoPalestranteResponseDTO, EventMaster.Web, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "EventMaster.Web.Controllers.EventoPalestrantesController",
+    "Method": "Criar",
+    "RelativePath": "api/EventoPalestrantes",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "EventMaster.Web.DTOs.EventoPalestrante.EventoPalestranteCreateDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "EventMaster.Web.DTOs.EventoPalestrante.EventoPalestranteResponseDTO",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "EventMaster.Web.Controllers.EventoPalestrantesController",
+    "Method": "BuscarPorId",
+    "RelativePath": "api/EventoPalestrantes/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "EventMaster.Web.DTOs.EventoPalestrante.EventoPalestranteResponseDTO",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "EventMaster.Web.Controllers.EventoPalestrantesController",
+    "Method": "Atualizar",
+    "RelativePath": "api/EventoPalestrantes/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "EventMaster.Web.DTOs.EventoPalestrante.EventoPalestranteUpdateDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "EventMaster.Web.Controllers.EventoPalestrantesController",
+    "Method": "Excluir",
+    "RelativePath": "api/EventoPalestrantes/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "EventMaster.Web.Controllers.EventosController",
     "Method": "Listar",
     "RelativePath": "api/Eventos",
@@ -88,7 +197,7 @@
     "Parameters": [],
     "ReturnTypes": [
       {
-        "Type": "System.Collections.Generic.IEnumerable\u00601[[EventMaster.Web.DTOs.EventoResponseDTO, EventMaster.Web, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[EventMaster.Web.DTOs.Evento.EventoResponseDTO, EventMaster.Web, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -108,13 +217,13 @@
     "Parameters": [
       {
         "Name": "dto",
-        "Type": "EventMaster.Web.DTOs.EventoCreateDTO",
+        "Type": "EventMaster.Web.DTOs.Evento.EventoCreateDTO",
         "IsRequired": true
       }
     ],
     "ReturnTypes": [
       {
-        "Type": "EventMaster.Web.DTOs.EventoResponseDTO",
+        "Type": "EventMaster.Web.DTOs.Evento.EventoResponseDTO",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -149,7 +258,7 @@
     ],
     "ReturnTypes": [
       {
-        "Type": "EventMaster.Web.DTOs.EventoResponseDTO",
+        "Type": "EventMaster.Web.DTOs.Evento.EventoResponseDTO",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -183,7 +292,7 @@
       },
       {
         "Name": "dto",
-        "Type": "EventMaster.Web.DTOs.EventoUpdateDTO",
+        "Type": "EventMaster.Web.DTOs.Evento.EventoUpdateDTO",
         "IsRequired": true
       }
     ],
@@ -264,7 +373,7 @@
     "Parameters": [
       {
         "Name": "dto",
-        "Type": "EventMaster.Web.DTOs.LocalEventoCreateDTO",
+        "Type": "EventMaster.Web.DTOs.LocalEvento.LocalEventoCreateDTO",
         "IsRequired": true
       }
     ],
@@ -301,7 +410,7 @@
       },
       {
         "Name": "dto",
-        "Type": "EventMaster.Web.DTOs.LocalEventoUpdateDTO",
+        "Type": "EventMaster.Web.DTOs.LocalEvento.LocalEventoUpdateDTO",
         "IsRequired": true
       }
     ],
@@ -343,7 +452,7 @@
     "Parameters": [
       {
         "Name": "dto",
-        "Type": "EventMaster.Web.DTOs.OrganizadorCreateDTO",
+        "Type": "EventMaster.Web.DTOs.Organizador.OrganizadorCreateDTO",
         "IsRequired": true
       }
     ],
@@ -380,7 +489,7 @@
       },
       {
         "Name": "dto",
-        "Type": "EventMaster.Web.DTOs.OrganizadorUpdateDTO",
+        "Type": "EventMaster.Web.DTOs.Organizador.OrganizadorUpdateDTO",
         "IsRequired": true
       }
     ],
@@ -390,6 +499,85 @@
     "ContainingType": "EventMaster.Web.Controllers.OrganizadoresController",
     "Method": "Excluir",
     "RelativePath": "api/Organizadores/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "EventMaster.Web.Controllers.PalestrantesController",
+    "Method": "Listar",
+    "RelativePath": "api/Palestrantes",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "EventMaster.Web.Controllers.PalestrantesController",
+    "Method": "Criar",
+    "RelativePath": "api/Palestrantes",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "EventMaster.Web.DTOs.Palestrante.PalestranteCreateDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "EventMaster.Web.Controllers.PalestrantesController",
+    "Method": "ObterPorId",
+    "RelativePath": "api/Palestrantes/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "EventMaster.Web.Controllers.PalestrantesController",
+    "Method": "Atualizar",
+    "RelativePath": "api/Palestrantes/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "EventMaster.Web.DTOs.Palestrante.PalestranteUpdateDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "EventMaster.Web.Controllers.PalestrantesController",
+    "Method": "Excluir",
+    "RelativePath": "api/Palestrantes/{id}",
     "HttpMethod": "DELETE",
     "IsController": true,
     "Order": 0,

@@ -38,6 +38,8 @@ namespace EventMaster.Domain.Entities
         public Organizador Organizador { get; private set; } = null!;
         public LocalEvento LocalEvento { get; private set; } = null!;
         public CategoriaEvento CategoriaEvento { get; private set; } = null!;
+        public ICollection<EventoPalestrante> EventoPalestrante
+        { get; private set; } = new List<EventoPalestrante>();
 
         public static Evento Criar(
             string nome,

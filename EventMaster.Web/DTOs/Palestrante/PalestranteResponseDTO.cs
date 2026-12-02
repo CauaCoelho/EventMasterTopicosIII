@@ -1,6 +1,6 @@
-﻿namespace EventMaster.Web.DTOs
+﻿namespace EventMaster.Web.DTOs.Palestrante
 {
-    public class OrganizadorResponseDTO
+    public class PalestranteResponseDTO
     {
         public int Id { get; set; }
 
@@ -8,6 +8,6 @@
 
         public string Email { get; set; } = string.Empty;
 
-        public string Telefone { get; set; } = string.Empty;
+        public string Especialidade { get; set; } = string.Empty;
     }
 }

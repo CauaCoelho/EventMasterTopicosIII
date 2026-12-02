@@ -1,6 +1,6 @@
 ﻿using EventMaster.Domain.Enums;
 
-namespace EventMaster.Web.DTOs
+namespace EventMaster.Web.DTOs.Evento
 {
     public class EventoResponseDTO
     {

@@ -1,8 +1,8 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace EventMaster.Web.DTOs
+namespace EventMaster.Web.DTOs.Evento
 {
-    public class EventoUpdateDTO
+    public class EventoCreateDTO
     {
         [Required]
         [StringLength(120, MinimumLength = 3)]
@@ -17,7 +17,7 @@ namespace EventMaster.Web.DTOs
         [Required]
         public DateTime DataFim { get; set; }
 
-        [Range(1, 100000)]
+        [Range(1,100000)]
         public int Capacidade { get; set; }
 
         [Range(1, int.MaxValue)]
