@@ -3,6 +3,10 @@
   "WorkspaceRootPath": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{78B46EA9-1B3F-B8B5-F7BB-75A42B847031}|EventMaster.Doamin\\EventMaster.Domain.csproj|c:\\users\\caua.cm\\documents\\github\\eventmastertopicosiii\\eventmaster.doamin\\entities\\evento.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{78B46EA9-1B3F-B8B5-F7BB-75A42B847031}|EventMaster.Doamin\\EventMaster.Domain.csproj|solutionrelative:eventmaster.doamin\\entities\\evento.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{AE27E73B-47FB-7BA7-7B7D-4CB0901BDD17}|EventMaster.Web\\EventMaster.Web.csproj|c:\\users\\caua.cm\\documents\\github\\eventmastertopicosiii\\eventmaster.web\\controllers\\eventopalestrantescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{AE27E73B-47FB-7BA7-7B7D-4CB0901BDD17}|EventMaster.Web\\EventMaster.Web.csproj|solutionrelative:eventmaster.web\\controllers\\eventopalestrantescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -123,10 +127,6 @@
       "RelativeMoniker": "D:0:0:{78B46EA9-1B3F-B8B5-F7BB-75A42B847031}|EventMaster.Doamin\\EventMaster.Domain.csproj|solutionrelative:eventmaster.doamin\\entities\\localevento.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{78B46EA9-1B3F-B8B5-F7BB-75A42B847031}|EventMaster.Doamin\\EventMaster.Domain.csproj|c:\\users\\caua.cm\\documents\\github\\eventmastertopicosiii\\eventmaster.doamin\\entities\\evento.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{78B46EA9-1B3F-B8B5-F7BB-75A42B847031}|EventMaster.Doamin\\EventMaster.Domain.csproj|solutionrelative:eventmaster.doamin\\entities\\evento.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{AE27E73B-47FB-7BA7-7B7D-4CB0901BDD17}|EventMaster.Web\\EventMaster.Web.csproj|c:\\users\\caua.cm\\documents\\github\\eventmastertopicosiii\\eventmaster.web\\controllers\\locaiseventocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{AE27E73B-47FB-7BA7-7B7D-4CB0901BDD17}|EventMaster.Web\\EventMaster.Web.csproj|solutionrelative:eventmaster.web\\controllers\\locaiseventocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -178,7 +178,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 7,
+          "SelectedChildIndex": 8,
           "Children": [
             {
               "$type": "Bookmark",
@@ -198,20 +198,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "CategoriaEventoResponseDTO.cs",
-              "DocumentMoniker": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Web\\DTOs\\CategoriaEvento\\CategoriaEventoResponseDTO.cs",
-              "RelativeDocumentMoniker": "EventMaster.Web\\DTOs\\CategoriaEvento\\CategoriaEventoResponseDTO.cs",
-              "ToolTip": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Web\\DTOs\\CategoriaEvento\\CategoriaEventoResponseDTO.cs",
-              "RelativeToolTip": "EventMaster.Web\\DTOs\\CategoriaEvento\\CategoriaEventoResponseDTO.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAA9AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-01T19:24:45.222Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "CategoriaEventoCreateDTO.cs",
               "DocumentMoniker": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Web\\DTOs\\CategoriaEvento\\CategoriaEventoCreateDTO.cs",
               "RelativeDocumentMoniker": "EventMaster.Web\\DTOs\\CategoriaEvento\\CategoriaEventoCreateDTO.cs",
@@ -224,7 +211,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "CategoriasEventoController.cs",
               "DocumentMoniker": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Web\\Controllers\\CategoriasEventoController.cs",
               "RelativeDocumentMoniker": "EventMaster.Web\\Controllers\\CategoriasEventoController.cs",
@@ -237,20 +224,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "EventoPalestrantesController.cs",
               "DocumentMoniker": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Web\\Controllers\\EventoPalestrantesController.cs",
               "RelativeDocumentMoniker": "EventMaster.Web\\Controllers\\EventoPalestrantesController.cs",
               "ToolTip": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Web\\Controllers\\EventoPalestrantesController.cs",
               "RelativeToolTip": "EventMaster.Web\\Controllers\\EventoPalestrantesController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAsAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAA/AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-02T18:56:35.059Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "EventMasterDbContext.cs",
               "DocumentMoniker": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Data\\Context\\EventMasterDbContext.cs",
               "RelativeDocumentMoniker": "EventMaster.Data\\Context\\EventMasterDbContext.cs",
@@ -263,7 +250,33 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 0,
+              "Title": "Evento.cs",
+              "DocumentMoniker": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Doamin\\Entities\\Evento.cs",
+              "RelativeDocumentMoniker": "EventMaster.Doamin\\Entities\\Evento.cs",
+              "ToolTip": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Doamin\\Entities\\Evento.cs",
+              "RelativeToolTip": "EventMaster.Doamin\\Entities\\Evento.cs",
+              "ViewState": "AgIAABwAAAAAAAAAAAAlwFgAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-27T16:40:36.074Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "CategoriaEventoResponseDTO.cs",
+              "DocumentMoniker": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Web\\DTOs\\CategoriaEvento\\CategoriaEventoResponseDTO.cs",
+              "RelativeDocumentMoniker": "EventMaster.Web\\DTOs\\CategoriaEvento\\CategoriaEventoResponseDTO.cs",
+              "ToolTip": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Web\\DTOs\\CategoriaEvento\\CategoriaEventoResponseDTO.cs",
+              "RelativeToolTip": "EventMaster.Web\\DTOs\\CategoriaEvento\\CategoriaEventoResponseDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAA9AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T19:24:45.222Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
               "Title": "CategoriaEventoUpdateDTO.cs",
               "DocumentMoniker": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Web\\DTOs\\CategoriaEvento\\CategoriaEventoUpdateDTO.cs",
               "RelativeDocumentMoniker": "EventMaster.Web\\DTOs\\CategoriaEvento\\CategoriaEventoUpdateDTO.cs",
@@ -276,7 +289,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 7,
               "Title": "EventoCreateDTO.cs",
               "DocumentMoniker": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Web\\DTOs\\Evento\\EventoCreateDTO.cs",
               "RelativeDocumentMoniker": "EventMaster.Web\\DTOs\\Evento\\EventoCreateDTO.cs",
@@ -289,7 +302,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 8,
               "Title": "EventoResponseDTO.cs",
               "DocumentMoniker": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Web\\DTOs\\Evento\\EventoResponseDTO.cs",
               "RelativeDocumentMoniker": "EventMaster.Web\\DTOs\\Evento\\EventoResponseDTO.cs",
@@ -302,7 +315,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 9,
               "Title": "EventoUpdateDTO.cs",
               "DocumentMoniker": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Web\\DTOs\\Evento\\EventoUpdateDTO.cs",
               "RelativeDocumentMoniker": "EventMaster.Web\\DTOs\\Evento\\EventoUpdateDTO.cs",
@@ -315,7 +328,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 10,
               "Title": "EventoPalestranteCreateDTO.cs",
               "DocumentMoniker": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Web\\DTOs\\EventoPalestrante\\EventoPalestranteCreateDTO.cs",
               "RelativeDocumentMoniker": "EventMaster.Web\\DTOs\\EventoPalestrante\\EventoPalestranteCreateDTO.cs",
@@ -328,7 +341,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 11,
               "Title": "EventoPalestranteResponseDTO.cs",
               "DocumentMoniker": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Web\\DTOs\\EventoPalestrante\\EventoPalestranteResponseDTO.cs",
               "RelativeDocumentMoniker": "EventMaster.Web\\DTOs\\EventoPalestrante\\EventoPalestranteResponseDTO.cs",
@@ -341,7 +354,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 12,
               "Title": "EventoPalestranteUpdateDTO.cs",
               "DocumentMoniker": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Web\\DTOs\\EventoPalestrante\\EventoPalestranteUpdateDTO.cs",
               "RelativeDocumentMoniker": "EventMaster.Web\\DTOs\\EventoPalestrante\\EventoPalestranteUpdateDTO.cs",
@@ -354,7 +367,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 13,
               "Title": "LocalEventoCreateDTO.cs",
               "DocumentMoniker": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Web\\DTOs\\LocalEvento\\LocalEventoCreateDTO.cs",
               "RelativeDocumentMoniker": "EventMaster.Web\\DTOs\\LocalEvento\\LocalEventoCreateDTO.cs",
@@ -367,7 +380,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 14,
               "Title": "LocalEventoResponseDTO.cs",
               "DocumentMoniker": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Web\\DTOs\\LocalEvento\\LocalEventoResponseDTO.cs",
               "RelativeDocumentMoniker": "EventMaster.Web\\DTOs\\LocalEvento\\LocalEventoResponseDTO.cs",
@@ -380,7 +393,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 15,
               "Title": "LocalEventoUpdateDTO.cs",
               "DocumentMoniker": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Web\\DTOs\\LocalEvento\\LocalEventoUpdateDTO.cs",
               "RelativeDocumentMoniker": "EventMaster.Web\\DTOs\\LocalEvento\\LocalEventoUpdateDTO.cs",
@@ -393,7 +406,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 16,
               "Title": "OrganizadorCreateDTO.cs",
               "DocumentMoniker": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Web\\DTOs\\Organizador\\OrganizadorCreateDTO.cs",
               "RelativeDocumentMoniker": "EventMaster.Web\\DTOs\\Organizador\\OrganizadorCreateDTO.cs",
@@ -406,7 +419,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 17,
               "Title": "OrganizadorResponseDTO.cs",
               "DocumentMoniker": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Web\\DTOs\\Organizador\\OrganizadorResponseDTO.cs",
               "RelativeDocumentMoniker": "EventMaster.Web\\DTOs\\Organizador\\OrganizadorResponseDTO.cs",
@@ -419,7 +432,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 18,
               "Title": "OrganizadorUpdateDTO.cs",
               "DocumentMoniker": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Web\\DTOs\\Organizador\\OrganizadorUpdateDTO.cs",
               "RelativeDocumentMoniker": "EventMaster.Web\\DTOs\\Organizador\\OrganizadorUpdateDTO.cs",
@@ -432,7 +445,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 19,
               "Title": "PalestranteCreateDTO.cs",
               "DocumentMoniker": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Web\\DTOs\\Palestrante\\PalestranteCreateDTO.cs",
               "RelativeDocumentMoniker": "EventMaster.Web\\DTOs\\Palestrante\\PalestranteCreateDTO.cs",
@@ -445,7 +458,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 20,
               "Title": "PalestranteResponseDTO.cs",
               "DocumentMoniker": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Web\\DTOs\\Palestrante\\PalestranteResponseDTO.cs",
               "RelativeDocumentMoniker": "EventMaster.Web\\DTOs\\Palestrante\\PalestranteResponseDTO.cs",
@@ -458,7 +471,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 21,
               "Title": "PalestranteUpdateDTO.cs",
               "DocumentMoniker": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Web\\DTOs\\Palestrante\\PalestranteUpdateDTO.cs",
               "RelativeDocumentMoniker": "EventMaster.Web\\DTOs\\Palestrante\\PalestranteUpdateDTO.cs",
@@ -471,7 +484,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 27,
+              "DocumentIndex": 28,
               "Title": "OrganizadoresController.cs",
               "DocumentMoniker": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Web\\Controllers\\OrganizadoresController.cs",
               "RelativeDocumentMoniker": "EventMaster.Web\\Controllers\\OrganizadoresController.cs",
@@ -484,7 +497,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 22,
               "Title": "20261202184332_AddPalestrante.cs",
               "DocumentMoniker": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Data\\Migrations\\20261202184332_AddPalestrante.cs",
               "RelativeDocumentMoniker": "EventMaster.Data\\Migrations\\20261202184332_AddPalestrante.cs",
@@ -497,7 +510,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 24,
               "Title": "EventoPalestrante.cs",
               "DocumentMoniker": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Doamin\\Entities\\EventoPalestrante.cs",
               "RelativeDocumentMoniker": "EventMaster.Doamin\\Entities\\EventoPalestrante.cs",
@@ -510,7 +523,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
+              "DocumentIndex": 23,
               "Title": "PalestrantesController.cs",
               "DocumentMoniker": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Web\\Controllers\\PalestrantesController.cs",
               "RelativeDocumentMoniker": "EventMaster.Web\\Controllers\\PalestrantesController.cs",
@@ -523,7 +536,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 24,
+              "DocumentIndex": 25,
               "Title": "Palestrante.cs",
               "DocumentMoniker": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Doamin\\Entities\\Palestrante.cs",
               "RelativeDocumentMoniker": "EventMaster.Doamin\\Entities\\Palestrante.cs",
@@ -536,7 +549,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 25,
+              "DocumentIndex": 26,
               "Title": "Organizador.cs",
               "DocumentMoniker": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Doamin\\Entities\\Organizador.cs",
               "RelativeDocumentMoniker": "EventMaster.Doamin\\Entities\\Organizador.cs",
@@ -549,7 +562,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 26,
+              "DocumentIndex": 27,
               "Title": "20261202181931_AddOrganizadorLocalCategoria.cs",
               "DocumentMoniker": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Data\\Migrations\\20261202181931_AddOrganizadorLocalCategoria.cs",
               "RelativeDocumentMoniker": "EventMaster.Data\\Migrations\\20261202181931_AddOrganizadorLocalCategoria.cs",
@@ -575,7 +588,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 28,
+              "DocumentIndex": 29,
               "Title": "CategoriaEvento.cs",
               "DocumentMoniker": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Doamin\\Entities\\CategoriaEvento.cs",
               "RelativeDocumentMoniker": "EventMaster.Doamin\\Entities\\CategoriaEvento.cs",
@@ -588,7 +601,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 29,
+              "DocumentIndex": 30,
               "Title": "LocalEvento.cs",
               "DocumentMoniker": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Doamin\\Entities\\LocalEvento.cs",
               "RelativeDocumentMoniker": "EventMaster.Doamin\\Entities\\LocalEvento.cs",
@@ -597,19 +610,6 @@
               "ViewState": "AgIAAH8AAAAAAAAAAAAgwIwAAAAyAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-30T17:29:10.712Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 30,
-              "Title": "Evento.cs",
-              "DocumentMoniker": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Doamin\\Entities\\Evento.cs",
-              "RelativeDocumentMoniker": "EventMaster.Doamin\\Entities\\Evento.cs",
-              "ToolTip": "C:\\Users\\caua.cm\\Documents\\Github\\EventMasterTopicosIII\\EventMaster.Doamin\\Entities\\Evento.cs",
-              "RelativeToolTip": "EventMaster.Doamin\\Entities\\Evento.cs",
-              "ViewState": "AgIAACcAAAAAAAAAAIBXwFgAAAAWAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-27T16:40:36.074Z",
-              "EditorCaption": ""
             },
             {
               "$type": "Document",
