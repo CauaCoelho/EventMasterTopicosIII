@@ -9,7 +9,7 @@ namespace EventMaster.Web.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    [Authorize(Roles = "Administrador")]
+    [Authorize(Roles = "Administrador,Organizador")]
     public class PalestrantesController : ControllerBase
     {
         private readonly EventMasterDbContext _context;

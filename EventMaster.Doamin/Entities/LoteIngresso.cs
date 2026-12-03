@@ -1,5 +1,4 @@
-﻿
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace EventMaster.Domain.Entities;
 
@@ -45,8 +44,13 @@ public class LoteIngresso
         DateTime dataFim,
         int eventoId)
     {
-        Validar(nome, preco, quantidadeDisponivel,
-            dataInicio, dataFim, eventoId);
+        Validar(
+            nome,
+            preco,
+            quantidadeDisponivel,
+            dataInicio,
+            dataFim,
+            eventoId);
 
         return new LoteIngresso
         {
@@ -61,14 +65,52 @@ public class LoteIngresso
         };
     }
 
+    public void Atualizar(
+        string nome,
+        decimal preco,
+        int quantidadeDisponivel,
+        DateTime dataInicio,
+        DateTime dataFim)
+    {
+        if (!Ativo)
+            throw new InvalidOperationException(
+                "Não é possível editar um lote inativo.");
+
+        Validar(
+            nome,
+            preco,
+            quantidadeDisponivel,
+            dataInicio,
+            dataFim,
+            EventoId);
+
+        if (quantidadeDisponivel < QuantidadeVendida)
+            throw new InvalidOperationException(
+                "A quantidade não pode ser inferior à quantidade vendida.");
+
+        if (QuantidadeVendida > 0 && preco != Preco)
+            throw new InvalidOperationException(
+                "Não é possível alterar o preço de um lote com vendas.");
+
+        Nome = nome.Trim();
+        Preco = preco;
+        QuantidadeDisponivel = quantidadeDisponivel;
+        DataInicio = dataInicio;
+        DataFim = dataFim;
+    }
+
     public void RegistrarVenda()
     {
         if (!Ativo)
-            throw new InvalidOperationException("Lote inativo.");
+            throw new InvalidOperationException(
+                "Lote inativo.");
 
-        if (DateTime.Now < DataInicio || DateTime.Now > DataFim)
+        if (DateTime.Now < DataInicio ||
+            DateTime.Now > DataFim)
+        {
             throw new InvalidOperationException(
                 "Lote fora do período de disponibilidade.");
+        }
 
         if (QuantidadeRestante <= 0)
             throw new InvalidOperationException(
@@ -102,19 +144,28 @@ public class LoteIngresso
         if (string.IsNullOrWhiteSpace(nome) ||
             nome.Trim().Length < 3 ||
             nome.Trim().Length > 100)
-            throw new ArgumentException("Nome do lote inválido.");
+        {
+            throw new ArgumentException(
+                "Nome do lote inválido.");
+        }
 
-        if (preco < 0)
-            throw new ArgumentException("Preço inválido.");
+        if (preco < 0 || preco > 1000000 ||
+            decimal.Round(preco, 2) != preco)
+        {
+            throw new ArgumentException(
+                "Preço inválido.");
+        }
 
-        if (quantidade <= 0)
-            throw new ArgumentException("Quantidade inválida.");
+        if (quantidade <= 0 || quantidade > 100000)
+            throw new ArgumentException(
+                "Quantidade inválida.");
 
         if (inicio >= fim)
             throw new ArgumentException(
                 "A data inicial deve ser anterior à final.");
 
         if (eventoId <= 0)
-            throw new ArgumentException("Evento inválido.");
+            throw new ArgumentException(
+                "Evento inválido.");
     }
 }
