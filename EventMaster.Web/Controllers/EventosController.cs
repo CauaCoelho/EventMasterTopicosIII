@@ -1,4 +1,5 @@
 ﻿
+using System.Data;
 using EventMaster.Data.Context;
 using EventMaster.Domain.Entities;
 using EventMaster.Domain.Enums;
@@ -142,7 +143,10 @@ namespace EventMaster.Web.Controllers
             }
             catch (ArgumentException ex)
             {
-                return BadRequest(new { mensagem = ex.Message });
+                return BadRequest(new
+                {
+                    mensagem = ex.Message
+                });
             }
         }
 
@@ -153,6 +157,10 @@ namespace EventMaster.Web.Controllers
             int id,
             EventoUpdateDTO dto)
         {
+            await using var transacao =
+                await _context.Database.BeginTransactionAsync(
+                    IsolationLevel.Serializable);
+
             var evento = await _context.Eventos
                 .FirstOrDefaultAsync(e => e.Id == id);
 
@@ -187,6 +195,63 @@ namespace EventMaster.Web.Controllers
                 if (erro != null)
                     return BadRequest(new { mensagem = erro });
 
+                // Verifica a quantidade de ingressos
+                // comprometida pelos lotes do evento.
+                var quantidadeReservada =
+                    await _context.LotesIngresso
+                        .Where(l => l.EventoId == id)
+                        .SumAsync(l => l.Ativo
+                            ? l.QuantidadeDisponivel
+                            : l.QuantidadeVendida);
+
+                if (dto.Capacidade < quantidadeReservada)
+                {
+                    return BadRequest(new
+                    {
+                        mensagem =
+                            "A capacidade não pode ser inferior " +
+                            "à quantidade de ingressos reservada."
+                    });
+                }
+
+                // Impede que o evento seja antecipado
+                // para uma data incompatível com os lotes.
+                var lotesIncompativeis =
+                    await _context.LotesIngresso
+                        .AnyAsync(l =>
+                            l.EventoId == id &&
+                            l.Ativo &&
+                            l.DataFim > dto.DataInicio);
+
+                if (lotesIncompativeis)
+                {
+                    return BadRequest(new
+                    {
+                        mensagem =
+                            "A nova data do evento é incompatível " +
+                            "com o período de vendas dos lotes."
+                    });
+                }
+
+                // Garante que as apresentações permaneçam
+                // dentro do período de realização do evento.
+                var palestrasIncompativeis =
+                    await _context.EventoPalestrantes
+                        .AnyAsync(ep =>
+                            ep.EventoId == id &&
+                            (ep.DataInicio < dto.DataInicio ||
+                             ep.DataFim > dto.DataFim));
+
+                if (palestrasIncompativeis)
+                {
+                    return BadRequest(new
+                    {
+                        mensagem =
+                            "As novas datas são incompatíveis " +
+                            "com a programação do evento."
+                    });
+                }
+
                 evento.Atualizar(
                     dto.Nome,
                     dto.Descricao,
@@ -198,16 +263,32 @@ namespace EventMaster.Web.Controllers
                     dto.CategoriaEventoId);
 
                 await _context.SaveChangesAsync();
+                await transacao.CommitAsync();
 
                 return NoContent();
             }
             catch (ArgumentException ex)
             {
-                return BadRequest(new { mensagem = ex.Message });
+                return BadRequest(new
+                {
+                    mensagem = ex.Message
+                });
             }
             catch (InvalidOperationException ex)
             {
-                return Conflict(new { mensagem = ex.Message });
+                return Conflict(new
+                {
+                    mensagem = ex.Message
+                });
+            }
+            catch (DbUpdateException)
+            {
+                return Conflict(new
+                {
+                    mensagem =
+                        "Não foi possível atualizar o evento. " +
+                        "Verifique os dados e tente novamente."
+                });
             }
         }
 
@@ -216,6 +297,10 @@ namespace EventMaster.Web.Controllers
         [HttpPatch("{id:int}/publicar")]
         public async Task<IActionResult> Publicar(int id)
         {
+            await using var transacao =
+                await _context.Database.BeginTransactionAsync(
+                    IsolationLevel.Serializable);
+
             var evento = await _context.Eventos
                 .FirstOrDefaultAsync(e => e.Id == id);
 
@@ -230,15 +315,50 @@ namespace EventMaster.Web.Controllers
 
             try
             {
+                var agora = DateTime.Now;
+
+                // Verifica se existe pelo menos um lote
+                // ativo, válido e com ingressos disponíveis.
+                var possuiLote = await _context.LotesIngresso
+                    .AnyAsync(l =>
+                        l.EventoId == id &&
+                        l.Ativo &&
+                        l.QuantidadeDisponivel >
+                            l.QuantidadeVendida &&
+                        l.DataFim > agora &&
+                        l.DataFim <= evento.DataInicio);
+
+                if (!possuiLote)
+                {
+                    return Conflict(new
+                    {
+                        mensagem =
+                            "Cadastre pelo menos um lote ativo " +
+                            "e válido antes de publicar o evento."
+                    });
+                }
+
                 evento.Publicar();
 
                 await _context.SaveChangesAsync();
+                await transacao.CommitAsync();
 
                 return Ok(MapearResposta(evento));
             }
             catch (InvalidOperationException ex)
             {
-                return Conflict(new { mensagem = ex.Message });
+                return Conflict(new
+                {
+                    mensagem = ex.Message
+                });
+            }
+            catch (DbUpdateException)
+            {
+                return Conflict(new
+                {
+                    mensagem =
+                        "Não foi possível publicar o evento."
+                });
             }
         }
 
@@ -263,7 +383,9 @@ namespace EventMaster.Web.Controllers
             {
                 return Conflict(new
                 {
-                    mensagem = "Somente eventos em rascunho podem ser excluídos."
+                    mensagem =
+                        "Somente eventos em rascunho " +
+                        "podem ser excluídos."
                 });
             }
 
@@ -274,7 +396,8 @@ namespace EventMaster.Web.Controllers
             {
                 return Conflict(new
                 {
-                    mensagem = "O evento possui inscrições vinculadas."
+                    mensagem =
+                        "O evento possui inscrições vinculadas."
                 });
             }
 
@@ -289,7 +412,9 @@ namespace EventMaster.Web.Controllers
             {
                 return Conflict(new
                 {
-                    mensagem = "Não foi possível excluir o evento. Verifique os registros vinculados."
+                    mensagem =
+                        "Não foi possível excluir o evento. " +
+                        "Verifique os registros vinculados."
                 });
             }
         }
