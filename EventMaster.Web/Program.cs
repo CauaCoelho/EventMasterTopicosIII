@@ -212,6 +212,9 @@ if (app.Environment.IsDevelopment())
     var senhaOrganizador =
         app.Configuration["Seed:SenhaOrganizador"];
 
+    var senhaParticipante =
+        app.Configuration["Seed:SenhaParticipante"];
+
     if (!string.IsNullOrWhiteSpace(senhaAdministrador) &&
         !string.IsNullOrWhiteSpace(senhaOrganizador))
     {
@@ -222,13 +225,34 @@ if (app.Environment.IsDevelopment())
             senhaAdministrador,
             senhaOrganizador
         );
+
+        app.Logger.LogInformation(
+            "Seed de administrador e organizador concluído.");
+
+        if (!string.IsNullOrWhiteSpace(senhaParticipante))
+        {
+            await DemonstracaoSeed.InicializarAsync(
+                context,
+                (usuario, senha) =>
+                    passwordHasher.HashPassword(usuario, senha),
+                senhaParticipante
+            );
+
+            app.Logger.LogInformation(
+                "Seed de demonstração do EventMaster concluído.");
+        }
+        else
+        {
+            app.Logger.LogWarning(
+                "Seed de demonstração não executado. " +
+                "Configure Seed:SenhaParticipante.");
+        }
     }
     else
     {
         app.Logger.LogWarning(
             "Seed de usuários não executado. " +
-            "Configure as senhas de demonstração."
-        );
+            "Configure as senhas de demonstração.");
     }
 
     app.UseSwagger();
