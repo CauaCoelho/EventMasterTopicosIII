@@ -1,0 +1,356 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Master — Login e Cadastro</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D97707',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'info': '#0369A1',
+        'on-info': '#FFFFFF',
+        'info-container': '#E0F2FE',
+        'on-info-container': '#0C4A6E',
+        'light-primary': '#972B19',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B8432E',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#904D00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDCC3',
+        'light-on-secondary-container': '#4D2600',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#251916',
+        'light-surface': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0EE',
+        'light-surface-container': '#FFE9E5',
+        'light-surface-container-high': '#FAE3DF',
+        'light-surface-container-highest': '#F4DED9',
+        'light-on-surface': '#251916',
+        'light-on-surface-variant': '#58413D',
+        'light-outline': '#8B716C',
+        'light-outline-variant': '#DFBFB9',
+        'dark-primary': '#FFB4A5',
+        'dark-on-primary': '#650900',
+        'dark-primary-container': '#B8432E',
+        'dark-on-primary-container': '#FFE6E1',
+        'dark-secondary': '#FFB77D',
+        'dark-on-secondary': '#4D2600',
+        'dark-secondary-container': '#D97707',
+        'dark-on-secondary-container': '#3C1C00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1C110E',
+        'dark-on-background': '#F4DED9',
+        'dark-surface': '#1C110E',
+        'dark-surface-container-lowest': '#160C0A',
+        'dark-surface-container-low': '#251916',
+        'dark-surface-container': '#291D1A',
+        'dark-surface-container-high': '#342724',
+        'dark-surface-container-highest': '#3F322F',
+        'dark-on-surface': '#F4DED9',
+        'dark-on-surface-variant': '#DFBFB9',
+        'dark-outline': '#A68A85',
+        'dark-outline-variant': '#58413D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['54px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;</script>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+    <style>
+        .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            line-height: 1 !important;
+            box-sizing: content-box;
+            overflow: hidden;
+            white-space: nowrap;
+            direction: ltr;
+            vertical-align: middle;
+        }
+
+        @keyframes kenburns {
+            0% {
+                transform: scale(1);
+            }
+
+            100% {
+                transform: scale(1.08);
+            }
+        }
+
+        .bg-reel-slide {
+            transition: opacity 1000ms ease-in-out;
+        }
+
+            .bg-reel-slide.active img {
+                animation: kenburns 7s ease-out forwards;
+            }
+    </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body">
+    <div class="min-h-[1024px] relative overflow-hidden flex flex-col bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+        <!-- Vídeo/GIF Animado em Tela Cheia no Fundo -->
+        <div class="fixed inset-0 z-0 pointer-events-none" aria-hidden="true">
+            <div class="bg-reel-slide active absolute inset-0 opacity-100">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB0zQLqXXjGYqAuSC09mzk-4VaJ2iJYJbe-u6HmZx3YiKN15c3ZfSf9-OcW-x61Ehbw90uNtdv1YTA3zEOJ21zYOFxey4_UKJG_-0yDIFhkhvp2ch-aXsf5565oe631WaY8Hx4w_1_gATP_Z1ocrPe9-41bXTg1bXgmEWyY24SUp9mRLRSInQ7lDbGfOc_p9oIdtEsEIQqqjD0mOReoMHgPQYysjSfdnbPX8kdm7pfZEV-3r2biz5E" alt class="w-full h-full object-cover">
+            </div>
+            <div class="bg-reel-slide absolute inset-0 opacity-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAFvR7weuaKwu6kE3BIosO1ZNgSQ9MQs6vBizDwPjxVwBnvsl84iN5WY4qXo_5ArJo1SJW-GD4SccCPKSELJ6dNnGjWobuf75f0doC80I03uVmN9pobbA6fA48DXYMwZDmsaCSHbuK1KjZjFkhAsZs2AjyatXkmrFST3IjZuRvnuStgj40ITO6uxRSyLMAiDw3oqzbZxJBa-D-Oz4aWqjEIHwFqu4aX2NFSdyDEoD3spoMU2xWdzUd5BOOJ" alt class="w-full h-full object-cover">
+            </div>
+            <div class="bg-reel-slide absolute inset-0 opacity-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAmN4Wu7NGLCiQa-69W1j6OgtVhYDaeUB5sWD0wDB3KgsG5tk7qW5vEgjlpkt6l7edNHnlRjFfGLpB9eotgh7onGZPh5ceJL6Cfk_J1df3jh6jbp38Q933O5S-r9RIAQp7_N7yuSdpYTfebVV3FFKkwnHFFNlZExr4WpOPGa8YR1Dl_N24AD-AKodkn2p70dzCL0f-58nBz3YQHg0elWluAhXtGO_XfyNTJXFHVYJy3QyXp7qrtG9ok1a8" alt class="w-full h-full object-cover">
+            </div>
+            <div class="bg-reel-slide absolute inset-0 opacity-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDFJ7OSa9h6hQZ0_2UO5-fbLTskNimxJ__lflsavXq3oTAmzKGNUVmhS6I8Vu4wQfejXkxZdvZamycsv3TmHwUSBHzHguhaIA3JAhghCZS_Mg7fgCIQMJhYwsVCBxowKUvynSuAkv9RtRymHkhYlPhvMMRO8Ydc63mabHaRsIjscs1cU1ZC98RdXYjsOjrOzV0g4nBjvOkae0v55os8tHiFMjHc4BCB33qS3rIYHcMd3bVbEiPoA2Ix" alt class="w-full h-full object-cover">
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-br from-black/75 via-black/55 to-black/80"></div>
+        </div>
+
+        <!-- Topo Flutuante sobre o Vídeo -->
+        <header class="relative z-10 max-w-[1280px] w-full mx-auto px-lg h-[72px] flex items-center justify-between">
+            <a href="/catalogo" class="inline-flex items-center gap-sm px-md py-xs rounded-full bg-black/45 border border-white/20 shadow-xl shadow-black/50">
+                <span class="w-8 h-8 rounded-full bg-dark-primary text-dark-on-primary inline-flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event_available</span>
+                </span>
+                <span data-design-text-token="title-lg" class="font-headline text-title-lg text-white">Event Master</span>
+            </a>
+            <a href="/catalogo" class="inline-flex items-center gap-xs px-lg py-sm min-h-[44px] rounded-full bg-black/45 border border-white/25 text-label-lg font-label text-white shadow-xl shadow-black/50 hover:-translate-y-0.5 transition-transform duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+                <span data-design-text-token="label-lg">Voltar ao catálogo</span>
+            </a>
+        </header>
+
+        <!-- Área Central sobre o Vídeo Animado -->
+        <main class="relative z-10 flex-1 max-w-[1280px] w-full mx-auto px-lg py-xl grid grid-cols-12 gap-2xl items-center">
+
+            <!-- Legenda da Cena Atual -->
+            <div class="col-span-6 flex flex-col gap-md text-white">
+                <div class="inline-flex items-center gap-sm w-fit px-md py-xs rounded-full bg-black/50 border border-white/20 shadow-lg">
+                    <span class="w-2 h-2 rounded-full bg-dark-secondary"></span>
+                    <span id="reel-badge" data-design-text-token="label-md" class="font-label text-label-md text-white">Agronomia · Campo Grande</span>
+                </div>
+                <h1 id="reel-title" data-design-text-token="display-lg" class="font-display text-display-lg text-white text-balance">
+                    Simpósio AgroTech Cerrado 2026
+                </h1>
+                <p data-design-text-token="body-lg" class="font-body text-body-lg text-white/85 max-w-lg text-pretty">
+                    Tecnologia, agronomia, psicologia e cultura em um só lugar. Entre com seu token JWT ou crie sua conta de participante.
+                </p>
+                <div class="flex items-center gap-xs pt-xs" aria-hidden="true">
+                    <span class="reel-dot w-8 h-1.5 rounded-full bg-white transition-all"></span>
+                    <span class="reel-dot w-2 h-1.5 rounded-full bg-white/40 transition-all"></span>
+                    <span class="reel-dot w-2 h-1.5 rounded-full bg-white/40 transition-all"></span>
+                    <span class="reel-dot w-2 h-1.5 rounded-full bg-white/40 transition-all"></span>
+                </div>
+            </div>
+
+            <!-- Cartão Translúcido Flutuante de Login / Cadastro -->
+            <div class="col-span-6 flex justify-center">
+                <div class="w-full max-w-[460px] rounded-xl bg-dark-surface/80 border border-white/20 shadow-2xl shadow-black/70 p-xl flex flex-col gap-lg">
+
+                    <!-- Abas Transparentes Flutuantes -->
+                    <div class="grid grid-cols-2 gap-sm p-xs rounded-full bg-black/40 border border-white/15" role="tablist" aria-label="Modo de acesso">
+                        <button id="tab-login" role="tab" aria-selected="true" onclick="switchTab(&#39;login&#39;)" type="button" class="min-h-[40px] rounded-full bg-black/55 border border-white/25 text-white font-label text-label-lg shadow-lg shadow-black/50 transition-colors duration-state-change">
+                            <span data-design-text-token="label-lg">Entrar</span>
+                        </button>
+                        <button id="tab-cadastro" role="tab" aria-selected="false" onclick="switchTab(&#39;cadastro&#39;)" type="button" class="min-h-[40px] rounded-full text-white/75 hover:text-white font-label text-label-lg transition-colors duration-state-change">
+                            <span data-design-text-token="label-lg">Criar conta</span>
+                        </button>
+                    </div>
+
+                    <div id="auth-message" role="alert" aria-live="polite" class="hidden p-md rounded-md border border-dark-error/30 font-body text-body-sm"></div>
+
+                    <!-- Painel Login -->
+                    <form id="panel-login" class="flex flex-col gap-md" novalidate>
+                        <!-- Erros reais da API de autenticação são exibidos acima deste formulário. -->
+
+                        <!-- COMPONENT: input-field-icon -->
+                        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-xs w-full">
+                            <span data-design-text-token="label-md" class="font-label text-label-md text-white">E-mail</span>
+                            <div class="relative flex items-center">
+                                <span class="material-symbols-outlined text-[20px] text-dark-outline absolute left-md pointer-events-none" aria-hidden="true">mail</span>
+                                <input type="email" name="email" placeholder="voce@exemplo.com.br" autocomplete="email" required inputmode="email" class="w-full min-h-[44px] pl-[44px] pr-md py-sm rounded-md bg-black/45 border border-white/20 text-body-md text-white placeholder:text-white/50 focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-dark-primary outline-none">
+                            </div>
+                        </label>
+
+                        <label class="flex flex-col gap-xs w-full">
+                            <div class="flex items-center justify-between">
+                                <span data-design-text-token="label-md" class="font-label text-label-md text-white">Senha</span>
+                                <span class="font-label text-label-sm text-white/60">Recuperação indisponível</span>
+                            </div>
+                            <div class="relative flex items-center">
+                                <span class="material-symbols-outlined text-[20px] text-dark-outline absolute left-md pointer-events-none" aria-hidden="true">lock</span>
+                                <input type="password" name="senha" autocomplete="current-password" required class="w-full min-h-[44px] pl-[44px] pr-[44px] py-sm rounded-md bg-black/45 border border-white/20 text-body-md text-white focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-dark-primary outline-none">
+                                <button type="button" aria-label="Mostrar senha" class="absolute right-sm p-xs text-white/60 hover:text-white">
+                                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+                                </button>
+                            </div>
+                        </label>
+
+                        <!-- Botão Flutuante com Fundo Transparente sobre o Vídeo -->
+                        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="mt-sm w-full inline-flex items-center justify-center gap-sm px-lg py-sm min-h-[44px] rounded-full bg-black/50 border border-white/35 text-white shadow-xl shadow-black/65 hover:bg-black/65 hover:-translate-y-0.5 transition-transform duration-state-change">
+                            <span data-design-text-token="label-lg" class="font-label text-label-lg">Entrar na plataforma</span>
+                        </button>
+                    </form>
+
+                    <!-- Painel Cadastro (oculto por padrão) -->
+                    <form id="panel-cadastro" class="hidden flex-col gap-md" novalidate>
+                        <label class="flex flex-col gap-xs w-full">
+                            <span data-design-text-token="label-md" class="font-label text-label-md text-white">Nome completo</span>
+                            <input type="text" name="nome" placeholder="Seu nome completo" minlength="3" maxlength="120" required autocomplete="name" class="w-full min-h-[44px] px-md py-sm rounded-md bg-black/45 border border-white/20 text-body-md text-white placeholder:text-white/50 focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-dark-primary outline-none">
+                        </label>
+                        <label class="flex flex-col gap-xs w-full">
+                            <span data-design-text-token="label-md" class="font-label text-label-md text-white">E-mail</span>
+                            <input type="email" name="email" placeholder="voce@exemplo.com.br" maxlength="150" required autocomplete="email" class="w-full min-h-[44px] px-md py-sm rounded-md bg-black/45 border border-white/20 text-body-md text-white placeholder:text-white/50 focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-dark-primary outline-none">
+                        </label>
+                        <label class="flex flex-col gap-xs w-full">
+                            <span data-design-text-token="label-md" class="font-label text-label-md text-white">Criar senha</span>
+                            <input type="password" name="senha" placeholder="Mínimo de 8 caracteres" minlength="8" maxlength="100" required autocomplete="new-password" class="w-full min-h-[44px] px-md py-sm rounded-md bg-black/45 border border-white/20 text-body-md text-white placeholder:text-white/50 focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-dark-primary outline-none">
+                        </label>
+                        <button type="submit" class="mt-sm w-full inline-flex items-center justify-center px-lg py-sm min-h-[44px] rounded-full bg-black/50 border border-white/35 text-white font-label text-label-lg shadow-xl shadow-black/65 hover:bg-black/65 hover:-translate-y-0.5 transition-transform duration-state-change">
+                            <span data-design-text-token="label-lg">Cadastrar participante</span>
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>function switchTab(mode) {
+      var loginTab = document.getElementById('tab-login');
+      var cadTab = document.getElementById('tab-cadastro');
+      var loginPanel = document.getElementById('panel-login');
+      var cadPanel = document.getElementById('panel-cadastro');
+      if (mode === 'login') {
+        loginTab.setAttribute('aria-selected', 'true');
+        cadTab.setAttribute('aria-selected', 'false');
+        loginTab.className = 'min-h-[40px] rounded-full bg-black/55 border border-white/25 text-white font-label text-label-lg shadow-lg shadow-black/50 transition-colors duration-state-change';
+        cadTab.className = 'min-h-[40px] rounded-full text-white/75 hover:text-white font-label text-label-lg transition-colors duration-state-change';
+        loginPanel.classList.remove('hidden');
+        loginPanel.classList.add('flex');
+        cadPanel.classList.add('hidden');
+        cadPanel.classList.remove('flex');
+      } else {
+        cadTab.setAttribute('aria-selected', 'true');
+        loginTab.setAttribute('aria-selected', 'false');
+        cadTab.className = 'min-h-[40px] rounded-full bg-black/55 border border-white/25 text-white font-label text-label-lg shadow-lg shadow-black/50 transition-colors duration-state-change';
+        loginTab.className = 'min-h-[40px] rounded-full text-white/75 hover:text-white font-label text-label-lg transition-colors duration-state-change';
+        cadPanel.classList.remove('hidden');
+        cadPanel.classList.add('flex');
+        loginPanel.classList.add('hidden');
+        loginPanel.classList.remove('flex');
+      }
+    }
+
+    if (window.location.hash === '#cadastro') switchTab('cadastro');
+
+    var scenes = [
+      { badge: 'Agronomia · Campo Grande', title: 'Simpósio AgroTech Cerrado 2026' },
+      { badge: 'Tecnologia · Porto Alegre', title: 'Summit Dev Sul 2026' },
+      { badge: 'Psicologia · São Paulo', title: 'Jornada de Psicologia Clínica' },
+      { badge: 'Festas e Cultura · Belo Horizonte', title: 'Festival Som da Praça' }
+    ];
+    var currentScene = 0;
+    setInterval(function () {
+      var slides = document.querySelectorAll('.bg-reel-slide');
+      var dots = document.querySelectorAll('.reel-dot');
+      slides[currentScene].classList.remove('opacity-100', 'active');
+      slides[currentScene].classList.add('opacity-0');
+      dots[currentScene].classList.remove('w-8', 'bg-white');
+      dots[currentScene].classList.add('w-2', 'bg-white/40');
+
+      currentScene = (currentScene + 1) % scenes.length;
+      slides[currentScene].classList.remove('opacity-0');
+      slides[currentScene].classList.add('opacity-100', 'active');
+      dots[currentScene].classList.remove('w-2', 'bg-white/40');
+      dots[currentScene].classList.add('w-8', 'bg-white');
+      document.getElementById('reel-badge').textContent = scenes[currentScene].badge;
+      document.getElementById('reel-title').textContent = scenes[currentScene].title;
+    }, 3500);</script>
+
+    <script src="/js/app.js"></script>
+
+</body>
+</html>

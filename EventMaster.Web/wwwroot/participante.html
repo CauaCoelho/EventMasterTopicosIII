@@ -1,0 +1,311 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Master — Área do Participante</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D97707',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'info': '#0369A1',
+        'on-info': '#FFFFFF',
+        'info-container': '#E0F2FE',
+        'on-info-container': '#0C4A6E',
+        'light-primary': '#972B19',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B8432E',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#904D00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDCC3',
+        'light-on-secondary-container': '#4D2600',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#251916',
+        'light-surface': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0EE',
+        'light-surface-container': '#FFE9E5',
+        'light-surface-container-high': '#FAE3DF',
+        'light-surface-container-highest': '#F4DED9',
+        'light-on-surface': '#251916',
+        'light-on-surface-variant': '#58413D',
+        'light-outline': '#8B716C',
+        'light-outline-variant': '#DFBFB9',
+        'dark-primary': '#FFB4A5',
+        'dark-on-primary': '#650900',
+        'dark-primary-container': '#B8432E',
+        'dark-on-primary-container': '#FFE6E1',
+        'dark-secondary': '#FFB77D',
+        'dark-on-secondary': '#4D2600',
+        'dark-secondary-container': '#D97707',
+        'dark-on-secondary-container': '#3C1C00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1C110E',
+        'dark-on-background': '#F4DED9',
+        'dark-surface': '#1C110E',
+        'dark-surface-container-lowest': '#160C0A',
+        'dark-surface-container-low': '#251916',
+        'dark-surface-container': '#291D1A',
+        'dark-surface-container-high': '#342724',
+        'dark-surface-container-highest': '#3F322F',
+        'dark-on-surface': '#F4DED9',
+        'dark-on-surface-variant': '#DFBFB9',
+        'dark-outline': '#A68A85',
+        'dark-outline-variant': '#58413D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['54px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;</script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+    <style>
+        .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            line-height: 1 !important;
+            box-sizing: content-box;
+            overflow: hidden;
+            white-space: nowrap;
+            direction: ltr;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body" data-require-role="Participante">
+    <div class="min-h-[1024px] flex flex-col bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+        <!-- Cabeçalho Global -->
+        <header class="sticky top-0 z-30 bg-dark-surface-container-lowest border-b border-dark-outline-variant">
+            <div class="max-w-[1280px] mx-auto px-lg h-[72px] flex items-center justify-between gap-lg">
+                <div class="flex items-center gap-xl">
+                    <a href="/catalogo" class="flex items-center gap-sm">
+                        <span class="w-9 h-9 rounded-md bg-dark-primary-container text-white border border-dark-primary/50 inline-flex items-center justify-center shadow-md shadow-black/40">
+                            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_available</span>
+                        </span>
+                        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Event Master</span>
+                    </a>
+                    <nav aria-label="Navegação principal" class="flex items-center gap-sm">
+                        <a href="/catalogo" class="px-md py-sm rounded-full text-dark-on-surface-variant hover:bg-dark-surface-container font-label text-label-lg">
+                            <span data-design-text-token="label-lg">Explorar</span>
+                        </a>
+                        <a href="/participante" aria-current="page" class="px-md py-sm rounded-full bg-dark-surface-container-high text-dark-primary font-label text-label-lg shadow-md shadow-black/30">
+                            <span data-design-text-token="label-lg">Meus ingressos</span>
+                        </a>
+                        <a href="/organizador" class="px-md py-sm rounded-full text-dark-on-surface-variant hover:bg-dark-surface-container font-label text-label-lg">
+                            <span data-design-text-token="label-lg">Organizador</span>
+                        </a>
+                    </nav>
+                </div>
+
+                <div class="flex items-center gap-sm">
+                    <div class="flex flex-col text-right">
+                        <span data-user-name data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Conta</span>
+                        <span data-user-profile data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Participante</span>
+                    </div>
+                    <button type="button" data-logout class="px-md py-sm rounded-full border border-dark-outline text-dark-on-surface-variant font-label text-label-md">Sair</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-1 max-w-[1280px] w-full mx-auto px-lg py-xl flex flex-col gap-xl">
+
+            <!-- Título e Alerta de Integração -->
+            <div class="flex flex-col gap-md">
+                <div class="flex items-center justify-between gap-md">
+                    <div>
+                        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface">Área do participante</h1>
+                        <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Acompanhe suas inscrições, ingressos digitais e certificados.</p>
+                    </div>
+                    <a href="/catalogo" class="inline-flex items-center gap-sm px-lg py-sm min-h-[44px] rounded-full border border-dark-outline-variant bg-dark-surface-container-high text-dark-primary font-label text-label-lg shadow-lg shadow-black/40 hover:-translate-y-0.5 transition-transform duration-state-change">
+                        <span data-design-text-token="label-lg">Explorar novos eventos</span>
+                    </a>
+                </div>
+
+                <!-- COMPONENT: alert-info -->
+                <div role="status" data-component-id="alert-info" data-component-type="alert" data-component-variant="info" class="flex items-start gap-sm p-md rounded-md bg-info-container text-on-info-container border border-info/20">
+                    <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">info</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md">Suas inscrições, ingressos e certificados são carregados da API usando sua sessão.</span>
+                </div>
+            </div>
+
+            <!-- Abas da Área do Participante -->
+            <div class="flex items-center gap-sm border-b border-dark-outline-variant pb-sm" role="tablist" aria-label="Seções do participante">
+                <button id="p-tab-ingressos" role="tab" aria-selected="true" onclick="switchPartTab(&#39;ingressos&#39;)" type="button" class="px-md py-sm rounded-full bg-dark-primary-container text-white border border-dark-primary/50 font-label text-label-md shadow-md shadow-black/40">
+                    <span data-design-text-token="label-md">Ingressos e inscrições (<span data-count>0</span>)</span>
+                </button>
+                <button id="p-tab-certificados" role="tab" aria-selected="false" onclick="switchPartTab(&#39;certificados&#39;)" type="button" class="px-md py-sm rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface-variant font-label text-label-md shadow-md shadow-black/30">
+                    <span data-design-text-token="label-md">Certificados (<span data-count>0</span>)</span>
+                </button>
+            </div>
+
+            <!-- Painel 1: Ingressos -->
+            <section id="p-panel-ingressos" class="grid grid-cols-2 gap-lg items-stretch">
+                <!-- COMPONENT: card-action -->
+                <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant shadow-xl shadow-black/35 p-lg flex flex-col justify-between gap-md">
+                    <div class="flex flex-col gap-sm">
+                        <div class="flex items-center justify-between">
+                            <span class="px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-md">Inscrição confirmada</span>
+                            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums">#AGV-8492</span>
+                        </div>
+                        <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Simpósio AgroTech Cerrado 2026</h2>
+                        <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">14 mar 2026 · 08h30 · Campo Grande, MS</p>
+                    </div>
+                    <footer class="flex flex-wrap items-center gap-sm pt-md border-t border-dark-outline-variant">
+                        <button type="button" class="inline-flex items-center gap-xs px-md py-sm min-h-[40px] rounded-full bg-dark-primary-container text-white border border-dark-primary/50 font-label text-label-md shadow-lg shadow-black/45 hover:-translate-y-0.5 transition-transform duration-state-change">
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">qr_code_2</span>
+                            <span data-design-text-token="label-md">Abrir ingresso QR</span>
+                        </button>
+                        <a href="/eventos/agrotech-2026" class="inline-flex items-center px-md py-sm min-h-[40px] rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-label text-label-md shadow-md shadow-black/35 hover:-translate-y-0.5 transition-transform duration-state-change">
+                            <span data-design-text-token="label-md">Ver programação</span>
+                        </a>
+                    </footer>
+                </article>
+
+                <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant shadow-xl shadow-black/35 p-lg flex flex-col justify-between gap-md">
+                    <div class="flex flex-col gap-sm">
+                        <div class="flex items-center justify-between">
+                            <span class="px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-md">Check-in liberado</span>
+                            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums">#AGV-7310</span>
+                        </div>
+                        <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Jornada de Psicologia Clínica</h2>
+                        <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">22 abr 2026 · 14h00 · São Paulo, SP</p>
+                    </div>
+                    <footer class="flex flex-wrap items-center gap-sm pt-md border-t border-dark-outline-variant">
+                        <button type="button" class="inline-flex items-center gap-xs px-md py-sm min-h-[40px] rounded-full bg-dark-primary-container text-white border border-dark-primary/50 font-label text-label-md shadow-lg shadow-black/45 hover:-translate-y-0.5 transition-transform duration-state-change">
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">qr_code_2</span>
+                            <span data-design-text-token="label-md">Abrir ingresso QR</span>
+                        </button>
+                        <button type="button" class="inline-flex items-center px-md py-sm min-h-[40px] rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-label text-label-md shadow-md shadow-black/35 hover:-translate-y-0.5 transition-transform duration-state-change">
+                            <span data-design-text-token="label-md">Cancelar inscrição</span>
+                        </button>
+                    </footer>
+                </article>
+            </section>
+
+            <!-- Painel 2: Certificados -->
+            <section id="p-panel-certificados" class="hidden grid-cols-2 gap-lg">
+                <article class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-lg flex flex-col justify-between gap-md">
+                    <div class="flex flex-col gap-xs">
+                        <span data-design-text-token="label-md" class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-md w-fit">Emitido · 12h complementares</span>
+                        <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Summit Dev Sul 2025</h2>
+                        <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">Código de validação: CERT-2025-9941</p>
+                    </div>
+                    <footer class="flex items-center gap-sm pt-md border-t border-dark-outline-variant">
+                        <button type="button" class="inline-flex items-center gap-xs px-md py-sm min-h-[40px] rounded-full bg-dark-primary-container text-white border border-dark-primary/50 font-label text-label-md shadow-lg shadow-black/45">
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">workspace_premium</span>
+                            <span data-design-text-token="label-md">Visualizar certificado</span>
+                        </button>
+                    </footer>
+                </article>
+            </section>
+        </main>
+    </div>
+
+    <script>function switchPartTab(tab) {
+      var tabs = ['ingressos', 'certificados'];
+      tabs.forEach(function (id) {
+        var btn = document.getElementById('p-tab-' + id);
+        var panel = document.getElementById('p-panel-' + id);
+        if (id === tab) {
+          btn.setAttribute('aria-selected', 'true');
+          btn.className = 'px-md py-sm rounded-full bg-dark-primary-container text-white border border-dark-primary/50 font-label text-label-md shadow-md shadow-black/40';
+          panel.classList.remove('hidden');
+          panel.classList.add('grid');
+        } else {
+          btn.setAttribute('aria-selected', 'false');
+          btn.className = 'px-md py-sm rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface-variant font-label text-label-md shadow-md shadow-black/30';
+          panel.classList.add('hidden');
+          panel.classList.remove('grid');
+        }
+      });
+    }
+
+    var initialTab = window.location.hash.substring(1);
+    if (initialTab === 'certificados') {
+      switchPartTab(initialTab);
+    }</script>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/participante.js"></script>
+
+</body>
+</html>
