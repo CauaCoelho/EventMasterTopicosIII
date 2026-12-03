@@ -454,6 +454,59 @@ namespace EventMaster.Data.Migrations
                     b.ToTable("Participantes", (string)null);
                 });
 
+            modelBuilder.Entity("EventMaster.Domain.Entities.Usuario", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Ativo")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime>("DataCriacao")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.Property<int?>("OrganizadorId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("ParticipanteId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Perfil")
+                        .HasColumnType("int");
+
+                    b.Property<string>("SenhaHash")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Email")
+                        .IsUnique();
+
+                    b.HasIndex("OrganizadorId")
+                        .IsUnique()
+                        .HasFilter("[OrganizadorId] IS NOT NULL");
+
+                    b.HasIndex("ParticipanteId")
+                        .IsUnique()
+                        .HasFilter("[ParticipanteId] IS NOT NULL");
+
+                    b.ToTable("Usuarios");
+                });
+
             modelBuilder.Entity("EventMaster.Domain.Entities.Certificado", b =>
                 {
                     b.HasOne("EventMaster.Domain.Entities.CheckIn", "CheckIn")
@@ -569,6 +622,23 @@ namespace EventMaster.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("Evento");
+                });
+
+            modelBuilder.Entity("EventMaster.Domain.Entities.Usuario", b =>
+                {
+                    b.HasOne("EventMaster.Domain.Entities.Organizador", "Organizador")
+                        .WithOne()
+                        .HasForeignKey("EventMaster.Domain.Entities.Usuario", "OrganizadorId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("EventMaster.Domain.Entities.Participante", "Participante")
+                        .WithOne()
+                        .HasForeignKey("EventMaster.Domain.Entities.Usuario", "ParticipanteId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Organizador");
+
+                    b.Navigation("Participante");
                 });
 
             modelBuilder.Entity("EventMaster.Domain.Entities.CategoriaEvento", b =>

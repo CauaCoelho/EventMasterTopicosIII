@@ -1,5 +1,4 @@
-﻿
-using EventMaster.Domain.Entities;
+﻿using EventMaster.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace EventMaster.Data.Context;
@@ -12,6 +11,7 @@ public class EventMasterDbContext : DbContext
     {
     }
 
+    public DbSet<Usuario> Usuarios => Set<Usuario>();
     public DbSet<Evento> Eventos => Set<Evento>();
     public DbSet<Organizador> Organizadores => Set<Organizador>();
     public DbSet<LocalEvento> LocaisEvento => Set<LocalEvento>();
@@ -171,5 +171,35 @@ public class EventMasterDbContext : DbContext
         modelBuilder.Entity<Certificado>()
             .HasIndex(c => c.CodigoValidacao)
             .IsUnique();
+
+        // Usuário: e-mail único
+        modelBuilder.Entity<Usuario>()
+            .HasIndex(u => u.Email)
+            .IsUnique();
+
+        // Usuário -> Participante (1:1 opcional)
+        modelBuilder.Entity<Usuario>()
+            .HasOne(u => u.Participante)
+            .WithOne()
+            .HasForeignKey<Usuario>(u => u.ParticipanteId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        // Usuário -> Organizador (1:1 opcional)
+        modelBuilder.Entity<Usuario>()
+            .HasOne(u => u.Organizador)
+            .WithOne()
+            .HasForeignKey<Usuario>(u => u.OrganizadorId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        // Um participante ou organizador só pode estar vinculado a uma conta de usuário.
+        modelBuilder.Entity<Usuario>()
+            .HasIndex(u => u.ParticipanteId)
+            .IsUnique()
+            .HasFilter("[ParticipanteId] IS NOT NULL");
+
+        modelBuilder.Entity<Usuario>()
+            .HasIndex(u => u.OrganizadorId)
+            .IsUnique()
+            .HasFilter("[OrganizadorId] IS NOT NULL");
     }
 }
