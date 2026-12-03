@@ -4,11 +4,13 @@ using EventMaster.Domain.Entities;
 using EventMaster.Web.DTOs.Organizador;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace EventMaster.Web.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
+    [Authorize(Roles = "Administrador")]
     public class OrganizadoresController : ControllerBase
     {
         private readonly EventMasterDbContext _context;

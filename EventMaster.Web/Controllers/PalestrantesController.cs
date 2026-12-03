@@ -3,11 +3,13 @@ using EventMaster.Domain.Entities;
 using EventMaster.Web.DTOs.Palestrante;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace EventMaster.Web.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
+    [Authorize(Roles = "Administrador")]
     public class PalestrantesController : ControllerBase
     {
         private readonly EventMasterDbContext _context;
@@ -18,6 +20,7 @@ namespace EventMaster.Web.Controllers
         }
 
         // GET: api/palestrantes
+        [Authorize(Roles = "Administrador,Organizador")]
         [HttpGet]
         public async Task<IActionResult> Listar()
         {
@@ -36,6 +39,7 @@ namespace EventMaster.Web.Controllers
         }
 
         // GET: api/palestrantes/1
+        [Authorize(Roles = "Administrador,Organizador")]
         [HttpGet("{id:int}")]
         public async Task<IActionResult> ObterPorId(int id)
         {
@@ -53,6 +57,7 @@ namespace EventMaster.Web.Controllers
         }
 
         // POST: api/palestrantes
+        [Authorize(Roles = "Administrador")]
         [HttpPost]
         public async Task<IActionResult> Criar(PalestranteCreateDTO dto)
         {
@@ -92,6 +97,7 @@ namespace EventMaster.Web.Controllers
         }
 
         // PUT: api/palestrantes/1
+        [Authorize(Roles = "Administrador")]
         [HttpPut("{id:int}")]
         public async Task<IActionResult> Atualizar(
             int id,
@@ -136,6 +142,7 @@ namespace EventMaster.Web.Controllers
         }
 
         // DELETE: api/palestrantes/1
+        [Authorize(Roles = "Administrador")]
         [HttpDelete("{id:int}")]
         public async Task<IActionResult> Excluir(int id)
         {

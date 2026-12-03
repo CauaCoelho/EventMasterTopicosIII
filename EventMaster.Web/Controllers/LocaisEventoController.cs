@@ -3,11 +3,13 @@ using EventMaster.Domain.Entities;
 using EventMaster.Web.DTOs.LocalEvento;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace EventMaster.Web.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
+    [Authorize(Roles = "Administrador")]
     public class LocaisEventoController : ControllerBase
     {
         
@@ -20,6 +22,7 @@ namespace EventMaster.Web.Controllers
             }
 
             // GET: api/locaisevento
+            [AllowAnonymous]
             [HttpGet]
             public async Task<IActionResult> Listar()
             {
@@ -44,6 +47,7 @@ namespace EventMaster.Web.Controllers
             }
 
             // GET: api/locaisevento/1
+            [AllowAnonymous]
             [HttpGet("{id:int}")]
             public async Task<IActionResult> ObterPorId(int id)
             {
