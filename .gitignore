@@ -1,0 +1,12 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Compilação .NET
+**/bin/
+**/obj/
+
+# Arquivos temporários
+*.tmp
+*.log

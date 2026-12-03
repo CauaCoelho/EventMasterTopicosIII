@@ -44,7 +44,68 @@ namespace EventMaster.Data.Migrations
                     b.HasIndex("Nome")
                         .IsUnique();
 
-                    b.ToTable("CategoriasEvento");
+                    b.ToTable("CategoriasEvento", (string)null);
+                });
+
+            modelBuilder.Entity("EventMaster.Domain.Entities.Certificado", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CheckInId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("CodigoValidacao")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<DateTime>("DataEmissao")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Titulo")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CheckInId")
+                        .IsUnique();
+
+                    b.HasIndex("CodigoValidacao")
+                        .IsUnique();
+
+                    b.ToTable("Certificados", (string)null);
+                });
+
+            modelBuilder.Entity("EventMaster.Domain.Entities.CheckIn", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("DataHoraEntrada")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("IngressoId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Responsavel")
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IngressoId")
+                        .IsUnique();
+
+                    b.ToTable("CheckIns", (string)null);
                 });
 
             modelBuilder.Entity("EventMaster.Domain.Entities.Evento", b =>
@@ -94,7 +155,7 @@ namespace EventMaster.Data.Migrations
 
                     b.HasIndex("OrganizadorId");
 
-                    b.ToTable("Eventos");
+                    b.ToTable("Eventos", (string)null);
                 });
 
             modelBuilder.Entity("EventMaster.Domain.Entities.EventoPalestrante", b =>
@@ -124,11 +185,80 @@ namespace EventMaster.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("EventoId");
-
                     b.HasIndex("PalestranteId");
 
-                    b.ToTable("EventoPalestrante");
+                    b.HasIndex("EventoId", "PalestranteId")
+                        .IsUnique();
+
+                    b.ToTable("EventoPalestrante", (string)null);
+                });
+
+            modelBuilder.Entity("EventMaster.Domain.Entities.Ingresso", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Codigo")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<DateTime>("DataEmissao")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("InscricaoId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Codigo")
+                        .IsUnique();
+
+                    b.HasIndex("InscricaoId")
+                        .IsUnique();
+
+                    b.ToTable("Ingressos", (string)null);
+                });
+
+            modelBuilder.Entity("EventMaster.Domain.Entities.Inscricao", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("DataInscricao")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("EventoId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("LoteIngressoId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ParticipanteId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EventoId");
+
+                    b.HasIndex("LoteIngressoId");
+
+                    b.HasIndex("ParticipanteId", "EventoId")
+                        .IsUnique();
+
+                    b.ToTable("Inscricoes", (string)null);
                 });
 
             modelBuilder.Entity("EventMaster.Domain.Entities.LocalEvento", b =>
@@ -183,7 +313,49 @@ namespace EventMaster.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("LocaisEvento");
+                    b.ToTable("LocaisEvento", (string)null);
+                });
+
+            modelBuilder.Entity("EventMaster.Domain.Entities.LoteIngresso", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Ativo")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime>("DataFim")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DataInicio")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("EventoId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<decimal>("Preco")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<int>("QuantidadeDisponivel")
+                        .HasColumnType("int");
+
+                    b.Property<int>("QuantidadeVendida")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EventoId");
+
+                    b.ToTable("LotesIngresso", (string)null);
                 });
 
             modelBuilder.Entity("EventMaster.Domain.Entities.Organizador", b =>
@@ -213,7 +385,7 @@ namespace EventMaster.Data.Migrations
                     b.HasIndex("Email")
                         .IsUnique();
 
-                    b.ToTable("Organizadores");
+                    b.ToTable("Organizadores", (string)null);
                 });
 
             modelBuilder.Entity("EventMaster.Domain.Entities.Palestrante", b =>
@@ -241,7 +413,67 @@ namespace EventMaster.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Palestrantes");
+                    b.ToTable("Palestrantes", (string)null);
+                });
+
+            modelBuilder.Entity("EventMaster.Domain.Entities.Participante", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CPF")
+                        .HasMaxLength(14)
+                        .HasColumnType("nvarchar(14)");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.Property<string>("Telefone")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CPF")
+                        .IsUnique()
+                        .HasFilter("[CPF] IS NOT NULL");
+
+                    b.HasIndex("Email")
+                        .IsUnique();
+
+                    b.ToTable("Participantes", (string)null);
+                });
+
+            modelBuilder.Entity("EventMaster.Domain.Entities.Certificado", b =>
+                {
+                    b.HasOne("EventMaster.Domain.Entities.CheckIn", "CheckIn")
+                        .WithOne("Certificado")
+                        .HasForeignKey("EventMaster.Domain.Entities.Certificado", "CheckInId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("CheckIn");
+                });
+
+            modelBuilder.Entity("EventMaster.Domain.Entities.CheckIn", b =>
+                {
+                    b.HasOne("EventMaster.Domain.Entities.Ingresso", "Ingresso")
+                        .WithOne("CheckIn")
+                        .HasForeignKey("EventMaster.Domain.Entities.CheckIn", "IngressoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Ingresso");
                 });
 
             modelBuilder.Entity("EventMaster.Domain.Entities.Evento", b =>
@@ -274,15 +506,15 @@ namespace EventMaster.Data.Migrations
             modelBuilder.Entity("EventMaster.Domain.Entities.EventoPalestrante", b =>
                 {
                     b.HasOne("EventMaster.Domain.Entities.Evento", "Evento")
-                        .WithMany()
+                        .WithMany("EventoPalestrante")
                         .HasForeignKey("EventoId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("EventMaster.Domain.Entities.Palestrante", "Palestrante")
                         .WithMany("EventoPalestrante")
                         .HasForeignKey("PalestranteId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Evento");
@@ -290,14 +522,88 @@ namespace EventMaster.Data.Migrations
                     b.Navigation("Palestrante");
                 });
 
+            modelBuilder.Entity("EventMaster.Domain.Entities.Ingresso", b =>
+                {
+                    b.HasOne("EventMaster.Domain.Entities.Inscricao", "Inscricao")
+                        .WithOne("Ingresso")
+                        .HasForeignKey("EventMaster.Domain.Entities.Ingresso", "InscricaoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Inscricao");
+                });
+
+            modelBuilder.Entity("EventMaster.Domain.Entities.Inscricao", b =>
+                {
+                    b.HasOne("EventMaster.Domain.Entities.Evento", "Evento")
+                        .WithMany()
+                        .HasForeignKey("EventoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("EventMaster.Domain.Entities.LoteIngresso", "LoteIngresso")
+                        .WithMany("Inscricoes")
+                        .HasForeignKey("LoteIngressoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("EventMaster.Domain.Entities.Participante", "Participante")
+                        .WithMany("Inscricoes")
+                        .HasForeignKey("ParticipanteId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Evento");
+
+                    b.Navigation("LoteIngresso");
+
+                    b.Navigation("Participante");
+                });
+
+            modelBuilder.Entity("EventMaster.Domain.Entities.LoteIngresso", b =>
+                {
+                    b.HasOne("EventMaster.Domain.Entities.Evento", "Evento")
+                        .WithMany()
+                        .HasForeignKey("EventoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Evento");
+                });
+
             modelBuilder.Entity("EventMaster.Domain.Entities.CategoriaEvento", b =>
                 {
                     b.Navigation("Eventos");
                 });
 
+            modelBuilder.Entity("EventMaster.Domain.Entities.CheckIn", b =>
+                {
+                    b.Navigation("Certificado");
+                });
+
+            modelBuilder.Entity("EventMaster.Domain.Entities.Evento", b =>
+                {
+                    b.Navigation("EventoPalestrante");
+                });
+
+            modelBuilder.Entity("EventMaster.Domain.Entities.Ingresso", b =>
+                {
+                    b.Navigation("CheckIn");
+                });
+
+            modelBuilder.Entity("EventMaster.Domain.Entities.Inscricao", b =>
+                {
+                    b.Navigation("Ingresso");
+                });
+
             modelBuilder.Entity("EventMaster.Domain.Entities.LocalEvento", b =>
                 {
                     b.Navigation("Eventos");
+                });
+
+            modelBuilder.Entity("EventMaster.Domain.Entities.LoteIngresso", b =>
+                {
+                    b.Navigation("Inscricoes");
                 });
 
             modelBuilder.Entity("EventMaster.Domain.Entities.Organizador", b =>
@@ -308,6 +614,11 @@ namespace EventMaster.Data.Migrations
             modelBuilder.Entity("EventMaster.Domain.Entities.Palestrante", b =>
                 {
                     b.Navigation("EventoPalestrante");
+                });
+
+            modelBuilder.Entity("EventMaster.Domain.Entities.Participante", b =>
+                {
+                    b.Navigation("Inscricoes");
                 });
 #pragma warning restore 612, 618
         }
