@@ -5,6 +5,7 @@ using EventMaster.Web.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using QRCoder;
 
 namespace EventMaster.Web.Controllers;
 
@@ -74,13 +75,87 @@ public class IngressosController : ControllerBase
                 i.Inscricao.ParticipanteId == participanteId);
 
         if (ingresso == null)
+        {
             return NotFound(new
             {
                 mensagem = "Ingresso não encontrado."
             });
+        }
 
         return Ok(
             InscricaoService.MapearIngresso(ingresso));
+    }
+
+    // GET: api/Ingressos/1/qrcode
+    [HttpGet("{id:int}/qrcode")]
+    [ProducesResponseType(
+        typeof(FileContentResult), 200, "image/png")]
+    [ResponseCache(
+        NoStore = true,
+        Location = ResponseCacheLocation.None)]
+    public async Task<IActionResult> GerarQrCode(int id)
+    {
+        var usuario = await _usuarioAtual.ObterAsync();
+
+        if (usuario == null ||
+            usuario.Perfil != PerfilUsuario.Participante ||
+            !usuario.ParticipanteId.HasValue)
+        {
+            return Forbid();
+        }
+
+        var participanteId =
+            usuario.ParticipanteId.Value;
+
+        var ingresso = await _context.Ingressos
+            .AsNoTracking()
+            .Include(i => i.Inscricao)
+                .ThenInclude(i => i.Evento)
+            .FirstOrDefaultAsync(i =>
+                i.Id == id &&
+                i.Inscricao.ParticipanteId == participanteId);
+
+        if (ingresso == null)
+        {
+            return NotFound(new
+            {
+                mensagem = "Ingresso não encontrado."
+            });
+        }
+
+        if (ingresso.Status != StatusIngresso.Valido ||
+            ingresso.Inscricao.Status !=
+                StatusInscricao.Confirmada)
+        {
+            return Conflict(new
+            {
+                mensagem =
+                    "O ingresso não está disponível para utilização."
+            });
+        }
+
+        if (ingresso.Inscricao.Evento.Status !=
+                StatusEvento.Publicado ||
+            ingresso.Inscricao.Evento.DataFim < DateTime.Now)
+        {
+            return Conflict(new
+            {
+                mensagem =
+                    "O evento não está disponível para check-in."
+            });
+        }
+
+        using var gerador = new QRCodeGenerator();
+
+        using var dadosQrCode = gerador.CreateQrCode(
+            ingresso.Codigo,
+            QRCodeGenerator.ECCLevel.Q);
+
+        using var qrCode = new PngByteQRCode(dadosQrCode);
+
+        byte[] imagem = qrCode.GetGraphic(10);
+
+        return File(imagem, "image/png");
     }
 
     private IQueryable<Ingresso> ConsultaCompleta()
