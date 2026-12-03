@@ -30,6 +30,7 @@ builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<TokenService>();
 builder.Services.AddScoped<UsuarioAtualService>();
 builder.Services.AddScoped<InscricaoService>();
+builder.Services.AddScoped<CertificadoService>();
 
 builder.Services.AddScoped<
     IPasswordHasher<Usuario>,
