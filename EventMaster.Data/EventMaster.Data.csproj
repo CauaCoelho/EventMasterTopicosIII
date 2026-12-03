@@ -30,7 +30,6 @@
   <ItemGroup>
     <Folder Include="Configurations\" />
     <Folder Include="Integrations\" />
-    <Folder Include="Seed\" />
     <Folder Include="Repositories\" />
   </ItemGroup>
 

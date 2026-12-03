@@ -3,12 +3,14 @@ using EventMaster.Domain.Entities;
 using EventMaster.Web.DTOs.CategoriaEvento;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace EventMaster.Web.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    public class CategoriasEventoController :ControllerBase
+    [Authorize(Roles = "Administrador")]
+    public class CategoriasEventoController : ControllerBase
     {
         private readonly EventMasterDbContext _context;
 
@@ -18,6 +20,7 @@ namespace EventMaster.Web.Controllers
         }
 
         // GET: api/categoriasevento
+        [AllowAnonymous]
         [HttpGet]
         public async Task<IActionResult> Listar()
         {
@@ -35,6 +38,7 @@ namespace EventMaster.Web.Controllers
         }
 
         // GET: api/categoriasevento/1
+        [AllowAnonymous]
         [HttpGet("{id:int}")]
         public async Task<IActionResult> ObterPorId(int id)
         {

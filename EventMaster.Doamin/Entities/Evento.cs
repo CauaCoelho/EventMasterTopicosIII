@@ -5,10 +5,8 @@ namespace EventMaster.Domain.Entities
 {
     public class Evento
     {
-        //Construtor utilizado pelo Entity Framework
         private Evento() { }
 
-        //private set obriga que a propriedade só possa ser alterada dentro da própria classe, garantindo encapsulamento e integridade dos dados.
         public int Id { get; private set; }
 
         [Required(ErrorMessage = "O nome do evento é obrigatório.")]
@@ -29,15 +27,14 @@ namespace EventMaster.Domain.Entities
 
         public StatusEvento Status { get; private set; }
 
-        // Chaves estrangeiras
         public int OrganizadorId { get; private set; }
         public int LocalEventoId { get; private set; }
         public int CategoriaEventoId { get; private set; }
 
-        // Propriedades de navegação
         public Organizador Organizador { get; private set; } = null!;
         public LocalEvento LocalEvento { get; private set; } = null!;
         public CategoriaEvento CategoriaEvento { get; private set; } = null!;
+
         public ICollection<EventoPalestrante> EventoPalestrante
         { get; private set; } = new List<EventoPalestrante>();
 
@@ -58,7 +55,8 @@ namespace EventMaster.Domain.Entities
                 capacidade,
                 organizadorId,
                 localEventoId,
-                categoriaEventoId); ;
+                categoriaEventoId);
+
             return new Evento
             {
                 Nome = nome.Trim(),
@@ -71,8 +69,8 @@ namespace EventMaster.Domain.Entities
                 CategoriaEventoId = categoriaEventoId,
                 Status = StatusEvento.Rascunho
             };
-
         }
+
         public void Atualizar(
             string nome,
             string descricao,
@@ -83,14 +81,21 @@ namespace EventMaster.Domain.Entities
             int localEventoId,
             int categoriaEventoId)
         {
+            if (Status != StatusEvento.Rascunho)
+            {
+                throw new InvalidOperationException(
+                    "Somente eventos em rascunho podem ser editados.");
+            }
+
             Validar(
-              nome,
-              dataInicio,
-              dataFim,
-              capacidade,
-              organizadorId,
-              localEventoId,
-              categoriaEventoId); ;
+                nome,
+                dataInicio,
+                dataFim,
+                capacidade,
+                organizadorId,
+                localEventoId,
+                categoriaEventoId);
+
             Nome = nome.Trim();
             Descricao = descricao?.Trim() ?? string.Empty;
             DataInicio = dataInicio;
@@ -101,6 +106,22 @@ namespace EventMaster.Domain.Entities
             CategoriaEventoId = categoriaEventoId;
         }
 
+        public void Publicar()
+        {
+            if (Status != StatusEvento.Rascunho)
+            {
+                throw new InvalidOperationException(
+                    "Somente eventos em rascunho podem ser publicados.");
+            }
+
+            if (DataInicio <= DateTime.Now)
+            {
+                throw new InvalidOperationException(
+                    "Não é possível publicar um evento cuja data de início já passou.");
+            }
+
+            Status = StatusEvento.Publicado;
+        }
 
         private static void Validar(
             string nome,
@@ -142,6 +163,5 @@ namespace EventMaster.Domain.Entities
                 throw new ArgumentException(
                     "Selecione uma categoria válida.", nameof(categoriaEventoId));
         }
-
     }
 }

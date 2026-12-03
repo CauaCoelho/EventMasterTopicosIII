@@ -1,6 +1,9 @@
 ﻿using EventMaster.Data.Context;
 using EventMaster.Domain.Entities;
+using EventMaster.Domain.Enums;
 using EventMaster.Web.DTOs.EventoPalestrante;
+using EventMaster.Web.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -11,30 +14,54 @@ namespace EventMaster.Web.Controllers
     public class EventoPalestrantesController : ControllerBase
     {
         private readonly EventMasterDbContext _context;
+        private readonly UsuarioAtualService _usuarioAtual;
 
         public EventoPalestrantesController(
-            EventMasterDbContext context)
+            EventMasterDbContext context,
+            UsuarioAtualService usuarioAtual)
         {
             _context = context;
+            _usuarioAtual = usuarioAtual;
         }
 
-        // GET: api/EventoPalestrantes
+        [AllowAnonymous]
         [HttpGet]
         public async Task<ActionResult<IEnumerable<EventoPalestranteResponseDTO>>>
             Listar()
         {
-            var associacoes = await _context.EventoPalestrantes
+            var usuario = await _usuarioAtual.ObterAsync();
+
+            var consulta = _context.EventoPalestrantes
                 .AsNoTracking()
                 .Include(ep => ep.Evento)
                 .Include(ep => ep.Palestrante)
-                .Select(ep => MapearResposta(ep))
-                .ToListAsync();
+                .AsQueryable();
 
-            return Ok(associacoes);
+            if (usuario?.Perfil == PerfilUsuario.Administrador)
+            {
+                // Administrador consulta todas as associações.
+            }
+            else if (usuario?.Perfil == PerfilUsuario.Organizador)
+            {
+                var organizadorId = usuario.OrganizadorId;
+
+                consulta = consulta.Where(ep =>
+                    ep.Evento.Status == StatusEvento.Publicado ||
+                    ep.Evento.OrganizadorId == organizadorId);
+            }
+            else
+            {
+                consulta = consulta.Where(ep =>
+                    ep.Evento.Status == StatusEvento.Publicado);
+            }
+
+            var associacoes = await consulta.ToListAsync();
+
+            return Ok(associacoes.Select(MapearResposta));
         }
 
-        // GET: api/EventoPalestrantes/5
-        [HttpGet("{id}")]
+        [AllowAnonymous]
+        [HttpGet("{id:int}")]
         public async Task<ActionResult<EventoPalestranteResponseDTO>>
             BuscarPorId(int id)
         {
@@ -50,21 +77,40 @@ namespace EventMaster.Web.Controllers
                     mensagem = "Associação não encontrada."
                 });
 
+            if (associacao.Evento.Status != StatusEvento.Publicado &&
+                !await _usuarioAtual.PodeGerenciarEventoAsync(
+                    associacao.EventoId))
+            {
+                return NotFound(new
+                {
+                    mensagem = "Associação não encontrada."
+                });
+            }
+
             return Ok(MapearResposta(associacao));
         }
 
-        // POST: api/EventoPalestrantes
+        [Authorize(Roles = "Organizador,Administrador")]
         [HttpPost]
         public async Task<ActionResult<EventoPalestranteResponseDTO>>
             Criar(EventoPalestranteCreateDTO dto)
         {
-            var eventoExiste = await _context.Eventos
-                .AnyAsync(e => e.Id == dto.EventoId);
+            var evento = await _context.Eventos
+                .FirstOrDefaultAsync(e => e.Id == dto.EventoId);
 
-            if (!eventoExiste)
-                return BadRequest(new
+            if (evento == null)
+                return NotFound(new
                 {
-                    mensagem = "O evento informado não existe."
+                    mensagem = "Evento não encontrado."
+                });
+
+            if (!await _usuarioAtual.PodeGerenciarEventoAsync(dto.EventoId))
+                return Forbid();
+
+            if (evento.Status != StatusEvento.Rascunho)
+                return Conflict(new
+                {
+                    mensagem = "A programação somente pode ser alterada em eventos em rascunho."
                 });
 
             var palestranteExiste = await _context.Palestrantes
@@ -82,10 +128,19 @@ namespace EventMaster.Web.Controllers
                     ep.PalestranteId == dto.PalestranteId);
 
             if (associacaoExiste)
-                return BadRequest(new
+                return Conflict(new
                 {
                     mensagem = "Este palestrante já está associado ao evento."
                 });
+
+            if (dto.DataInicio < evento.DataInicio ||
+                dto.DataFim > evento.DataFim)
+            {
+                return BadRequest(new
+                {
+                    mensagem = "A palestra deve ocorrer dentro do período do evento."
+                });
+            }
 
             try
             {
@@ -114,15 +169,23 @@ namespace EventMaster.Web.Controllers
             {
                 return BadRequest(new { mensagem = ex.Message });
             }
+            catch (DbUpdateException)
+            {
+                return Conflict(new
+                {
+                    mensagem = "Não foi possível registrar a associação."
+                });
+            }
         }
 
-        // PUT: api/EventoPalestrantes/5
-        [HttpPut("{id}")]
+        [Authorize(Roles = "Organizador,Administrador")]
+        [HttpPut("{id:int}")]
         public async Task<IActionResult> Atualizar(
             int id,
             EventoPalestranteUpdateDTO dto)
         {
             var associacao = await _context.EventoPalestrantes
+                .Include(ep => ep.Evento)
                 .FirstOrDefaultAsync(ep => ep.Id == id);
 
             if (associacao == null)
@@ -130,6 +193,27 @@ namespace EventMaster.Web.Controllers
                 {
                     mensagem = "Associação não encontrada."
                 });
+
+            if (!await _usuarioAtual.PodeGerenciarEventoAsync(
+                associacao.EventoId))
+            {
+                return Forbid();
+            }
+
+            if (associacao.Evento.Status != StatusEvento.Rascunho)
+                return Conflict(new
+                {
+                    mensagem = "A programação somente pode ser alterada em eventos em rascunho."
+                });
+
+            if (dto.DataInicio < associacao.Evento.DataInicio ||
+                dto.DataFim > associacao.Evento.DataFim)
+            {
+                return BadRequest(new
+                {
+                    mensagem = "A palestra deve ocorrer dentro do período do evento."
+                });
+            }
 
             try
             {
@@ -148,17 +232,30 @@ namespace EventMaster.Web.Controllers
             }
         }
 
-        // DELETE: api/EventoPalestrantes/5
-        [HttpDelete("{id}")]
+        [Authorize(Roles = "Organizador,Administrador")]
+        [HttpDelete("{id:int}")]
         public async Task<IActionResult> Excluir(int id)
         {
             var associacao = await _context.EventoPalestrantes
+                .Include(ep => ep.Evento)
                 .FirstOrDefaultAsync(ep => ep.Id == id);
 
             if (associacao == null)
                 return NotFound(new
                 {
                     mensagem = "Associação não encontrada."
+                });
+
+            if (!await _usuarioAtual.PodeGerenciarEventoAsync(
+                associacao.EventoId))
+            {
+                return Forbid();
+            }
+
+            if (associacao.Evento.Status != StatusEvento.Rascunho)
+                return Conflict(new
+                {
+                    mensagem = "A programação somente pode ser alterada em eventos em rascunho."
                 });
 
             _context.EventoPalestrantes.Remove(associacao);

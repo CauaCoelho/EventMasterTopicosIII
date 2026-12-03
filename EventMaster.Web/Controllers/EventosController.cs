@@ -1,6 +1,10 @@
-﻿using EventMaster.Data.Context;
+﻿
+using EventMaster.Data.Context;
 using EventMaster.Domain.Entities;
+using EventMaster.Domain.Enums;
 using EventMaster.Web.DTOs.Evento;
+using EventMaster.Web.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -11,41 +15,33 @@ namespace EventMaster.Web.Controllers
     public class EventosController : ControllerBase
     {
         private readonly EventMasterDbContext _context;
+        private readonly UsuarioAtualService _usuarioAtual;
 
-        public EventosController(EventMasterDbContext context)
+        public EventosController(
+            EventMasterDbContext context,
+            UsuarioAtualService usuarioAtual)
         {
             _context = context;
+            _usuarioAtual = usuarioAtual;
         }
 
         // GET: api/eventos
+        [AllowAnonymous]
         [HttpGet]
-        [ProducesResponseType(typeof(IEnumerable<EventoResponseDTO>), 200)]
         public async Task<IActionResult> Listar()
         {
             var eventos = await _context.Eventos
                 .AsNoTracking()
-                .Select(e => new EventoResponseDTO
-                {
-                    Id = e.Id,
-                    Nome = e.Nome,
-                    Descricao = e.Descricao,
-                    DataInicio = e.DataInicio,
-                    DataFim = e.DataFim,
-                    Capacidade = e.Capacidade,
-                     OrganizadorId = e.OrganizadorId,
-                     LocalEventoId = e.LocalEventoId,
-                     CategoriaEventoId = e.CategoriaEventoId,
-                    Status = e.Status
-                })
+                .Where(e => e.Status == StatusEvento.Publicado)
+                .OrderBy(e => e.DataInicio)
                 .ToListAsync();
 
-            return Ok(eventos);
+            return Ok(eventos.Select(MapearResposta));
         }
 
         // GET: api/eventos/1
+        [AllowAnonymous]
         [HttpGet("{id:int}")]
-        [ProducesResponseType(typeof(EventoResponseDTO), 200)]
-        [ProducesResponseType(404)]
         public async Task<IActionResult> ObterPorId(int id)
         {
             var evento = await _context.Eventos
@@ -58,25 +54,73 @@ namespace EventMaster.Web.Controllers
                     mensagem = "Evento não encontrado."
                 });
 
+            if (evento.Status != StatusEvento.Publicado &&
+                !await _usuarioAtual.PodeGerenciarEventoAsync(id))
+            {
+                return NotFound(new
+                {
+                    mensagem = "Evento não encontrado."
+                });
+            }
+
             return Ok(MapearResposta(evento));
         }
 
+        // GET: api/eventos/meus
+        [Authorize(Roles = "Organizador,Administrador")]
+        [HttpGet("meus")]
+        public async Task<IActionResult> MeusEventos()
+        {
+            var usuario = await _usuarioAtual.ObterAsync();
+
+            if (usuario == null)
+                return Unauthorized();
+
+            var consulta = _context.Eventos.AsNoTracking();
+
+            if (usuario.Perfil == PerfilUsuario.Organizador)
+            {
+                if (!usuario.OrganizadorId.HasValue)
+                    return Forbid();
+
+                consulta = consulta.Where(
+                    e => e.OrganizadorId ==
+                         usuario.OrganizadorId.Value);
+            }
+
+            var eventos = await consulta
+                .OrderBy(e => e.DataInicio)
+                .ToListAsync();
+
+            return Ok(eventos.Select(MapearResposta));
+        }
+
         // POST: api/eventos
+        [Authorize(Roles = "Organizador,Administrador")]
         [HttpPost]
-        [ProducesResponseType(typeof(EventoResponseDTO), 201)]
-        [ProducesResponseType(400)]
         public async Task<IActionResult> Criar(EventoCreateDTO dto)
         {
+            var usuario = await _usuarioAtual.ObterAsync();
+
+            if (usuario == null)
+                return Unauthorized();
+
+            if (usuario.Perfil == PerfilUsuario.Organizador &&
+                usuario.OrganizadorId != dto.OrganizadorId)
+            {
+                return Forbid();
+            }
+
             try
             {
-                var erroRelacionamentos = await ValidarRelacionamentosAsync(
+                var erro = await ValidarRelacionamentosAsync(
                     dto.OrganizadorId,
                     dto.LocalEventoId,
                     dto.CategoriaEventoId,
                     dto.Capacidade);
 
-                if (erroRelacionamentos != null)
-                    return BadRequest(new { mensagem = erroRelacionamentos });
+                if (erro != null)
+                    return BadRequest(new { mensagem = erro });
 
                 var evento = Evento.Criar(
                     dto.Nome,
@@ -86,20 +130,15 @@ namespace EventMaster.Web.Controllers
                     dto.Capacidade,
                     dto.OrganizadorId,
                     dto.LocalEventoId,
-                    dto.CategoriaEventoId
-                );
+                    dto.CategoriaEventoId);
 
                 _context.Eventos.Add(evento);
-
                 await _context.SaveChangesAsync();
-
-                var resposta = MapearResposta(evento);
 
                 return CreatedAtAction(
                     nameof(ObterPorId),
                     new { id = evento.Id },
-                    resposta
-                );
+                    MapearResposta(evento));
             }
             catch (ArgumentException ex)
             {
@@ -108,10 +147,8 @@ namespace EventMaster.Web.Controllers
         }
 
         // PUT: api/eventos/1
+        [Authorize(Roles = "Organizador,Administrador")]
         [HttpPut("{id:int}")]
-        [ProducesResponseType(204)]
-        [ProducesResponseType(400)]
-        [ProducesResponseType(404)]
         public async Task<IActionResult> Atualizar(
             int id,
             EventoUpdateDTO dto)
@@ -125,16 +162,30 @@ namespace EventMaster.Web.Controllers
                     mensagem = "Evento não encontrado."
                 });
 
+            if (!await _usuarioAtual.PodeGerenciarEventoAsync(id))
+                return Forbid();
+
+            var usuario = await _usuarioAtual.ObterAsync();
+
+            if (usuario == null)
+                return Unauthorized();
+
+            if (usuario.Perfil == PerfilUsuario.Organizador &&
+                usuario.OrganizadorId != dto.OrganizadorId)
+            {
+                return Forbid();
+            }
+
             try
             {
-                var erroRelacionamentos = await ValidarRelacionamentosAsync(
+                var erro = await ValidarRelacionamentosAsync(
                     dto.OrganizadorId,
                     dto.LocalEventoId,
                     dto.CategoriaEventoId,
                     dto.Capacidade);
 
-                if (erroRelacionamentos != null)
-                    return BadRequest(new { mensagem = erroRelacionamentos });
+                if (erro != null)
+                    return BadRequest(new { mensagem = erro });
 
                 evento.Atualizar(
                     dto.Nome,
@@ -144,8 +195,7 @@ namespace EventMaster.Web.Controllers
                     dto.Capacidade,
                     dto.OrganizadorId,
                     dto.LocalEventoId,
-                    dto.CategoriaEventoId
-                );
+                    dto.CategoriaEventoId);
 
                 await _context.SaveChangesAsync();
 
@@ -155,12 +205,46 @@ namespace EventMaster.Web.Controllers
             {
                 return BadRequest(new { mensagem = ex.Message });
             }
+            catch (InvalidOperationException ex)
+            {
+                return Conflict(new { mensagem = ex.Message });
+            }
+        }
+
+        // PATCH: api/eventos/1/publicar
+        [Authorize(Roles = "Organizador,Administrador")]
+        [HttpPatch("{id:int}/publicar")]
+        public async Task<IActionResult> Publicar(int id)
+        {
+            var evento = await _context.Eventos
+                .FirstOrDefaultAsync(e => e.Id == id);
+
+            if (evento == null)
+                return NotFound(new
+                {
+                    mensagem = "Evento não encontrado."
+                });
+
+            if (!await _usuarioAtual.PodeGerenciarEventoAsync(id))
+                return Forbid();
+
+            try
+            {
+                evento.Publicar();
+
+                await _context.SaveChangesAsync();
+
+                return Ok(MapearResposta(evento));
+            }
+            catch (InvalidOperationException ex)
+            {
+                return Conflict(new { mensagem = ex.Message });
+            }
         }
 
         // DELETE: api/eventos/1
+        [Authorize(Roles = "Organizador,Administrador")]
         [HttpDelete("{id:int}")]
-        [ProducesResponseType(204)]
-        [ProducesResponseType(404)]
         public async Task<IActionResult> Excluir(int id)
         {
             var evento = await _context.Eventos
@@ -172,11 +256,42 @@ namespace EventMaster.Web.Controllers
                     mensagem = "Evento não encontrado."
                 });
 
-            _context.Eventos.Remove(evento);
+            if (!await _usuarioAtual.PodeGerenciarEventoAsync(id))
+                return Forbid();
 
-            await _context.SaveChangesAsync();
+            if (evento.Status != StatusEvento.Rascunho)
+            {
+                return Conflict(new
+                {
+                    mensagem = "Somente eventos em rascunho podem ser excluídos."
+                });
+            }
 
-            return NoContent();
+            var possuiInscricoes = await _context.Inscricoes
+                .AnyAsync(i => i.EventoId == id);
+
+            if (possuiInscricoes)
+            {
+                return Conflict(new
+                {
+                    mensagem = "O evento possui inscrições vinculadas."
+                });
+            }
+
+            try
+            {
+                _context.Eventos.Remove(evento);
+                await _context.SaveChangesAsync();
+
+                return NoContent();
+            }
+            catch (DbUpdateException)
+            {
+                return Conflict(new
+                {
+                    mensagem = "Não foi possível excluir o evento. Verifique os registros vinculados."
+                });
+            }
         }
 
         private static EventoResponseDTO MapearResposta(Evento evento)
@@ -197,10 +312,10 @@ namespace EventMaster.Web.Controllers
         }
 
         private async Task<string?> ValidarRelacionamentosAsync(
-    int organizadorId,
-    int localEventoId,
-    int categoriaEventoId,
-    int capacidadeEvento)
+            int organizadorId,
+            int localEventoId,
+            int categoriaEventoId,
+            int capacidadeEvento)
         {
             if (!await _context.Organizadores
                 .AnyAsync(o => o.Id == organizadorId))
