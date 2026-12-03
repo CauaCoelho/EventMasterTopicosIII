@@ -32,6 +32,19 @@ builder.Services.AddScoped<UsuarioAtualService>();
 builder.Services.AddScoped<InscricaoService>();
 builder.Services.AddScoped<CertificadoService>();
 
+// Integração com a API externa ViaCEP
+builder.Services.AddHttpClient<CepService>(client =>
+{
+    client.BaseAddress =
+        new Uri("https://viacep.com.br/");
+
+    client.Timeout =
+        TimeSpan.FromSeconds(10);
+
+    client.DefaultRequestHeaders.Accept.ParseAdd(
+        "application/json");
+});
+
 builder.Services.AddScoped<
     IPasswordHasher<Usuario>,
     PasswordHasher<Usuario>
