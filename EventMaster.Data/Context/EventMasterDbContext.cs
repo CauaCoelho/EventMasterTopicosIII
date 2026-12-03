@@ -26,6 +26,10 @@ public class EventMasterDbContext : DbContext
     public DbSet<Ingresso> Ingressos => Set<Ingresso>();
     public DbSet<CheckIn> CheckIns => Set<CheckIn>();
     public DbSet<Certificado> Certificados => Set<Certificado>();
+    public DbSet<Pagamento> Pagamentos => Set<Pagamento>();
+    public DbSet<AvaliacaoEvento> AvaliacoesEvento => Set<AvaliacaoEvento>();
+    public DbSet<FavoritoEvento> FavoritosEvento => Set<FavoritoEvento>();
+    public DbSet<Notificacao> Notificacoes => Set<Notificacao>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -46,6 +50,10 @@ public class EventMasterDbContext : DbContext
         modelBuilder.Entity<Ingresso>().ToTable("Ingressos");
         modelBuilder.Entity<CheckIn>().ToTable("CheckIns");
         modelBuilder.Entity<Certificado>().ToTable("Certificados");
+        modelBuilder.Entity<Pagamento>().ToTable("Pagamentos");
+        modelBuilder.Entity<AvaliacaoEvento>().ToTable("AvaliacoesEvento");
+        modelBuilder.Entity<FavoritoEvento>().ToTable("FavoritosEvento");
+        modelBuilder.Entity<Notificacao>().ToTable("Notificacoes");
 
         // Evento -> Organizador (N:1)
         modelBuilder.Entity<Evento>()
@@ -201,5 +209,65 @@ public class EventMasterDbContext : DbContext
             .HasIndex(u => u.OrganizadorId)
             .IsUnique()
             .HasFilter("[OrganizadorId] IS NOT NULL");
+
+        // Pagamento -> Inscrição (1:N)
+        modelBuilder.Entity<Pagamento>()
+            .HasOne(p => p.Inscricao)
+            .WithMany(i => i.Pagamentos)
+            .HasForeignKey(p => p.InscricaoId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<Pagamento>()
+            .Property(p => p.Valor)
+            .HasPrecision(10, 2);
+
+        // Avaliação -> Participante (N:1)
+        modelBuilder.Entity<AvaliacaoEvento>()
+            .HasOne(a => a.Participante)
+            .WithMany()
+            .HasForeignKey(a => a.ParticipanteId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        // Avaliação -> Evento (N:1)
+        modelBuilder.Entity<AvaliacaoEvento>()
+            .HasOne(a => a.Evento)
+            .WithMany()
+            .HasForeignKey(a => a.EventoId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        // Um participante só pode avaliar um evento uma vez.
+        modelBuilder.Entity<AvaliacaoEvento>()
+            .HasIndex(a => new { a.ParticipanteId, a.EventoId })
+            .IsUnique();
+
+        // Favorito -> Participante (N:1)
+        modelBuilder.Entity<FavoritoEvento>()
+            .HasOne(f => f.Participante)
+            .WithMany()
+            .HasForeignKey(f => f.ParticipanteId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        // Favorito -> Evento (N:1)
+        modelBuilder.Entity<FavoritoEvento>()
+            .HasOne(f => f.Evento)
+            .WithMany()
+            .HasForeignKey(f => f.EventoId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        // Um participante não pode favoritar o mesmo evento duas vezes.
+        modelBuilder.Entity<FavoritoEvento>()
+            .HasIndex(f => new { f.ParticipanteId, f.EventoId })
+            .IsUnique();
+
+        // Notificação -> Usuário (N:1)
+        modelBuilder.Entity<Notificacao>()
+            .HasOne(n => n.Usuario)
+            .WithMany()
+            .HasForeignKey(n => n.UsuarioId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        // Índice para facilitar a consulta das notificações de um usuário.
+        modelBuilder.Entity<Notificacao>()
+            .HasIndex(n => new { n.UsuarioId, n.DataCriacao });
     }
 }

@@ -27,6 +27,9 @@ public class Inscricao
 
     public Ingresso? Ingresso { get; private set; }
 
+    public ICollection<Pagamento> Pagamentos { get; private set; }
+        = new List<Pagamento>();
+
     public static Inscricao Criar(
         int participanteId,
         int eventoId,
