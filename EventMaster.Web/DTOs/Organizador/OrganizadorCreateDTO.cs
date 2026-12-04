@@ -16,5 +16,8 @@ namespace EventMaster.Web.DTOs.Organizador
         [Phone]
         [StringLength(20)]
         public string Telefone { get; set; } = string.Empty;
+
+        [StringLength(100, MinimumLength = 8)]
+        public string? Senha { get; set; }
     }
 }

@@ -1,4 +1,6 @@
-﻿using EventMaster.Data.Context;
+﻿using EventMaster.Domain.Enums;
+using Microsoft.AspNetCore.Identity;
+using EventMaster.Data.Context;
 using EventMaster.Domain.Entities;
 using EventMaster.Web.DTOs.Organizador;
 using Microsoft.AspNetCore.Mvc;
@@ -60,8 +62,9 @@ namespace EventMaster.Web.Controllers
         {
             try
             {
-                bool emailExiste = await _context.Organizadores
-                    .AnyAsync(o => o.Email == dto.Email);
+                var email = dto.Email.Trim().ToLowerInvariant();
+                await using var transacao = await _context.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable);
+                bool emailExiste = await _context.Organizadores.AnyAsync(o => o.Email == email) || await _context.Usuarios.AnyAsync(u => u.Email == email);
 
                 if (emailExiste)
                     return BadRequest(new
@@ -79,6 +82,14 @@ namespace EventMaster.Web.Controllers
 
                 await _context.SaveChangesAsync();
 
+                if (!string.IsNullOrWhiteSpace(dto.Senha))
+                {
+                    var usuario = Usuario.Criar(organizador.Nome, organizador.Email, "TEMPORARIO", PerfilUsuario.Organizador, organizadorId: organizador.Id);
+                    usuario.AtualizarSenha(new PasswordHasher<Usuario>().HashPassword(usuario, dto.Senha));
+                    _context.Usuarios.Add(usuario);
+                    await _context.SaveChangesAsync();
+                }
+                await transacao.CommitAsync();
                 var resposta = MapearResposta(organizador);
 
                 return CreatedAtAction(
@@ -87,6 +98,7 @@ namespace EventMaster.Web.Controllers
                     resposta
                 );
             }
+            catch (DbUpdateException) { return Conflict(new { mensagem = "Registro duplicado ou alterado por outra operação." }); }
             catch (ArgumentException ex)
             {
                 return BadRequest(new { mensagem = ex.Message });
@@ -119,6 +131,8 @@ namespace EventMaster.Web.Controllers
                         mensagem = "Este e-mail já está sendo utilizado por outro organizador."
                     });
 
+                if (await _context.Usuarios.AnyAsync(u => u.OrganizadorId == id) && (organizador.Email != dto.Email.Trim().ToLowerInvariant() || organizador.Nome != dto.Nome.Trim()))
+                    return Conflict(new { mensagem = "Nome e e-mail de organizador com conta vinculada não podem ser alterados nesta operação." });
                 organizador.Atualizar(
                     dto.Nome,
                     dto.Email,
@@ -129,6 +143,7 @@ namespace EventMaster.Web.Controllers
 
                 return NoContent();
             }
+            catch (DbUpdateException) { return Conflict(new { mensagem = "Registro duplicado ou alterado por outra operação." }); }
             catch (ArgumentException ex)
             {
                 return BadRequest(new { mensagem = ex.Message });
@@ -143,26 +158,42 @@ namespace EventMaster.Web.Controllers
                 .FirstOrDefaultAsync(o => o.Id == id);
 
             if (organizador == null)
+            {
                 return NotFound(new
                 {
                     mensagem = "Organizador não encontrado."
                 });
+            }
 
             bool possuiEventos = await _context.Eventos
                 .AnyAsync(e => e.OrganizadorId == id);
 
-            if (possuiEventos || await _context.Usuarios.AnyAsync(u => u.OrganizadorId == id))
+            bool possuiUsuario = await _context.Usuarios
+                .AnyAsync(u => u.OrganizadorId == id);
+
+            if (possuiEventos || possuiUsuario)
+            {
                 return Conflict(new
                 {
                     mensagem = "Não é possível excluir um organizador com eventos ou conta de usuário vinculada."
                 });
+            }
 
-            _context.Organizadores.Remove(organizador);
+            try
+            {
+                _context.Organizadores.Remove(organizador);
 
-            try { await _context.SaveChangesAsync(); }
-            catch (DbUpdateException) { return Conflict(new { mensagem = "Registro vinculado ou alterado por outra operação." }); }
+                await _context.SaveChangesAsync();
 
-            return NoContent();
+                return NoContent();
+            }
+            catch (DbUpdateException)
+            {
+                return Conflict(new
+                {
+                    mensagem = "Registro vinculado ou alterado por outra operação."
+                });
+            }
         }
 
         private static OrganizadorResponseDTO MapearResposta(
