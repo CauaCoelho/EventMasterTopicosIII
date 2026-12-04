@@ -9,130 +9,130 @@
 /** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
 globalThis.tailwind.config = {
-          darkMode: 'class',
-          theme: {
-            extend: {
-              colors: {
-                'accent': '#D97707',
-                'success': '#15803D',
-                'on-success': '#FFFFFF',
-                'success-container': '#DCFCE7',
-                'on-success-container': '#14532D',
-                'warning': '#B45309',
-                'on-warning': '#FFFFFF',
-                'warning-container': '#FEF3C7',
-                'on-warning-container': '#78350F',
-                'info': '#0369A1',
-                'on-info': '#FFFFFF',
-                'info-container': '#E0F2FE',
-                'on-info-container': '#0C4A6E',
-                'light-primary': '#972B19',
-                'light-on-primary': '#FFFFFF',
-                'light-primary-container': '#B8432E',
-                'light-on-primary-container': '#FFFFFF',
-                'light-secondary': '#904D00',
-                'light-on-secondary': '#FFFFFF',
-                'light-secondary-container': '#FFDCC3',
-                'light-on-secondary-container': '#4D2600',
-                'light-error': '#BA1A1A',
-                'light-on-error': '#FFFFFF',
-                'light-error-container': '#FFDAD6',
-                'light-on-error-container': '#93000A',
-                'light-background': '#FFF8F6',
-                'light-on-background': '#251916',
-                'light-surface': '#FFF8F6',
-                'light-surface-container-lowest': '#FFFFFF',
-                'light-surface-container-low': '#FFF0EE',
-                'light-surface-container': '#FFE9E5',
-                'light-surface-container-high': '#FAE3DF',
-                'light-surface-container-highest': '#F4DED9',
-                'light-on-surface': '#251916',
-                'light-on-surface-variant': '#58413D',
-                'light-outline': '#8B716C',
-                'light-outline-variant': '#DFBFB9',
-                'dark-primary': '#FFB4A5',
-                'dark-on-primary': '#650900',
-                'dark-primary-container': '#B8432E',
-                'dark-on-primary-container': '#FFE6E1',
-                'dark-secondary': '#FFB77D',
-                'dark-on-secondary': '#4D2600',
-                'dark-secondary-container': '#D97707',
-                'dark-on-secondary-container': '#3C1C00',
-                'dark-error': '#FFB4AB',
-                'dark-on-error': '#690005',
-                'dark-error-container': '#93000A',
-                'dark-on-error-container': '#FFDAD6',
-                'dark-background': '#1C110E',
-                'dark-on-background': '#F4DED9',
-                'dark-surface': '#1C110E',
-                'dark-surface-container-lowest': '#160C0A',
-                'dark-surface-container-low': '#251916',
-                'dark-surface-container': '#291D1A',
-                'dark-surface-container-high': '#342724',
-                'dark-surface-container-highest': '#3F322F',
-                'dark-on-surface': '#F4DED9',
-                'dark-on-surface-variant': '#DFBFB9',
-                'dark-outline': '#A68A85',
-                'dark-outline-variant': '#58413D',
-              },
-              borderRadius: {
-                'sm': '6px',
-                'DEFAULT': '12px',
-                'md': '12px',
-                'lg': '16px',
-                'xl': '24px',
-                'full': '9999px',
-              },
-              spacing: {
-                'xs': '4px',
-                'sm': '8px',
-                'md': '16px',
-                'lg': '24px',
-                'xl': '32px',
-                '2xl': '48px',
-              },
-              fontFamily: {
-                'display': ['"Fraunces"', 'sans-serif'],
-                'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
-                'title': ['"Inter"', 'sans-serif'],
-                'body': ['"Inter"', 'sans-serif'],
-                'label': ['"Inter"', 'sans-serif'],
-                'mono': ['"JetBrains Mono"', 'monospace'],
-              },
-              fontSize: {
-                'display-lg': ['54px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '700' }],
-                'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
-                'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
-                'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
-                'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
-                'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
-                'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
-                'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
-                'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
-                'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
-                'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
-                'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
-                'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
-                'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
-                'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
-              },
-              transitionDuration: {
-                'state-change': '120ms',
-                'surface-enter': '220ms',
-                'surface-exit': '150ms',
-              },
-              transitionDelay: {
-                'state-change': '0ms',
-                'surface-enter': '0ms',
-                'surface-exit': '0ms',
-              },
-              transitionTimingFunction: {
-                'state-change': 'ease-out',
-                'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-                'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
-              },
-            },
-          },
+                  darkMode: 'class',
+                  theme: {
+                    extend: {
+                      colors: {
+                        'accent': '#D97707',
+                        'success': '#15803D',
+                        'on-success': '#FFFFFF',
+                        'success-container': '#DCFCE7',
+                        'on-success-container': '#14532D',
+                        'warning': '#B45309',
+                        'on-warning': '#FFFFFF',
+                        'warning-container': '#FEF3C7',
+                        'on-warning-container': '#78350F',
+                        'info': '#0369A1',
+                        'on-info': '#FFFFFF',
+                        'info-container': '#E0F2FE',
+                        'on-info-container': '#0C4A6E',
+                        'light-primary': '#972B19',
+                        'light-on-primary': '#FFFFFF',
+                        'light-primary-container': '#B8432E',
+                        'light-on-primary-container': '#FFFFFF',
+                        'light-secondary': '#904D00',
+                        'light-on-secondary': '#FFFFFF',
+                        'light-secondary-container': '#FFDCC3',
+                        'light-on-secondary-container': '#4D2600',
+                        'light-error': '#BA1A1A',
+                        'light-on-error': '#FFFFFF',
+                        'light-error-container': '#FFDAD6',
+                        'light-on-error-container': '#93000A',
+                        'light-background': '#FFF8F6',
+                        'light-on-background': '#251916',
+                        'light-surface': '#FFF8F6',
+                        'light-surface-container-lowest': '#FFFFFF',
+                        'light-surface-container-low': '#FFF0EE',
+                        'light-surface-container': '#FFE9E5',
+                        'light-surface-container-high': '#FAE3DF',
+                        'light-surface-container-highest': '#F4DED9',
+                        'light-on-surface': '#251916',
+                        'light-on-surface-variant': '#58413D',
+                        'light-outline': '#8B716C',
+                        'light-outline-variant': '#DFBFB9',
+                        'dark-primary': '#FFB4A5',
+                        'dark-on-primary': '#650900',
+                        'dark-primary-container': '#B8432E',
+                        'dark-on-primary-container': '#FFE6E1',
+                        'dark-secondary': '#FFB77D',
+                        'dark-on-secondary': '#4D2600',
+                        'dark-secondary-container': '#D97707',
+                        'dark-on-secondary-container': '#3C1C00',
+                        'dark-error': '#FFB4AB',
+                        'dark-on-error': '#690005',
+                        'dark-error-container': '#93000A',
+                        'dark-on-error-container': '#FFDAD6',
+                        'dark-background': '#1C110E',
+                        'dark-on-background': '#F4DED9',
+                        'dark-surface': '#1C110E',
+                        'dark-surface-container-lowest': '#160C0A',
+                        'dark-surface-container-low': '#251916',
+                        'dark-surface-container': '#291D1A',
+                        'dark-surface-container-high': '#342724',
+                        'dark-surface-container-highest': '#3F322F',
+                        'dark-on-surface': '#F4DED9',
+                        'dark-on-surface-variant': '#DFBFB9',
+                        'dark-outline': '#A68A85',
+                        'dark-outline-variant': '#58413D',
+                      },
+                      borderRadius: {
+                        'sm': '6px',
+                        'DEFAULT': '12px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '24px',
+                        'full': '9999px',
+                      },
+                      spacing: {
+                        'xs': '4px',
+                        'sm': '8px',
+                        'md': '16px',
+                        'lg': '24px',
+                        'xl': '32px',
+                        '2xl': '48px',
+                      },
+                      fontFamily: {
+                        'display': ['"Fraunces"', 'sans-serif'],
+                        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+                        'title': ['"Inter"', 'sans-serif'],
+                        'body': ['"Inter"', 'sans-serif'],
+                        'label': ['"Inter"', 'sans-serif'],
+                        'mono': ['"JetBrains Mono"', 'monospace'],
+                      },
+                      fontSize: {
+                        'display-lg': ['54px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '700' }],
+                        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+                        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+                        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+                        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+                        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+                        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+                        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+                        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+                        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+                        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+                      },
+                      transitionDuration: {
+                        'state-change': '120ms',
+                        'surface-enter': '220ms',
+                        'surface-exit': '150ms',
+                      },
+                      transitionDelay: {
+                        'state-change': '0ms',
+                        'surface-enter': '0ms',
+                        'surface-exit': '0ms',
+                      },
+                      transitionTimingFunction: {
+                        'state-change': 'ease-out',
+                        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+                      },
+                    },
+                  },
 };
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;</script>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
@@ -168,6 +168,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
                 animation: kenburns 7s ease-out forwards;
             }
     </style>
+    <link rel="stylesheet" href="/css/responsividade.css">
 </head>
 <body class="bg-dark-surface text-dark-on-surface font-body">
     <div class="min-h-[1024px] relative overflow-hidden flex flex-col bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
@@ -302,32 +303,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
 
     <script>
 function switchTab(mode) {
-              var loginTab = document.getElementById('tab-login');
-              var cadTab = document.getElementById('tab-cadastro');
-              var loginPanel = document.getElementById('panel-login');
-              var cadPanel = document.getElementById('panel-cadastro');
-              if (mode === 'login') {
-                loginTab.setAttribute('aria-selected', 'true');
-                cadTab.setAttribute('aria-selected', 'false');
-                loginTab.className = 'min-h-[40px] rounded-full bg-black/55 border border-white/25 text-white font-label text-label-lg shadow-lg shadow-black/50 transition-colors duration-state-change';
-                cadTab.className = 'min-h-[40px] rounded-full text-white/75 hover:text-white font-label text-label-lg transition-colors duration-state-change';
-                loginPanel.classList.remove('hidden');
-                loginPanel.classList.add('flex');
-                cadPanel.classList.add('hidden');
-                cadPanel.classList.remove('flex');
-              } else {
-                cadTab.setAttribute('aria-selected', 'true');
-                loginTab.setAttribute('aria-selected', 'false');
-                cadTab.className = 'min-h-[40px] rounded-full bg-black/55 border border-white/25 text-white font-label text-label-lg shadow-lg shadow-black/50 transition-colors duration-state-change';
-                loginTab.className = 'min-h-[40px] rounded-full text-white/75 hover:text-white font-label text-label-lg transition-colors duration-state-change';
-                cadPanel.classList.remove('hidden');
-                cadPanel.classList.add('flex');
-                loginPanel.classList.add('hidden');
-                loginPanel.classList.remove('flex');
-              }
-            }
+                      var loginTab = document.getElementById('tab-login');
+                      var cadTab = document.getElementById('tab-cadastro');
+                      var loginPanel = document.getElementById('panel-login');
+                      var cadPanel = document.getElementById('panel-cadastro');
+                      if (mode === 'login') {
+                        loginTab.setAttribute('aria-selected', 'true');
+                        cadTab.setAttribute('aria-selected', 'false');
+                        loginTab.className = 'min-h-[40px] rounded-full bg-black/55 border border-white/25 text-white font-label text-label-lg shadow-lg shadow-black/50 transition-colors duration-state-change';
+                        cadTab.className = 'min-h-[40px] rounded-full text-white/75 hover:text-white font-label text-label-lg transition-colors duration-state-change';
+                        loginPanel.classList.remove('hidden');
+                        loginPanel.classList.add('flex');
+                        cadPanel.classList.add('hidden');
+                        cadPanel.classList.remove('flex');
+                      } else {
+                        cadTab.setAttribute('aria-selected', 'true');
+                        loginTab.setAttribute('aria-selected', 'false');
+                        cadTab.className = 'min-h-[40px] rounded-full bg-black/55 border border-white/25 text-white font-label text-label-lg shadow-lg shadow-black/50 transition-colors duration-state-change';
+                        loginTab.className = 'min-h-[40px] rounded-full text-white/75 hover:text-white font-label text-label-lg transition-colors duration-state-change';
+                        cadPanel.classList.remove('hidden');
+                        cadPanel.classList.add('flex');
+                        loginPanel.classList.add('hidden');
+                        loginPanel.classList.remove('flex');
+                      }
+                    }
 
-            if (window.location.hash === '#cadastro') switchTab('cadastro');
+                    if (window.location.hash === '#cadastro') switchTab('cadastro');
 
     </script>
 
