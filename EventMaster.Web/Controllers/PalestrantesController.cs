@@ -155,15 +155,16 @@ namespace EventMaster.Web.Controllers
                     mensagem = "Palestrante não encontrado."
                 });
 
-            if (palestrante.EventoPalestrante.Any())
-                return BadRequest(new
+            if (await _context.EventoPalestrantes.AnyAsync(ep => ep.PalestranteId == id))
+                return Conflict(new
                 {
                     mensagem = "Não é possível excluir um palestrante que possui participações em eventos."
                 });
 
             _context.Palestrantes.Remove(palestrante);
 
-            await _context.SaveChangesAsync();
+            try { await _context.SaveChangesAsync(); }
+            catch (DbUpdateException) { return Conflict(new { mensagem = "Registro vinculado ou alterado por outra operação." }); }
 
             return NoContent();
         }

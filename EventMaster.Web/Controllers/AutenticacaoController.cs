@@ -154,6 +154,7 @@ public class AutenticacaoController : ControllerBase
                 usuario.Id,
                 usuario.Nome,
                 usuario.Email,
+                usuario.OrganizadorId,
                 perfil = usuario.Perfil.ToString()
             }
         });
