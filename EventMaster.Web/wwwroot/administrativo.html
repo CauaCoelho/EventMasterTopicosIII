@@ -343,21 +343,135 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
 
             <!-- Painel 3: Locais -->
             <section id="a-panel-locais" class="hidden grid-cols-2 gap-lg">
-                <article class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-lg flex items-center justify-between gap-md">
-                    <div>
-                        <h2 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Centro de Convenções Albano Franco</h2>
-                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Campo Grande, MS · Capacidade: 1.200 pessoas</p>
-                    </div>
-                    <button type="button" class="px-md py-xs rounded-full bg-dark-surface-container-high border border-dark-outline text-white font-label text-label-md">Editar</button>
+                <article class="col-span-2 rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-lg flex flex-col gap-4">
+                    <h2 id="local-titulo" class="font-headline text-title-lg text-dark-on-surface">
+                        Cadastrar local de evento
+                    </h2>
+                    <p class="text-body-sm text-dark-on-surface-variant">
+                        Consulte o CEP para preencher automaticamente o endereço através do ViaCEP.
+                    </p>
+                    <form id="local-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <input type="hidden" id="local-id">
+                        <div class="md:col-span-2 flex flex-col gap-2">
+                            <label for="local-nome">Nome do local</label>
+                            <input id="local-nome"
+                                   required
+                                   minlength="3"
+                                   maxlength="120"
+                                   placeholder="Ex.: Centro de Convenções"
+                                   class="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant p-3">
+                        </div>
+                        <div class="md:col-span-2 flex flex-col gap-2">
+                            <label for="local-cep">CEP</label>
+                            <div class="flex flex-wrap gap-2">
+                                <input id="local-cep"
+                                       required
+                                       maxlength="9"
+                                       pattern="[0-9]{5}-?[0-9]{3}"
+                                       inputmode="numeric"
+                                       placeholder="01001-000"
+                                       class="flex-1 min-w-0 rounded-md bg-dark-surface-container-high border border-dark-outline-variant p-3">
+                                <button id="local-buscar-cep"
+                                        type="button"
+                                        class="rounded-md bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-3 disabled:opacity-50">
+                                    Buscar CEP
+                                </button>
+                            </div>
+                            <p id="local-cep-mensagem"
+                               role="status"
+                               aria-live="polite"
+                               class="hidden rounded-md p-3">
+                            </p>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label for="local-logradouro">Logradouro</label>
+                            <input id="local-logradouro"
+                                   required
+                                   maxlength="150"
+                                   class="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant p-3">
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label for="local-numero">Número</label>
+                            <input id="local-numero"
+                                   required
+                                   maxlength="20"
+                                   class="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant p-3">
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label for="local-complemento">Complemento</label>
+                            <input id="local-complemento"
+                                   maxlength="100"
+                                   class="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant p-3">
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label for="local-bairro">Bairro</label>
+                            <input id="local-bairro"
+                                   required
+                                   maxlength="100"
+                                   class="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant p-3">
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label for="local-cidade">Cidade</label>
+                            <input id="local-cidade"
+                                   required
+                                   maxlength="100"
+                                   class="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant p-3">
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label for="local-estado">Estado (UF)</label>
+                            <input id="local-estado"
+                                   required
+                                   minlength="2"
+                                   maxlength="2"
+                                   pattern="[A-Za-z]{2}"
+                                   placeholder="TO"
+                                   class="w-full uppercase rounded-md bg-dark-surface-container-high border border-dark-outline-variant p-3">
+                        </div>
+                        <div class="md:col-span-2 flex flex-col gap-2">
+                            <label for="local-capacidade">Capacidade de pessoas</label>
+                            <input id="local-capacidade"
+                                   type="number"
+                                   required
+                                   min="1"
+                                   max="100000"
+                                   step="1"
+                                   class="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant p-3">
+                        </div>
+                        <div class="md:col-span-2 flex flex-wrap gap-3">
+                            <button id="local-salvar"
+                                    type="submit"
+                                    class="flex-1 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white font-semibold p-3 disabled:opacity-50">
+                                Cadastrar local
+                            </button>
+                            <button id="local-cancelar"
+                                    type="button"
+                                    class="hidden rounded-md border border-dark-outline-variant px-4 py-3">
+                                Cancelar edição
+                            </button>
+                        </div>
+                    </form>
+                    <p id="local-mensagem"
+                       role="status"
+                       aria-live="polite"
+                       class="hidden rounded-md p-3">
+                    </p>
                 </article>
-                <article class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-lg flex items-center justify-between gap-md">
-                    <div>
-                        <h2 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Auditório Araújo Vianna</h2>
-                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Porto Alegre, RS · Capacidade: 950 pessoas</p>
-                    </div>
-                    <button type="button" class="px-md py-xs rounded-full bg-dark-surface-container-high border border-dark-outline text-white font-label text-label-md">Editar</button>
-                </article>
+                <div class="col-span-2 flex items-center justify-between gap-3">
+                    <h2 class="font-headline text-title-lg">
+                        Locais cadastrados
+                    </h2>
+                    <button id="local-atualizar"
+                            type="button"
+                            class="rounded-md border border-dark-outline-variant px-4 py-2">
+                        Atualizar
+                    </button>
+                </div>
+                <div id="local-lista"
+                     class="col-span-2 grid grid-cols-1 md:grid-cols-2 gap-4">
+                    Carregando locais...
+                </div>
             </section>
+
 
             <!-- Painel 4: Organizadores -->
             <section id="a-panel-organizadores" class="hidden grid-cols-2 gap-lg">
@@ -419,6 +533,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
 
     <script src="/js/app.js"></script>
     <script src="/js/administrativo.js"></script>
+    <script src="/js/locais.js"></script>
 
 </body>
 </html>
