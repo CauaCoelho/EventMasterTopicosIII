@@ -66,16 +66,13 @@ Restaure as dependências:
 
     dotnet restore
 
-Configure uma chave JWT aleatória e exclusiva com
-pelo menos 32 bytes.
-
-    dotnet user-secrets set "Jwt:Key" "SUA_CHAVE_ALEATORIA" --project EventMaster.Web
+Gere a chave JWT aleatória conforme o comando completo do README; não use uma chave literal de exemplo.
 
 Configure as senhas das contas acadêmicas:
 
-    dotnet user-secrets set "Seed:SenhaAdministrador" "AdminDemo@2026!" --project EventMaster.Web
+    dotnet user-secrets set "Seed:SenhaAdministrador" "admin123" --project EventMaster.Web
 
-    dotnet user-secrets set "Seed:SenhaOrganizador" "OrganizadorDemo@2026!" --project EventMaster.Web
+    dotnet user-secrets set "Seed:SenhaOrganizador" "123456" --project EventMaster.Web
 
     dotnet user-secrets set "Seed:SenhaParticipante" "ParticipanteDemo@2026!" --project EventMaster.Web
 
@@ -89,7 +86,7 @@ Os User Secrets não devem ser versionados.
 A configuração padrão utiliza SQL Server LocalDB,
 com o banco EventMaster.
 
-A conexão pode ser sobrescrita por User Secrets.
+O perfil HTTPS em `EventMaster.Web/Properties/launchSettings.json` usa `EventMasterFrontTeste` e sua variável `ConnectionStrings__DefaultConnection` prevalece sobre User Secrets. Para usar outro banco, remova essa variável do perfil local e configure User Secrets conforme o README.
 
 Para criar um ambiente separado de demonstração:
 
@@ -157,8 +154,8 @@ datas válidas.
 
 | Perfil | E-mail | Senha sugerida |
 |---|---|---|
-| Administrador | admin@eventmaster.com | AdminDemo@2026! |
-| Organizador | organizador@eventmaster.com | OrganizadorDemo@2026! |
+| Administrador | admin@eventmaster.com | admin123 |
+| Organizador | organizador@eventmaster.com | 123456 |
 | Participante | ana.demo@eventmaster.com | ParticipanteDemo@2026! |
 | Participante | bruno.demo@eventmaster.com | ParticipanteDemo@2026! |
 | Participante | carla.demo@eventmaster.com | ParticipanteDemo@2026! |
@@ -203,7 +200,14 @@ ingressos, inscrições e certificados.
 
 | Método | Rota |
 |---|---|
+| GET | /api/Eventos/meus |
 | POST | /api/Eventos |
+| PUT / DELETE | /api/Eventos/{id} |
+| PATCH | /api/Eventos/{id}/cancelar |
+| PATCH | /api/Eventos/{id}/encerrar |
+| GET | /api/Indicadores |
+| PUT / DELETE | /api/LotesIngresso/{id} |
+| PATCH | /api/LotesIngresso/{id}/desativar |
 | PATCH | /api/Eventos/{id}/publicar |
 | POST | /api/LotesIngresso |
 | POST | /api/Inscricoes |
@@ -214,6 +218,8 @@ ingressos, inscrições e certificados.
 | POST | /api/Certificados |
 | GET | /api/Certificados/meus |
 | GET | /api/Cep/{cep} |
+
+Eventos, lotes, programação e check-in são restritos a administrador/organizador, com verificação de propriedade para organizadores. Inscrição e emissão de certificado são operações do participante. ViaCEP e CRUD de organizadores são administrativos. Indicadores são administrativos ou do organizador, com escopo por proprietário.
 
 A documentação completa das operações está disponível
 no Swagger.
@@ -235,6 +241,17 @@ no Swagger.
 - Cada check-in permite apenas um certificado.
 - Certificados podem ser consultados publicamente
   pelo código de validação.
+
+- Edição de evento somente em rascunho; capacidade limitada pelo local e pelos lotes.
+- Lotes gratuitos, com período válido e término de vendas até o início do evento.
+- Exclusão segura bloqueia registros com histórico relevante; cancelamento preserva histórico, cancela inscrições/ingressos e desativa lotes quando permitido.
+- Encerramento manual após o fim do evento, desativando lotes.
+- Cadastro administrativo de organizador pode criar conta vinculada; exclusão de conta vinculada é bloqueada.
+- Operações críticas de inscrição, check-in e certificado usam transações e restrições de unicidade.
+
+### Interface e indicadores
+
+`GET /api/Indicadores` retorna `eventos`, `publicados`, `inscricoesConfirmadas`, `presencas` e `certificados`. O catálogo consulta eventos, categorias e locais públicos e aplica filtros e paginação no navegador (`catalogo-final.js`). A impressão de certificado utiliza a consulta pública de validação em `certificado.html`.
 
 ## 14. Integração externa
 
@@ -294,38 +311,6 @@ persistência, mas não possuem fluxos completos na API.
 A aplicação está direcionada à demonstração acadêmica
 em ambiente de desenvolvimento.
 
-## 17. Roteiro de aceite
+## 17. Testes e versionamento
 
-- [ ] Executar a aplicação com banco novo.
-- [ ] Confirmar criação dos dados pelo seed.
-- [ ] Reiniciar e verificar ausência de duplicações.
-- [ ] Realizar login como participante.
-- [ ] Realizar inscrição em evento.
-- [ ] Consultar ingresso e QR Code.
-- [ ] Realizar check-in como organizador.
-- [ ] Confirmar bloqueio de segunda entrada.
-- [ ] Emitir certificado do participante presente.
-- [ ] Bloquear certificado de participante ausente.
-- [ ] Validar certificado publicamente.
-- [ ] Consultar endereço pelo ViaCEP.
-- [ ] Cadastrar local com endereço consultado.
-- [ ] Demonstrar a jornada no front-end.
-- [ ] Verificar a interface em desktop e celular.
-
-Os resultados deverão ser registrados após a execução
-dos testes funcionais.
-
-## 18. Versionamento
-
-O desenvolvimento utiliza Git e GitHub.
-
-Branches de trabalho:
-
-- main
-- feature/backend
-- feature/frontend
-
-As alterações são integradas por Pull Requests.
-
-A identificação dos autores pode ser consultada
-no histórico de commits do repositório.
+Consulte [validação](VALIDACAO-INTERFACE.md) e [demonstração](DEMONSTRACAO.md). O script `scripts/Testar-Aceite.ps1` deve ser executado em PowerShell 7 com a aplicação em execução. O histórico e as contribuições estão no README. A integração final foi desenvolvida na branch `fix/validacao-integrada`; o hash de entrega deve ser informado após a consolidação final.

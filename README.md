@@ -40,7 +40,7 @@ O perfil HTTPS atual de `Properties/launchSettings.json` aponta para `EventMaste
 dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=EventMasterDemo;Integrated Security=True" --project EventMaster.Web
 ```
 
-Para aplicar migrations manualmente ao banco configurado em User Secrets (sem o perfil de execução):
+Para aplicar migrations manualmente ao banco configurado em User Secrets (sem o perfil de execução), use os comandos abaixo. Para manter o banco padrão do perfil HTTPS, configure a mesma conexão em User Secrets antes do comando EF; caso contrário, o EF e a aplicação podem usar bancos distintos.
 
 ```powershell
 dotnet tool install --global dotnet-ef --version 10.0.5
@@ -87,6 +87,10 @@ O endpoint de indicadores restringe organizadores aos próprios eventos. Sem tok
 
 ViaCEP: https://viacep.com.br/ — consulta por CEP no cadastro de locais, via HttpClient injetado, DTO e tratamento de erros. Teste `01001-000` e `00000-000`. O endereço retornado é utilizado no cadastro e nos detalhes do evento.
 
+## Catálogo e painéis
+
+O catálogo público apresenta eventos publicados cujo término ainda não ocorreu, com busca textual, filtros por categoria e cidade/UF, ordenação por data ou nome e paginação de seis itens. Os painéis administrativo e do organizador exibem indicadores persistidos de eventos, publicados vigentes, inscrições confirmadas, presenças e certificados. O organizador visualiza somente seus eventos.
+
 ## Escopo e limites
 
 Inscrições gratuitas; pagamentos reais/simulados, favoritos, avaliações e notificações não possuem fluxo completo. Encerramento manual após o fim do evento. QR Code disponível para ingresso válido; check-in por código. Certificado imprimível pelo navegador. Não há necessidade de nova migration para os indicadores.
@@ -99,11 +103,18 @@ Inscrições gratuitas; pagamentos reais/simulados, favoritos, avaliações e no
 
 ## Autoria
 
-Mapeamento de contribuições e referências preservado do README anterior, sujeito à conferência no histórico Git pelos integrantes.
-
-| Integrante | Funcionalidades e módulos | Commits informados |
+| Integrante | Contribuições identificadas | Commits de referência |
 |---|---|---|
-| **Cauã Coelho** (@CauaCoelho) | • **Entidades, front-end, consumo da API, documentação:** Modelagem das entidades, Integração das telas de usuário, organizador e administrador. | Commit 4e77985 Commit 31fdcec Commit ce43328 Commit 9b93544 Commit 873e72e Commit 2c6fb84 Commit 32d207e Commit 50274ab Commit 2661a13 Commit 0712420  |
-| **Kauan Batista** (@KauanBS-art) | • **Domínio, Persistência e Seeds (EventMaster.Domain / EventMaster.Data):** Modelagem das entidades, regras de domínio, enumerações, EventMasterDbContext, migrations (AddUsuarios, AddInscricoesIngressosCheckInCertificados, AddPagamentosAvaliacoesFavoritosNotificacoes) e seeds (UsuarioSeed, DemonstracaoSeed). | Commit cda8f5e Commit a34c1ac Commit ca56c5d Commit d853c02 Commit 6ea67c7 Commit d1f0812 Commit 2528f0e Commit 20b5f02 Commit 4c00dda Commit 86d9956 Commit 9609536 Commit 4d5c2a8 Commit 9113b4a Commit 6a2c342 Commit 413da92 Commit 6a16c46 Commit 4e77985 Commit fa74c25 Commit 3ab423d Commit 61126a9  |
+| Cauã Coelho ([CauaCoelho](https://github.com/CauaCoelho)) | Estrutura inicial, entidades e associação evento/palestrante | `0712420`, `2661a13`, `50274ab`, `32d207e`, `2c6fb84` |
+| Cauã Coelho | Correções de páginas, cadastros, exclusões, edições e README | `9b93544`, `31fdcec`, `93761d8` |
+| Kauan Batista ([KauanBS-art](https://github.com/KauanBS-art)) | Entidades, autenticação JWT, autorização, publicação, lotes e entidades complementares | `cda8f5e`, `a34c1ac`, `ca56c5d`, `6ea67c7`, `d1e9486` |
+| Kauan Batista | Inscrições, ingressos, QR Code, check-in e certificados | `2528f0e`, `4c00dda`, `9609536`, `3ab423d`, `61126a9` |
+| Kauan Batista | ViaCEP, seed, documentação e proteção da chave JWT | `9113b4a`, `98674fe`, `6a16c46`, `fa74c25`, `c0a970a` |
+| Kauan Batista | Integração de regras, CRUD seguro, cancelamento, gerenciamento administrativo | `0109e1e`, `26e6bb9`, `eebfe9a` |
+| Kauan Batista | Encerramento, certificado imprimível, aceite, indicadores, responsividade e catálogo | `597d37c`, `5792806`, `777b391`, `75bb3a4` |
 
-Referências de trabalho em par informadas anteriormente: `4e77985` (inscrição/ingresso), `3ab423d` (check-in/certificado), `31fdcec` (integração). Conferir trailers de coautoria e complementar as contribuições recentes antes da entrega. O hash final deve ser informado separadamente após o último commit (`git rev-parse HEAD`).
+Referências baseadas no histórico de commits sem merges fornecido pelos integrantes. A contagem do histórico completo naquele momento foi de 35 commits de Kauan e 10 de Cauã (duas identidades de e-mail). A contagem não mede esforço individual. Não se presume coautoria a partir de mensagens de commit; eventuais trabalhos em par devem ser descritos pelos próprios integrantes conforme a participação real.
+
+## Versão e entrega
+
+Última alteração funcional identificada no histórico fornecido: `75bb3a4`. O hash definitivo da entrega, incluindo a revisão documental, deve ser obtido com `git rev-parse HEAD` após o último commit/merge e informado separadamente ao professor. Confirmar acesso de `jhoseju@gmail.com` ao repositório e entregar a apresentação.

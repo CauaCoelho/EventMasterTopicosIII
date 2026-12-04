@@ -1,6 +1,6 @@
-# Validação da integração — base 5362917
+# Validação da integração — versão final
 
-Não são resultados executados. Execute em Development com SQL Server e .NET 10.
+Os passos abaixo são roteiro de verificação; os resultados confirmados estão na seção de evidências. Execute em Development com SQL Server e .NET 10.
 
 1. `dotnet build`; iniciar perfil https no Visual Studio. Logout e Ctrl+F5.
 2. Admin: criar categoria temporária, editar e excluir; repetir com categoria vinculada (409). Criar local com ViaCEP 01001000; consultar CEP inválido; editar e excluir local livre; bloquear local vinculado. Repetir com palestrante.
@@ -12,8 +12,26 @@ Não são resultados executados. Execute em Development com SQL Server e .NET 10
 8. SQL Server: conferir Eventos, Inscricoes, Ingressos, CheckIns, Certificados pelo Object Explorer e comparar IDs com respostas API. Não apagar banco atual.
 9. Testar desktop e largura 390px; verificar console do navegador. Registrar evidências e códigos HTTP sem compartilhar JWT ou senhas reais.
 
+## Verificações adicionais
+
+- Catálogo: conferir eventos publicados não vencidos, busca, filtros combinados, ordenação, limpeza, paginação (mais de seis eventos) e abertura dos detalhes.
+- Indicadores: conferir os cinco totais antes/depois de inscrição, check-in e certificado; verificar escopo do organizador e atualização manual.
+- Encerramento: selecionar evento publicado já terminado, encerrar e conferir status e lotes inativos, preservando histórico. Antes do fim, a operação deve ser bloqueada.
+- Certificado: abrir impressão e conferir nome, evento e código de validação.
+
+## Evidências confirmadas pelos integrantes
+
+| Verificação | Resultado informado |
+|---|---|
+| Compilação anterior às últimas correções de catálogo | Aprovada |
+| Script automatizado de aceite | Aprovado antes do último ajuste do catálogo |
+| Consulta SQL de persistência | Aprovada |
+| Carregamento do catálogo após correção | Aprovado |
+
+Demais verificações: roteiro a executar ou demonstrar; não há confirmação individual registrada. Guardar evidências reais da versão entregue.
+
 ## Preparação de demonstração
-Usar banco LocalDB separado via user-secrets se desejar repetir seed: `dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=EventMasterDemo;Integrated Security=True" --project EventMaster.Web`. Usar nome novo a cada ensaio se necessário; manter banco original. Configurar Jwt:Key e as três senhas Seed antes de iniciar. O evento seed tem janela curta; criar evento novo pela interface antes da apresentação.
+Remover a variável de conexão do perfil HTTPS local antes de usar banco LocalDB separado via user-secrets se desejar repetir seed: `dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=EventMasterDemo;Integrated Security=True" --project EventMaster.Web`. Usar nome novo a cada ensaio se necessário; manter banco original. Configurar Jwt:Key e as três senhas Seed antes de iniciar. O evento seed tem janela curta; criar evento novo pela interface antes da apresentação.
 
 ## Limitações
-Sem execução .NET/SQL Server nesta revisão. Pagamentos, favoritos, avaliações, notificações, CSS offline e encerramento persistido não implementados nesta rodada. Datas de evento/lote usam horário local do servidor; navegador e servidor devem estar no mesmo fuso. Não compartilhar segredos no Git.
+A revisão documental não executou .NET/SQL Server. Pagamentos, favoritos, avaliações e notificações não possuem fluxos completos. Recursos CDN dependem de internet. Encerramento persistido está implementado. Datas de evento/lote usam horário local do servidor; navegador e servidor devem estar no mesmo fuso. Não compartilhar segredos no Git.

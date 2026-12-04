@@ -8,7 +8,7 @@
 
 ## Demonstração pela interface
 1. Administrador: cadastrar local com CEP 01001-000, número 100 e capacidade 50. Mostrar endereço retornado; testar 00000-000 e mensagem de falha. Se indisponível, mostrar falha e evidência anterior real do mesmo código.
-2. Organizador: criar evento, lote e publicar. Mostrar catálogo público.
+2. Organizador: criar evento, lote e publicar. Mostrar catálogo público, busca, filtros, ordenação e paginação quando houver mais de seis eventos.
 3. Participantes: inscrever ambos, mostrar ingresso e QR Code do primeiro. Copiar código.
 4. Organizador: registrar presença pelo código; repetir e mostrar bloqueio.
 5. Primeiro participante: emitir certificado, imprimir e validar publicamente. Segundo: mostrar ausência de autorização de emissão por falta de presença.
@@ -19,7 +19,7 @@
 
 ## Evidência SQL Server (somente leitura)
 
-No banco usado pela aplicação, substitua 0 pelo ID do evento demonstrado:
+No banco usado pela aplicação (`EventMasterFrontTeste` no perfil HTTPS padrão), substitua 0 pelo ID do evento demonstrado:
 
 ```sql
 DECLARE @EventoId int = 0;
@@ -46,3 +46,7 @@ Esperado: dois inscritos, dois ingressos, apenas um check-in e um certificado pa
 
 ## Entrega
 Confirmar README, escopo, diagramas, migrations, seed, Swagger, apresentação e hash final. Verificar autoria com `git shortlog -sne --all` e `git log --format="%h %an %s" --all`. Não declarar testes não executados como aprovados.
+
+## Resultados já informados
+
+Compilação anterior, teste automatizado de aceite, consulta SQL e carregamento corrigido do catálogo foram confirmados pelo integrante. Repetir o aceite na versão entregue e registrar as evidências restantes conforme o roteiro.

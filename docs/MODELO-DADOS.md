@@ -2,6 +2,10 @@
 
 ## Diagrama entidade-relacionamento
 
+![Modelo de dados com chaves](DIAGRAMA-ER.svg)
+
+As relações 1:1 admitem ausência do dependente até sua criação; os vínculos de usuário são opcionais.
+
 ```mermaid
 erDiagram
     USUARIO o|--o| PARTICIPANTE : vincula
@@ -71,3 +75,20 @@ Todas as entidades têm PK `Id`. FKs conforme o modelo:
 | FavoritoEvento | ParticipanteId, EventoId |
 | Notificacao | UsuarioId |
 | Organizador, Participante, CategoriaEvento, LocalEvento, Palestrante | Nenhuma |
+
+## Integridade e índices
+
+| Entidade | Restrições únicas além da PK |
+|---|---|
+| CategoriaEvento | Nome |
+| Organizador | Email |
+| Participante | Email; CPF quando informado |
+| Usuario | Email; ParticipanteId e OrganizadorId quando informados |
+| EventoPalestrante | EventoId + PalestranteId |
+| Inscricao | ParticipanteId + EventoId |
+| Ingresso | InscricaoId; Codigo |
+| CheckIn | IngressoId |
+| Certificado | CheckInId; CodigoValidacao |
+| AvaliacaoEvento e FavoritoEvento | ParticipanteId + EventoId (em cada tabela) |
+
+Os relacionamentos configurados usam `DeleteBehavior.Restrict`, evitando exclusões em cascata indevidas. A aplicação trata exclusões permitidas explicitamente e preserva histórico quando necessário. Preço do lote e valor do pagamento usam precisão decimal (10,2). Notificacao possui índice não único em UsuarioId + DataCriacao. As entidades complementares não implicam fluxo funcional completo.
