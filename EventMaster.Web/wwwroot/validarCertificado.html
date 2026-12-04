@@ -1,0 +1,101 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Validar Certificado | EventMaster</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-slate-950 text-slate-100">
+
+    <header class="border-b border-slate-800 bg-slate-900">
+
+        <nav class="max-w-6xl mx-auto px-6 py-5 flex flex-wrap items-center justify-between gap-4">
+
+            <a href="/catalogo"
+               class="text-2xl font-bold text-emerald-400">
+
+                EventMaster
+
+            </a>
+
+            <a href="/catalogo"
+               class="text-sm text-slate-300 hover:text-white">
+
+                Voltar ao catálogo
+
+            </a>
+
+        </nav>
+
+    </header>
+
+    <main class="max-w-2xl mx-auto px-4 py-12">
+
+        <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 shadow-xl">
+
+            <span class="text-sm font-semibold text-emerald-400">
+                EVENTMASTER — CONSULTA PÚBLICA
+            </span>
+
+            <h1 class="text-3xl font-bold mt-3 mb-4">
+                Validar certificado
+            </h1>
+
+            <p class="text-slate-400 mb-8">
+                Informe o código de validação para verificar
+                a autenticidade de um certificado emitido
+                pela plataforma EventMaster.
+            </p>
+
+            <form id="validacao-form" class="flex flex-col gap-4">
+
+                <label for="validacao-codigo">
+                    Código de validação
+                </label>
+
+                <input id="validacao-codigo"
+                       type="text"
+                       required
+                       minlength="48"
+                       maxlength="48"
+                       pattern="[a-fA-F0-9]{48}"
+                       autocomplete="off"
+                       placeholder="Informe o código do certificado"
+                       class="bg-slate-800 border border-slate-700 rounded-lg p-4 w-full font-mono text-sm focus:outline-none focus:border-emerald-500">
+
+                <button id="validacao-botao"
+                        type="submit"
+                        class="bg-emerald-600 hover:bg-emerald-700 rounded-lg p-4 font-semibold disabled:opacity-50">
+
+                    Validar certificado
+
+                </button>
+
+            </form>
+
+            <div id="validacao-resultado"
+                 role="status"
+                 aria-live="polite"
+                 class="hidden mt-6 rounded-lg p-5">
+            </div>
+
+        </section>
+
+        <footer class="text-center text-slate-500 text-sm mt-8">
+            EventMaster — Plataforma de gerenciamento de eventos
+        </footer>
+
+    </main>
+
+    <script src="/js/validarCertificado.js"></script>
+
+</body>
+
+</html>
