@@ -135,15 +135,21 @@
         row.appendChild(node('td', 'px-lg py-md text-dark-on-surface-variant', item.status === 1 ? 'Rascunho' : item.status === 2 ? 'Publicado' : item.status === 3 ? 'Cancelado' : 'Encerrado'));
         row.appendChild(node('td', 'px-lg py-md text-right text-dark-on-surface-variant', 'ID ' + item.id));
         var actions = node('td', 'px-lg py-md');
-        var edit = node('button', 'mr-sm mb-xs px-md py-xs rounded-full border border-dark-outline text-sm', 'Editar');
-        edit.type = 'button';
-        edit.addEventListener('click', function () { openEventForm(item); });
-        actions.appendChild(edit);
         if (item.status === 1) {
+          var edit = node('button', 'mr-sm mb-xs px-md py-xs rounded-full border border-dark-outline text-sm', 'Editar');
+          edit.type = 'button';
+          edit.addEventListener('click', function () { openEventForm(item); });
+          actions.appendChild(edit);
           var publish = node('button', 'mr-sm mb-xs px-md py-xs rounded-full bg-dark-primary-container text-white text-sm', 'Publicar');
           publish.type = 'button';
           publish.addEventListener('click', function () { publishEvent(item); });
           actions.appendChild(publish);
+        }
+        var startsAt = new Date(item.dataInicio).getTime();
+        var endedAt = new Date(item.dataFim).getTime();
+        if (item.status === 1 ||
+            (Number.isFinite(startsAt) && startsAt > Date.now()) ||
+            (Number.isFinite(endedAt) && endedAt <= Date.now())) {
           var remove = node('button', 'mb-xs px-md py-xs rounded-full border border-dark-outline text-sm', 'Excluir');
           remove.type = 'button';
           remove.addEventListener('click', function () { deleteEvent(item); });
@@ -172,7 +178,8 @@
   }
 
   async function deleteEvent(item) {
-    if (!window.confirm('Excluir o rascunho “' + item.nome + '”? Esta ação não pode ser desfeita.')) return;
+    var message = 'Excluir o evento “' + item.nome + '”? Isso também removerá inscrições, pagamentos, ingressos, check-ins, certificados, avaliações, favoritos, lotes e apresentações vinculados. Esta ação não pode ser desfeita.';
+    if (!window.confirm(message)) return;
     try {
       await window.EventMaster.apiFetch('/api/eventos/' + encodeURIComponent(item.id), { method: 'DELETE' });
       await loadEvents();
@@ -309,7 +316,8 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    document.getElementById('cep-form').addEventListener('submit', lookupCep);
+    var cepForm = document.getElementById('cep-form');
+    if (cepForm) cepForm.addEventListener('submit', lookupCep);
     document.getElementById('admin-new-event').addEventListener('click', function () { openEventForm(null); });
     document.getElementById('admin-event-form').addEventListener('submit', saveEvent);
     document.getElementById('admin-speaker-form').addEventListener('submit', saveSpeaker);

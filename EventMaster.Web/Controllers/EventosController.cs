@@ -367,6 +367,15 @@ namespace EventMaster.Web.Controllers
         [HttpDelete("{id:int}")]
         public async Task<IActionResult> Excluir(int id)
         {
+            var usuario = await _usuarioAtual.ObterAsync();
+
+            if (usuario == null)
+                return Unauthorized();
+
+            await using var transacao =
+                await _context.Database.BeginTransactionAsync(
+                    IsolationLevel.Serializable);
+
             var evento = await _context.Eventos
                 .FirstOrDefaultAsync(e => e.Id == id);
 
@@ -379,32 +388,76 @@ namespace EventMaster.Web.Controllers
             if (!await _usuarioAtual.PodeGerenciarEventoAsync(id))
                 return Forbid();
 
-            if (evento.Status != StatusEvento.Rascunho)
+            var podeExcluirPorData =
+                usuario.Perfil == PerfilUsuario.Administrador &&
+                (evento.DataInicio > DateTime.Now ||
+                 evento.DataFim <= DateTime.Now);
+
+            if (evento.Status != StatusEvento.Rascunho &&
+                !podeExcluirPorData)
             {
                 return Conflict(new
                 {
                     mensagem =
-                        "Somente eventos em rascunho " +
-                        "podem ser excluídos."
+                        "Somente rascunhos podem ser excluídos por organizadores. " +
+                        "Um administrador pode excluir eventos que ainda não começaram ou já terminaram."
                 });
             }
 
             var possuiInscricoes = await _context.Inscricoes
                 .AnyAsync(i => i.EventoId == id);
 
-            if (possuiInscricoes)
+            if (possuiInscricoes && !podeExcluirPorData)
             {
                 return Conflict(new
                 {
                     mensagem =
-                        "O evento possui inscrições vinculadas."
+                        "O evento possui inscrições vinculadas. " +
+                        "Somente um administrador pode excluir eventos antes do início ou após o término com inscrições."
                 });
             }
 
             try
             {
+                await _context.Certificados
+                    .Where(c => c.CheckIn.Ingresso.Inscricao.EventoId == id)
+                    .ExecuteDeleteAsync();
+
+                await _context.CheckIns
+                    .Where(c => c.Ingresso.Inscricao.EventoId == id)
+                    .ExecuteDeleteAsync();
+
+                await _context.Ingressos
+                    .Where(i => i.Inscricao.EventoId == id)
+                    .ExecuteDeleteAsync();
+
+                await _context.Pagamentos
+                    .Where(p => p.Inscricao.EventoId == id)
+                    .ExecuteDeleteAsync();
+
+                await _context.Inscricoes
+                    .Where(i => i.EventoId == id)
+                    .ExecuteDeleteAsync();
+
+                await _context.AvaliacoesEvento
+                    .Where(a => a.EventoId == id)
+                    .ExecuteDeleteAsync();
+
+                await _context.FavoritosEvento
+                    .Where(f => f.EventoId == id)
+                    .ExecuteDeleteAsync();
+
+                await _context.EventoPalestrantes
+                    .Where(ep => ep.EventoId == id)
+                    .ExecuteDeleteAsync();
+
+                await _context.LotesIngresso
+                    .Where(l => l.EventoId == id)
+                    .ExecuteDeleteAsync();
+
                 _context.Eventos.Remove(evento);
                 await _context.SaveChangesAsync();
+                await transacao.CommitAsync();
 
                 return NoContent();
             }
