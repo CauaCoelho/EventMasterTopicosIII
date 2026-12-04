@@ -135,6 +135,12 @@
                 row.appendChild(node('td', 'px-lg py-md text-dark-on-surface-variant', item.status === 1 ? 'Rascunho' : item.status === 2 ? 'Publicado' : item.status === 3 ? 'Cancelado' : 'Encerrado'));
                 row.appendChild(node('td', 'px-lg py-md text-right text-dark-on-surface-variant', 'ID ' + item.id));
                 var actions = node('td', 'px-lg py-md');
+                var lots = node('button', 'mr-sm px-md py-xs rounded-full border border-dark-outline', 'Lotes');
+                lots.onclick = function () { window.openAdminLots(item.id); }; actions.appendChild(lots);
+                if (item.status === 2 && new Date(item.dataInicio) > new Date()) {
+                    var cancel = node('button', 'mr-sm px-md py-xs rounded-full border border-dark-outline', 'Cancelar');
+                    cancel.onclick = async function () { if (!confirm('Cancelar evento preservando o histórico?')) return; try { await window.EventMaster.apiFetch('/api/eventos/' + item.id + '/cancelar', { method: 'PATCH' }); await loadEvents(); } catch (e) { alert(e.message); } }; actions.appendChild(cancel);
+                }
                 if (item.status === 1) {
                     var edit = node('button', 'mr-sm mb-xs px-md py-xs rounded-full border border-dark-outline text-sm', 'Editar');
                     edit.type = 'button';
@@ -178,7 +184,7 @@
     }
 
     async function deleteEvent(item) {
-        var message = 'Excluir o evento “' + item.nome + '”? Isso também removerá inscrições, pagamentos, ingressos, check-ins, certificados, avaliações, favoritos, lotes e apresentações vinculados. Esta ação não pode ser desfeita.';
+        var message = 'Excluir o evento “' + item.nome + '”? Somente eventos sem histórico podem ser excluídos. As configurações sem vínculos serão removidas.';
         if (!window.confirm(message)) return;
         try {
             await window.EventMaster.apiFetch('/api/eventos/' + encodeURIComponent(item.id), { method: 'DELETE' });
@@ -279,12 +285,29 @@
             var response = await window.EventMaster.apiFetch(endpoint);
             var values = await response.json();
             updateCount(countKey, values.length);
-            if (!values.length) return errorState(panel, new Error('Nenhum registro cadastrado.'));
             panel.replaceChildren();
+            var fields = countKey === 'categorias' ? [['nome', 'Nome', 'text', 80], ['descricao', 'Descrição', 'text', 500]] : [['nome', 'Nome', 'text', 120], ['email', 'E-mail', 'email', 150], ['telefone', 'Telefone', 'tel', 20]];
+            function openRecord(item) {
+                var dialog = node('dialog', 'w-[min(94vw,600px)] rounded-xl bg-dark-surface-container-low text-dark-on-surface p-lg');
+                var form = node('form', 'flex flex-col gap-md'); dialog.appendChild(form);
+                form.appendChild(node('h2', 'text-title-lg', item ? 'Editar registro' : 'Novo registro'));
+                fields.concat(!item && countKey === 'organizadores' ? [['senha', 'Senha inicial (opcional; mínimo 8 caracteres)', 'password', 100]] : []).forEach(function (f) {
+                    var label = node('label', 'flex flex-col gap-xs', f[1]); var input = node('input', 'rounded-md bg-dark-surface-container-high border border-dark-outline p-sm'); input.name = f[0]; input.type = f[2]; input.maxLength = f[3]; input.required = ['nome', 'email', 'telefone'].includes(f[0]); if (f[0] === 'nome') input.minLength = 3; if (f[0] === 'senha') input.minLength = 8; input.value = item?.[f[0]] || ''; label.appendChild(input); form.appendChild(label);
+                });
+                var msg = node('p', 'text-dark-error'); form.appendChild(msg);
+                var save = node('button', 'rounded-full border p-sm', 'Salvar'); save.type = 'submit'; form.appendChild(save);
+                var close = node('button', 'rounded-full border p-sm', 'Fechar'); close.type = 'button'; close.onclick = () => dialog.close(); form.appendChild(close);
+                dialog.addEventListener('close', () => dialog.remove()); document.body.appendChild(dialog); dialog.showModal();
+                form.onsubmit = async function (e) { e.preventDefault(); save.disabled = true; try { var data = Object.fromEntries(new FormData(form)); if (data.senha === '') delete data.senha; await window.EventMaster.apiFetch(endpoint + (item ? '/' + item.id : ''), { method: item ? 'PUT' : 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }); dialog.close(); await loadCollection(endpoint, panelId, countKey, mapItem); await loadEvents(); } catch (err) { msg.textContent = err.message; } finally { save.disabled = false; } };
+            }
+            var add = node('button', 'col-span-2 justify-self-start rounded-full border px-lg py-sm', 'Cadastrar'); add.onclick = () => openRecord(null); panel.appendChild(add);
+            if (!values.length) panel.appendChild(node('p', 'p-lg', 'Nenhum registro cadastrado.'));
             values.forEach(function (value) {
                 var article = node('article', 'rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-lg flex flex-col gap-xs');
                 article.appendChild(node('h2', 'font-headline text-title-md text-dark-on-surface', mapItem.title(value)));
                 article.appendChild(node('p', 'font-body text-body-sm text-dark-on-surface-variant', mapItem.detail(value)));
+                var edit = node('button', 'rounded-full border p-sm', 'Editar'); edit.onclick = () => openRecord(value); article.appendChild(edit);
+                var del = node('button', 'rounded-full border p-sm', 'Excluir'); del.onclick = async () => { if (!confirm('Excluir ' + value.nome + '?')) return; del.disabled = true; try { await window.EventMaster.apiFetch(endpoint + '/' + value.id, { method: 'DELETE' }); await loadCollection(endpoint, panelId, countKey, mapItem); await loadEvents(); } catch (e) { alert(e.message); } finally { del.disabled = false; } }; article.appendChild(del);
                 panel.appendChild(article);
             });
         } catch (error) {

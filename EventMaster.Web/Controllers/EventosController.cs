@@ -32,7 +32,7 @@ namespace EventMaster.Web.Controllers
         {
             var eventos = await _context.Eventos
                 .AsNoTracking()
-                .Where(e => e.Status == StatusEvento.Publicado)
+                .Where(e => e.Status == StatusEvento.Publicado && e.DataFim > DateTime.Now)
                 .OrderBy(e => e.DataInicio)
                 .ToListAsync();
 

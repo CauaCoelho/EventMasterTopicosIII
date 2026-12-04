@@ -135,17 +135,13 @@ public class LotesIngressoController : ControllerBase
                     "O evento não permite novos lotes."
             });
 
-        if (dto.DataInicio == default ||
-            dto.DataFim == default ||
-            dto.DataFim > evento.DataInicio ||
-            dto.DataFim <= DateTime.Now)
-        {
-            return BadRequest(new
-            {
-                mensagem =
-                    "Período de vendas inválido."
-            });
-        }
+        if (dto.Preco != 0) return BadRequest(new { mensagem = "Somente lotes gratuitos são suportados nesta versão." });
+        if (dto.DataInicio == default || dto.DataFim == default || dto.DataInicio >= dto.DataFim)
+            return BadRequest(new { mensagem = "O início das vendas deve ser anterior ao fim." });
+        if (dto.DataFim > evento.DataInicio)
+            return BadRequest(new { mensagem = "As vendas devem terminar até o início do evento: " + evento.DataInicio.ToString("dd/MM/yyyy HH:mm") });
+        if (dto.DataFim <= DateTime.Now)
+            return BadRequest(new { mensagem = "O fim das vendas deve estar no futuro. Horário do servidor: " + DateTime.Now.ToString("dd/MM/yyyy HH:mm") });
 
         var quantidadeReservada =
             await QuantidadeReservadaAsync(evento.Id);
@@ -233,17 +229,13 @@ public class LotesIngressoController : ControllerBase
                     "O evento não permite alterações nos lotes."
             });
 
-        if (dto.DataInicio == default ||
-            dto.DataFim == default ||
-            dto.DataFim > lote.Evento.DataInicio ||
-            dto.DataFim <= DateTime.Now)
-        {
-            return BadRequest(new
-            {
-                mensagem =
-                    "Período de vendas inválido."
-            });
-        }
+        if (dto.Preco != 0) return BadRequest(new { mensagem = "Somente lotes gratuitos são suportados nesta versão." });
+        if (dto.DataInicio == default || dto.DataFim == default || dto.DataInicio >= dto.DataFim)
+            return BadRequest(new { mensagem = "O início das vendas deve ser anterior ao fim." });
+        if (dto.DataFim > lote.Evento.DataInicio)
+            return BadRequest(new { mensagem = "As vendas devem terminar até o início do evento: " + lote.Evento.DataInicio.ToString("dd/MM/yyyy HH:mm") });
+        if (dto.DataFim <= DateTime.Now)
+            return BadRequest(new { mensagem = "O fim das vendas deve estar no futuro. Horário do servidor: " + DateTime.Now.ToString("dd/MM/yyyy HH:mm") });
 
         var quantidadeOutrosLotes =
             await QuantidadeReservadaAsync(
