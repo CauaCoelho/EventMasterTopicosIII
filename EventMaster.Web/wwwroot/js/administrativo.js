@@ -321,10 +321,6 @@
       title: function (item) { return item.nome; },
       detail: function (item) { return item.descricao || 'Sem descrição.'; }
     });
-    loadCollection('/api/locaisevento', 'a-panel-locais', 'locais', {
-      title: function (item) { return item.nome; },
-      detail: function (item) { return item.cidade + ', ' + item.estado + ' · Capacidade: ' + item.capacidade; }
-    });
     loadCollection('/api/organizadores', 'a-panel-organizadores', 'organizadores', {
       title: function (item) { return item.nome; },
       detail: function (item) { return item.email; }

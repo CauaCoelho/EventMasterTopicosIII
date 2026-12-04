@@ -275,10 +275,98 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
                 <p id="checkin-message" role="status" aria-live="polite" class="hidden p-md rounded-md text-body-md"></p>
             </section>
         </main>
+
+        <section class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-lg flex flex-col gap-md">
+
+            <div>
+                <h2 class="font-headline text-title-lg text-dark-on-surface">
+                    Controle de entrada — Check-in
+                </h2>
+
+                <p class="text-body-sm text-dark-on-surface-variant">
+                    Valide o código do ingresso para registrar a presença do participante.
+                </p>
+            </div>
+
+            <form id="checkin-form" class="flex flex-col gap-md">
+
+                <div class="flex flex-col gap-xs">
+                    <label for="checkin-evento">Selecione o evento</label>
+
+                    <select id="checkin-evento"
+                            required
+                            class="w-full rounded-md bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant p-3">
+
+                        <option value="">Carregando eventos...</option>
+
+                    </select>
+                </div>
+
+                <div class="flex flex-col gap-xs">
+                    <label for="checkin-codigo">Código do ingresso</label>
+
+                    <input id="checkin-codigo"
+                           type="text"
+                           required
+                           minlength="48"
+                           maxlength="48"
+                           pattern="[a-fA-F0-9]{48}"
+                           autocomplete="off"
+                           placeholder="Informe o código de 48 caracteres"
+                           class="w-full rounded-md bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant p-3">
+                </div>
+
+                <button id="checkin-botao"
+                        type="submit"
+                        class="rounded-md bg-emerald-600 hover:bg-emerald-700 text-white font-semibold p-3 disabled:opacity-50">
+
+                    Confirmar entrada
+
+                </button>
+
+            </form>
+
+            <p id="checkin-mensagem"
+               role="status"
+               aria-live="polite"
+               class="hidden rounded-md p-3">
+            </p>
+
+            <div class="border-t border-dark-outline-variant pt-4">
+
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+
+                    <h3 class="font-headline text-title-lg">
+                        Presenças registradas
+                    </h3>
+
+                    <button id="checkin-atualizar"
+                            type="button"
+                            class="rounded-md border border-dark-outline-variant px-4 py-2">
+
+                        Atualizar lista
+
+                    </button>
+
+                </div>
+
+                <div id="checkin-lista"
+                     class="flex flex-col gap-3"
+                     aria-live="polite">
+
+                    Selecione um evento para consultar as presenças.
+
+                </div>
+
+            </div>
+
+        </section>
+
     </div>
 
     <script src="/js/app.js"></script>
     <script src="/js/organizador.js"></script>
+    <script src="/js/checkin.js"></script>
 
 </body>
 </html>

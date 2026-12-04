@@ -224,34 +224,98 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
                 <p class="text-body-md text-dark-on-surface-variant">Carregando seus certificados...</p>
             </section>
         </main>
+
+        <section class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-lg flex flex-col gap-md">
+
+            <h2 class="font-headline text-title-lg text-dark-on-surface">
+                Certificado de participação
+            </h2>
+
+            <p class="text-body-md text-dark-on-surface-variant">
+                Solicite seu certificado após a confirmação da sua presença no evento.
+            </p>
+
+            <form id="certificado-form" class="flex flex-col gap-4">
+
+                <label for="certificado-evento">
+                    Selecione o evento
+                </label>
+
+                <select id="certificado-evento"
+                        required
+                        class="w-full rounded-md bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant p-3">
+
+                    <option value="">Carregando eventos...</option>
+
+                </select>
+
+                <button id="certificado-emitir"
+                        type="submit"
+                        class="rounded-md bg-emerald-600 hover:bg-emerald-700 text-white font-semibold p-3 disabled:opacity-50">
+
+                    Emitir certificado
+
+                </button>
+
+            </form>
+
+            <p id="certificado-mensagem"
+               role="status"
+               aria-live="polite"
+               class="hidden rounded-md p-3">
+            </p>
+
+            <div id="certificado-resultado"
+                 class="hidden rounded-md border border-dark-outline-variant p-4">
+            </div>
+
+            <button id="certificado-atualizar"
+                    type="button"
+                    class="rounded-md border border-dark-outline-variant px-4 py-2">
+
+                Atualizar eventos disponíveis
+
+            </button>
+
+            <a href="/validarCertificado.html"
+               class="text-emerald-400 hover:underline">
+
+                Validar autenticidade de um certificado
+
+            </a>
+
+        </section>
+
     </div>
 
-    <script>function switchPartTab(tab) {
-      var tabs = ['ingressos', 'certificados'];
-      tabs.forEach(function (id) {
-        var btn = document.getElementById('p-tab-' + id);
-        var panel = document.getElementById('p-panel-' + id);
-        if (id === tab) {
-          btn.setAttribute('aria-selected', 'true');
-          btn.className = 'px-md py-sm rounded-full bg-dark-primary-container text-white border border-dark-primary/50 font-label text-label-md shadow-md shadow-black/40';
-          panel.classList.remove('hidden');
-          panel.classList.add('grid');
-        } else {
-          btn.setAttribute('aria-selected', 'false');
-          btn.className = 'px-md py-sm rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface-variant font-label text-label-md shadow-md shadow-black/30';
-          panel.classList.add('hidden');
-          panel.classList.remove('grid');
-        }
-      });
-    }
+    <script>
+function switchPartTab(tab) {
+              var tabs = ['ingressos', 'certificados'];
+              tabs.forEach(function (id) {
+                var btn = document.getElementById('p-tab-' + id);
+                var panel = document.getElementById('p-panel-' + id);
+                if (id === tab) {
+                  btn.setAttribute('aria-selected', 'true');
+                  btn.className = 'px-md py-sm rounded-full bg-dark-primary-container text-white border border-dark-primary/50 font-label text-label-md shadow-md shadow-black/40';
+                  panel.classList.remove('hidden');
+                  panel.classList.add('grid');
+                } else {
+                  btn.setAttribute('aria-selected', 'false');
+                  btn.className = 'px-md py-sm rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface-variant font-label text-label-md shadow-md shadow-black/30';
+                  panel.classList.add('hidden');
+                  panel.classList.remove('grid');
+                }
+              });
+            }
 
-    var initialTab = window.location.hash.substring(1);
-    if (initialTab === 'certificados') {
-      switchPartTab(initialTab);
-    }</script>
+            var initialTab = window.location.hash.substring(1);
+            if (initialTab === 'certificados') {
+              switchPartTab(initialTab);
+            }</script>
 
     <script src="/js/app.js"></script>
     <script src="/js/participante.js"></script>
+    <script src="/js/certificados.js"></script>
 
 </body>
 </html>
