@@ -167,12 +167,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
                         <a href="/catalogo" class="px-md py-sm rounded-full text-dark-on-surface-variant hover:bg-dark-surface-container font-label text-label-lg">
                             <span data-design-text-token="label-lg">Explorar</span>
                         </a>
-                        <a href="/participante" class="px-md py-sm rounded-full text-dark-on-surface-variant hover:bg-dark-surface-container font-label text-label-lg">
-                            <span data-design-text-token="label-lg">Meus ingressos</span>
-                        </a>
-                        <a href="/organizador" class="px-md py-sm rounded-full text-dark-on-surface-variant hover:bg-dark-surface-container font-label text-label-lg">
-                            <span data-design-text-token="label-lg">Organizador</span>
-                        </a>
                         <a href="/administrativo" aria-current="page" class="px-md py-sm rounded-full bg-dark-surface-container-high text-white border border-dark-outline/50 font-label text-label-lg shadow-md shadow-black/30">
                             <span data-design-text-token="label-lg">Admin</span>
                         </a>
@@ -199,9 +193,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
                 </div>
                 <div class="flex items-center gap-sm">
                     <!-- COMPONENT: button-with-icon -->
-                    <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-sm min-h-[44px] rounded-full bg-dark-primary-container text-white border border-dark-primary/50 shadow-lg shadow-black/60 hover:bg-light-primary hover:-translate-y-0.5 transition-all duration-state-change">
+                    <button id="admin-new-event" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-sm min-h-[44px] rounded-full bg-dark-primary-container text-white border border-dark-primary/50 shadow-lg shadow-black/60 hover:bg-light-primary transition-transform">
                         <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
-                        <span data-design-text-token="label-lg" class="font-label text-label-lg">Novo cadastro</span>
+                        <span class="font-label text-label-lg">Novo evento</span>
                     </button>
                 </div>
             </div>
@@ -250,150 +244,75 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
                                 <th class="px-lg py-md font-label text-label-md text-dark-on-surface-variant">Local</th>
                                 <th class="px-lg py-md font-label text-label-md text-dark-on-surface-variant">Status</th>
                                 <th class="px-lg py-md font-label text-label-md text-dark-on-surface-variant text-right">Identificador</th>
+                                <th class="px-lg py-md font-label text-label-md text-dark-on-surface-variant">Ações</th>
                             </tr>
                         </thead>
                         <tbody id="admin-event-rows" class="divide-y divide-dark-outline-variant">
-                            <tr>
-                                <td class="px-lg py-md">
-                                    <div class="flex flex-col">
-                                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Simpósio AgroTech Cerrado 2026</span>
-                                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">14 mar 2026 · Org: Instituto AgroSul</span>
-                                    </div>
-                                </td>
-                                <td class="px-lg py-md"><span data-design-text-token="body-md" class="font-body text-body-md text-dark-primary">Agronomia</span></td>
-                                <td class="px-lg py-md"><span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Campo Grande, MS</span></td>
-                                <td class="px-lg py-md"><span class="px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Publicado</span></td>
-                                <td class="px-lg py-md text-right">
-                                    <div class="inline-flex items-center gap-xs">
-                                        <button type="button" class="px-md py-xs rounded-full bg-dark-surface-container-high border border-dark-outline text-white font-label text-label-md">Editar</button>
-                                        <button type="button" class="px-md py-xs rounded-full text-dark-error hover:bg-dark-error-container font-label text-label-md">Excluir</button>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="px-lg py-md">
-                                    <div class="flex flex-col">
-                                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Summit Dev Sul 2026</span>
-                                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">09 mai 2026 · Org: Comunidade DevRS</span>
-                                    </div>
-                                </td>
-                                <td class="px-lg py-md"><span data-design-text-token="body-md" class="font-body text-body-md text-dark-primary">Tecnologia</span></td>
-                                <td class="px-lg py-md"><span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Porto Alegre, RS</span></td>
-                                <td class="px-lg py-md"><span class="px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Publicado</span></td>
-                                <td class="px-lg py-md text-right">
-                                    <div class="inline-flex items-center gap-xs">
-                                        <button type="button" class="px-md py-xs rounded-full bg-dark-surface-container-high border border-dark-outline text-white font-label text-label-md">Editar</button>
-                                        <button type="button" class="px-md py-xs rounded-full text-dark-error hover:bg-dark-error-container font-label text-label-md">Excluir</button>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="px-lg py-md">
-                                    <div class="flex flex-col">
-                                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Oficina de APIs REST e Segurança JWT</span>
-                                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">30 mai 2026 · Organizador responsável</span>
-                                    </div>
-                                </td>
-                                <td class="px-lg py-md"><span data-design-text-token="body-md" class="font-body text-body-md text-dark-primary">Tecnologia</span></td>
-                                <td class="px-lg py-md"><span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Online</span></td>
-                                <td class="px-lg py-md"><span class="px-md py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Rascunho</span></td>
-                                <td class="px-lg py-md text-right">
-                                    <div class="inline-flex items-center gap-xs">
-                                        <button type="button" class="px-md py-xs rounded-full bg-dark-primary-container text-white border border-dark-primary/50 font-label text-label-md">Publicar</button>
-                                        <button type="button" class="px-md py-xs rounded-full bg-dark-surface-container-high border border-dark-outline text-white font-label text-label-md">Editar</button>
-                                    </div>
-                                </td>
-                            </tr>
+                            <tr><td colspan="5" class="px-lg py-md text-dark-on-surface-variant">Carregando eventos...</td></tr>
                         </tbody>
                     </table>
                 </div>
             </section>
 
             <!-- Painel 2: Categorias -->
-            <section id="a-panel-categorias" class="hidden grid-cols-2 gap-lg">
-                <article class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-lg flex items-center justify-between gap-md">
-                    <div>
-                        <h2 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Tecnologia</h2>
-                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Slug: tecnologia · 6 eventos ativos</p>
-                    </div>
-                    <button type="button" class="px-md py-xs rounded-full bg-dark-surface-container-high border border-dark-outline text-white font-label text-label-md">Editar</button>
-                </article>
-                <article class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-lg flex items-center justify-between gap-md">
-                    <div>
-                        <h2 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Agronomia</h2>
-                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Slug: agronomia · 4 eventos ativos</p>
-                    </div>
-                    <button type="button" class="px-md py-xs rounded-full bg-dark-surface-container-high border border-dark-outline text-white font-label text-label-md">Editar</button>
-                </article>
-                <article class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-lg flex items-center justify-between gap-md">
-                    <div>
-                        <h2 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Psicologia</h2>
-                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Slug: psicologia · 5 eventos ativos</p>
-                    </div>
-                    <button type="button" class="px-md py-xs rounded-full bg-dark-surface-container-high border border-dark-outline text-white font-label text-label-md">Editar</button>
-                </article>
-                <article class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-lg flex items-center justify-between gap-md">
-                    <div>
-                        <h2 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Festas e Cultura</h2>
-                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Slug: festas-cultura · 3 eventos ativos</p>
-                    </div>
-                    <button type="button" class="px-md py-xs rounded-full bg-dark-surface-container-high border border-dark-outline text-white font-label text-label-md">Editar</button>
-                </article>
-            </section>
+            <section id="a-panel-categorias" class="hidden grid-cols-1 md:grid-cols-2 gap-lg"></section>
 
             <!-- Painel 3: Locais -->
-            <section id="a-panel-locais" class="hidden grid-cols-2 gap-lg">
-                <article class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-lg flex items-center justify-between gap-md">
-                    <div>
-                        <h2 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Centro de Convenções Albano Franco</h2>
-                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Campo Grande, MS · Capacidade: 1.200 pessoas</p>
-                    </div>
-                    <button type="button" class="px-md py-xs rounded-full bg-dark-surface-container-high border border-dark-outline text-white font-label text-label-md">Editar</button>
-                </article>
-                <article class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-lg flex items-center justify-between gap-md">
-                    <div>
-                        <h2 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Auditório Araújo Vianna</h2>
-                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Porto Alegre, RS · Capacidade: 950 pessoas</p>
-                    </div>
-                    <button type="button" class="px-md py-xs rounded-full bg-dark-surface-container-high border border-dark-outline text-white font-label text-label-md">Editar</button>
-                </article>
+            <section id="a-panel-locais" class="hidden grid-cols-1 md:grid-cols-2 gap-lg"></section>
+            <section id="admin-cep-lookup" class="hidden rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-lg flex flex-col gap-md" aria-labelledby="cep-title">
+                <div>
+                    <h2 id="cep-title" class="font-headline text-title-lg text-dark-on-surface">Consultar endereço por CEP</h2>
+                    <p class="font-body text-body-sm text-dark-on-surface-variant">Consulta autenticada pelo EventMaster em /api/cep/{cep}.</p>
+                </div>
+                <form id="cep-form" class="flex flex-col sm:flex-row gap-sm items-end max-w-xl">
+                    <label class="flex flex-col gap-xs w-full">
+                        <span class="font-label text-label-md text-dark-on-surface">CEP</span>
+                        <input id="cep-input" name="cep" type="text" inputmode="numeric" autocomplete="postal-code" minlength="8" maxlength="9" pattern="[0-9]{5}-?[0-9]{3}" required class="min-h-[44px] px-md py-sm rounded-md bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface">
+                    </label>
+                    <button id="cep-submit" type="submit" class="px-lg py-sm min-h-[44px] rounded-full bg-dark-primary-container text-white font-label text-label-md">Consultar</button>
+                </form>
+                <div id="cep-result" role="status" aria-live="polite" class="text-body-md text-dark-on-surface-variant"></div>
             </section>
 
             <!-- Painel 4: Organizadores -->
-            <section id="a-panel-organizadores" class="hidden grid-cols-2 gap-lg">
-                <article class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-lg flex items-center justify-between gap-md">
-                    <div>
-                        <h2 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Instituto AgroSul</h2>
-                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">contato@agrosul.org.br · 3 eventos publicados</p>
-                    </div>
-                    <button type="button" class="px-md py-xs rounded-full bg-dark-surface-container-high border border-dark-outline text-white font-label text-label-md">Gerenciar</button>
-                </article>
-                <article class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-lg flex items-center justify-between gap-md">
-                    <div>
-                        <h2 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Comunidade DevRS</h2>
-                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">eventos@devrs.org · 2 eventos publicados</p>
-                    </div>
-                    <button type="button" class="px-md py-xs rounded-full bg-dark-surface-container-high border border-dark-outline text-white font-label text-label-md">Gerenciar</button>
-                </article>
-            </section>
+            <section id="a-panel-organizadores" class="hidden grid-cols-1 md:grid-cols-2 gap-lg"></section>
 
             <!-- Painel 5: Palestrantes -->
-            <section id="a-panel-palestrantes" class="hidden grid-cols-2 gap-lg">
-                <article class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-lg flex items-center justify-between gap-md">
-                    <div>
-                        <h2 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Dr. Carlos Mendes</h2>
-                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Engenharia Agronômica · Embrapa</p>
+            <section id="a-panel-palestrantes" class="hidden grid-cols-1 md:grid-cols-2 gap-lg"></section>
+
+            <dialog id="admin-event-dialog" class="w-[min(94vw,760px)] max-h-[90vh] overflow-y-auto rounded-xl bg-dark-surface-container-low border border-dark-outline-variant p-lg text-dark-on-surface">
+                <form id="admin-event-form" class="flex flex-col gap-md">
+                    <input type="hidden" name="id">
+                    <div class="flex items-center justify-between gap-md">
+                        <h2 id="admin-event-form-title" class="font-headline text-title-lg">Novo evento</h2>
+                        <button type="button" data-close-dialog="admin-event-dialog" aria-label="Fechar" class="px-sm py-xs rounded-full border border-dark-outline">Fechar</button>
                     </div>
-                    <button type="button" class="px-md py-xs rounded-full bg-dark-surface-container-high border border-dark-outline text-white font-label text-label-md">Editar</button>
-                </article>
-                <article class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-lg flex items-center justify-between gap-md">
-                    <div>
-                        <h2 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Profa. Helena Costa</h2>
-                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Psicologia Clínica · USP</p>
+                    <label class="flex flex-col gap-xs"><span class="font-label text-label-md">Nome</span><input name="nome" required minlength="3" maxlength="120" class="min-h-[44px] px-md rounded-md bg-dark-surface-container-high border border-dark-outline-variant"></label>
+                    <label class="flex flex-col gap-xs"><span class="font-label text-label-md">Descrição</span><textarea name="descricao" maxlength="2000" rows="3" class="px-md py-sm rounded-md bg-dark-surface-container-high border border-dark-outline-variant"></textarea></label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                        <label class="flex flex-col gap-xs"><span class="font-label text-label-md">Início</span><input name="dataInicio" type="datetime-local" required class="min-h-[44px] px-md rounded-md bg-dark-surface-container-high border border-dark-outline-variant"></label>
+                        <label class="flex flex-col gap-xs"><span class="font-label text-label-md">Fim</span><input name="dataFim" type="datetime-local" required class="min-h-[44px] px-md rounded-md bg-dark-surface-container-high border border-dark-outline-variant"></label>
+                        <label class="flex flex-col gap-xs"><span class="font-label text-label-md">Capacidade</span><input name="capacidade" type="number" min="1" max="100000" required class="min-h-[44px] px-md rounded-md bg-dark-surface-container-high border border-dark-outline-variant"></label>
+                        <label class="flex flex-col gap-xs"><span class="font-label text-label-md">Organizador</span><select name="organizadorId" required class="min-h-[44px] px-md rounded-md bg-dark-surface-container-high border border-dark-outline-variant"></select></label>
+                        <label class="flex flex-col gap-xs"><span class="font-label text-label-md">Local</span><select name="localEventoId" required class="min-h-[44px] px-md rounded-md bg-dark-surface-container-high border border-dark-outline-variant"></select></label>
+                        <label class="flex flex-col gap-xs"><span class="font-label text-label-md">Categoria</span><select name="categoriaEventoId" required class="min-h-[44px] px-md rounded-md bg-dark-surface-container-high border border-dark-outline-variant"></select></label>
                     </div>
-                    <button type="button" class="px-md py-xs rounded-full bg-dark-surface-container-high border border-dark-outline text-white font-label text-label-md">Editar</button>
-                </article>
-            </section>
+                    <p id="admin-event-form-message" role="status" aria-live="polite" class="text-body-sm"></p>
+                    <div class="flex flex-wrap justify-end gap-sm"><button type="button" data-close-dialog="admin-event-dialog" class="px-lg py-sm min-h-[44px] rounded-full border border-dark-outline">Cancelar</button><button type="submit" class="px-lg py-sm min-h-[44px] rounded-full bg-dark-primary-container text-white font-label">Salvar evento</button></div>
+                </form>
+            </dialog>
+
+            <dialog id="admin-speaker-dialog" class="w-[min(94vw,600px)] max-h-[90vh] overflow-y-auto rounded-xl bg-dark-surface-container-low border border-dark-outline-variant p-lg text-dark-on-surface">
+                <form id="admin-speaker-form" class="flex flex-col gap-md">
+                    <input type="hidden" name="id">
+                    <div class="flex items-center justify-between gap-md"><h2 id="admin-speaker-form-title" class="font-headline text-title-lg">Cadastrar palestrante</h2><button type="button" data-close-dialog="admin-speaker-dialog" aria-label="Fechar" class="px-sm py-xs rounded-full border border-dark-outline">Fechar</button></div>
+                    <label class="flex flex-col gap-xs"><span class="font-label text-label-md">Nome</span><input name="nome" required minlength="3" maxlength="120" class="min-h-[44px] px-md rounded-md bg-dark-surface-container-high border border-dark-outline-variant"></label>
+                    <label class="flex flex-col gap-xs"><span class="font-label text-label-md">E-mail</span><input name="email" type="email" required maxlength="150" class="min-h-[44px] px-md rounded-md bg-dark-surface-container-high border border-dark-outline-variant"></label>
+                    <label class="flex flex-col gap-xs"><span class="font-label text-label-md">Especialidade</span><input name="especialidade" required maxlength="120" class="min-h-[44px] px-md rounded-md bg-dark-surface-container-high border border-dark-outline-variant"></label>
+                    <p id="admin-speaker-form-message" role="status" aria-live="polite" class="text-body-sm"></p>
+                    <div class="flex justify-end gap-sm"><button type="button" data-close-dialog="admin-speaker-dialog" class="px-lg py-sm min-h-[44px] rounded-full border border-dark-outline">Cancelar</button><button type="submit" class="px-lg py-sm min-h-[44px] rounded-full bg-dark-primary-container text-white font-label">Salvar palestrante</button></div>
+                </form>
+            </dialog>
 
         </main>
     </div>
@@ -415,6 +334,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
           panel.classList.remove('grid');
         }
       });
+      var cepPanel = document.getElementById('admin-cep-lookup');
+      if (cepPanel) cepPanel.classList.toggle('hidden', tab !== 'locais');
     }</script>
 
     <script src="/js/app.js"></script>

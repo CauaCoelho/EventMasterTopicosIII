@@ -209,13 +209,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
             <div class="col-span-6 flex flex-col gap-md text-white">
                 <div class="inline-flex items-center gap-sm w-fit px-md py-xs rounded-full bg-black/50 border border-white/20 shadow-lg">
                     <span class="w-2 h-2 rounded-full bg-dark-secondary"></span>
-                    <span id="reel-badge" data-design-text-token="label-md" class="font-label text-label-md text-white">Agronomia · Campo Grande</span>
+                    <span id="reel-badge" data-design-text-token="label-md" class="font-label text-label-md text-white">EventMaster</span>
                 </div>
                 <h1 id="reel-title" data-design-text-token="display-lg" class="font-display text-display-lg text-white text-balance">
-                    Simpósio AgroTech Cerrado 2026
+                    Acesse sua conta EventMaster
                 </h1>
-                <p data-design-text-token="body-lg" class="font-body text-body-lg text-white/85 max-w-lg text-pretty">
-                    Tecnologia, agronomia, psicologia e cultura em um só lugar. Entre com seu token JWT ou crie sua conta de participante.
+                <p id="login-description" data-design-text-token="body-lg" class="font-body text-body-lg text-white/85 max-w-lg text-pretty">
+                    Tecnologia, agronomia, psicologia e cultura em um só lugar. Entre com sua conta ou crie uma conta de participante.
                 </p>
                 <div class="flex items-center gap-xs pt-xs" aria-hidden="true">
                     <span class="reel-dot w-8 h-1.5 rounded-full bg-white transition-all"></span>
@@ -326,29 +326,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
 
     if (window.location.hash === '#cadastro') switchTab('cadastro');
 
-    var scenes = [
-      { badge: 'Agronomia · Campo Grande', title: 'Simpósio AgroTech Cerrado 2026' },
-      { badge: 'Tecnologia · Porto Alegre', title: 'Summit Dev Sul 2026' },
-      { badge: 'Psicologia · São Paulo', title: 'Jornada de Psicologia Clínica' },
-      { badge: 'Festas e Cultura · Belo Horizonte', title: 'Festival Som da Praça' }
-    ];
-    var currentScene = 0;
-    setInterval(function () {
-      var slides = document.querySelectorAll('.bg-reel-slide');
-      var dots = document.querySelectorAll('.reel-dot');
-      slides[currentScene].classList.remove('opacity-100', 'active');
-      slides[currentScene].classList.add('opacity-0');
-      dots[currentScene].classList.remove('w-8', 'bg-white');
-      dots[currentScene].classList.add('w-2', 'bg-white/40');
-
-      currentScene = (currentScene + 1) % scenes.length;
-      slides[currentScene].classList.remove('opacity-0');
-      slides[currentScene].classList.add('opacity-100', 'active');
-      dots[currentScene].classList.remove('w-2', 'bg-white/40');
-      dots[currentScene].classList.add('w-8', 'bg-white');
-      document.getElementById('reel-badge').textContent = scenes[currentScene].badge;
-      document.getElementById('reel-title').textContent = scenes[currentScene].title;
-    }, 3500);</script>
+    </script>
 
     <script src="/js/app.js"></script>
 

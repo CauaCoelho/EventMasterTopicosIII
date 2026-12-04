@@ -94,6 +94,10 @@
             loginForm.elements.email.value.trim(),
             loginForm.elements.senha.value
           );
+          if (!authorizeLoginArea(user, message)) {
+            localStorage.removeItem(sessionKey);
+            return;
+          }
           redirectToReturnUrlOrRole(user);
         } catch (error) {
           showMessage(message, error.message, true);
@@ -106,6 +110,10 @@
     if (registerForm) {
       registerForm.addEventListener('submit', async function (event) {
         event.preventDefault();
+        if (new URLSearchParams(window.location.search).get('area') === 'administrativa') {
+          showMessage(message, 'O acesso administrativo exige uma conta Administrador já cadastrada.', true);
+          return;
+        }
         if (!registerForm.reportValidity()) return;
         var submitButton = registerForm.querySelector('[type="submit"]');
         submitButton.disabled = true;
@@ -134,6 +142,25 @@
     }
   }
 
+  function configureLoginArea() {
+    if (new URLSearchParams(window.location.search).get('area') !== 'administrativa') return;
+
+    var registrationTab = document.getElementById('tab-cadastro');
+    var description = document.getElementById('login-description');
+    if (registrationTab) registrationTab.classList.add('hidden');
+    if (description) description.textContent = 'Entre com uma conta que possua perfil Administrador para acessar os cadastros administrativos.';
+    if (typeof window.switchTab === 'function') window.switchTab('login');
+  }
+
+  function authorizeLoginArea(user, message) {
+    var area = new URLSearchParams(window.location.search).get('area');
+    if (area === 'administrativa' && user.perfil !== 'Administrador') {
+      showMessage(message, 'Este acesso é exclusivo para contas com perfil Administrador.', true);
+      return false;
+    }
+    return true;
+  }
+
   function applyIdentity(user) {
     document.querySelectorAll('[data-user-name]').forEach(function (element) {
       element.textContent = user.nome || user.email;
@@ -147,6 +174,21 @@
 
     document.querySelectorAll('[data-user-home]').forEach(function (element) {
       element.href = destinations[user.perfil] || '/catalogo';
+    });
+    document.querySelectorAll('[data-allowed-roles]').forEach(function (element) {
+      var roles = element.getAttribute('data-allowed-roles').split(',');
+      if (roles.indexOf(user.perfil) !== -1) {
+        element.classList.remove('hidden');
+      } else {
+        element.classList.add('hidden');
+      }
+    });
+    document.querySelectorAll('[data-admin-entry]').forEach(function (element) {
+      element.classList.toggle('hidden', user.perfil !== 'Administrador');
+      if (user.perfil === 'Administrador') {
+        element.textContent = 'Painel administrativo';
+        element.href = destinations.Administrador;
+      }
     });
     document.querySelectorAll('[data-guest-only]').forEach(function (element) {
       element.classList.add('hidden');
@@ -162,8 +204,19 @@
     try {
       var destination = returnUrl ? new URL(returnUrl, window.location.origin) : null;
       if (destination && destination.origin === window.location.origin && destination.pathname !== '/login') {
-        window.location.replace(destination.pathname + destination.search + destination.hash);
-        return;
+        var requiredRoles = {
+          '/participante': ['Participante'],
+          '/participante.html': ['Participante'],
+          '/organizador': ['Organizador', 'Administrador'],
+          '/organizador.html': ['Organizador', 'Administrador'],
+          '/administrativo': ['Administrador'],
+          '/administrativo.html': ['Administrador']
+        };
+        var allowedRoles = requiredRoles[destination.pathname];
+        if (!allowedRoles || allowedRoles.indexOf(user.perfil) !== -1) {
+          window.location.replace(destination.pathname + destination.search + destination.hash);
+          return;
+        }
       }
     } catch (error) {
       // Ignore invalid return URLs and use the user's dashboard.
@@ -175,9 +228,13 @@
   document.addEventListener('DOMContentLoaded', function () {
     var session = readSession();
     if (session) applyIdentity(session.usuario);
+    configureLoginArea();
     setupAuthenticationForms();
     if (session && document.getElementById('panel-login')) {
-      redirectToReturnUrlOrRole(session.usuario);
+      var message = document.getElementById('auth-message');
+      if (authorizeLoginArea(session.usuario, message)) {
+        redirectToReturnUrlOrRole(session.usuario);
+      }
     }
 
     document.querySelectorAll('[data-require-role]').forEach(function (element) {

@@ -167,9 +167,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
                         <a href="/catalogo" class="px-md py-sm rounded-full text-dark-on-surface-variant hover:bg-dark-surface-container font-label text-label-lg">
                             <span data-design-text-token="label-lg">Explorar</span>
                         </a>
-                        <a href="/participante" class="px-md py-sm rounded-full text-dark-on-surface-variant hover:bg-dark-surface-container font-label text-label-lg">
-                            <span data-design-text-token="label-lg">Meus ingressos</span>
-                        </a>
                         <a href="/organizador" aria-current="page" class="px-md py-sm rounded-full bg-dark-surface-container-high text-dark-primary font-label text-label-lg shadow-md shadow-black/30">
                             <span data-design-text-token="label-lg">Organizador</span>
                         </a>
@@ -195,15 +192,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
                     <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Gerencie os eventos associados à sua conta autenticada.</p>
                 </div>
                 <div class="flex items-center gap-sm">
-                    <button type="button" class="inline-flex items-center gap-sm px-lg py-sm min-h-[44px] rounded-full border border-dark-outline-variant bg-dark-surface-container-high text-dark-on-surface font-label text-label-lg shadow-md shadow-black/35 hover:-translate-y-0.5 transition-transform duration-state-change">
+                    <a href="#programming-section" class="inline-flex items-center gap-sm px-lg py-sm min-h-[44px] rounded-full border border-dark-outline-variant bg-dark-surface-container-high text-dark-on-surface font-label text-label-lg shadow-md shadow-black/35">
                         <span class="material-symbols-outlined text-[20px]" aria-hidden="true">co_present</span>
-                        <span data-design-text-token="label-lg">Gerenciar palestrantes</span>
-                    </button>
-                    <!-- COMPONENT: button-with-icon -->
-                    <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-sm min-h-[44px] rounded-full bg-dark-primary-container text-white border border-dark-primary/50 shadow-lg shadow-black/50 hover:-translate-y-0.5 transition-transform duration-state-change">
-                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
-                        <span data-design-text-token="label-lg" class="font-label text-label-lg">Novo evento</span>
-                    </button>
+                        <span>Compor programação</span>
+                    </a>
                 </div>
             </div>
 
@@ -231,8 +223,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
                 <!-- Painel Lateral de Palestrantes -->
                 <aside aria-labelledby="palestrantes-title" class="col-span-4 rounded-lg bg-dark-surface-container-low border border-dark-outline-variant shadow-xl shadow-black/30 p-lg flex flex-col gap-md">
                     <div class="flex items-center justify-between">
-                        <h2 id="palestrantes-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Palestrantes recentes</h2>
-                        <button type="button" class="text-label-md font-label text-dark-primary hover:underline">+ Cadastrar</button>
+                        <h2 id="palestrantes-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Palestrantes disponíveis</h2>
                     </div>
                     <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Associe palestrantes cadastrados aos seus eventos.</p>
 
@@ -241,6 +232,48 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
                     </ul>
                 </aside>
             </div>
+
+            <section id="programming-section" class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-lg flex flex-col gap-md" aria-labelledby="programming-title">
+                <div>
+                    <h2 id="programming-title" class="font-headline text-headline-md text-dark-on-surface">Programação dos rascunhos</h2>
+                    <p class="font-body text-body-sm text-dark-on-surface-variant">Adicione, edite ou remova apresentações de eventos em rascunho que pertencem à sua organização.</p>
+                </div>
+                <label class="flex flex-col gap-xs max-w-xl"><span class="font-label text-label-md">Evento em rascunho</span><select id="schedule-event" required class="min-h-[44px] px-md py-sm rounded-md bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface"><option value="">Carregando rascunhos...</option></select></label>
+                <form id="schedule-form" class="grid grid-cols-1 sm:grid-cols-2 gap-md max-w-4xl">
+                    <input type="hidden" name="id">
+                    <label class="flex flex-col gap-xs"><span class="font-label text-label-md">Palestrante</span><select name="palestranteId" required class="min-h-[44px] px-md py-sm rounded-md bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface"><option value="">Carregando palestrantes...</option></select></label>
+                    <label class="flex flex-col gap-xs"><span class="font-label text-label-md">Tema da apresentação</span><input name="temaApresentacao" minlength="3" maxlength="150" required class="min-h-[44px] px-md py-sm rounded-md bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface"></label>
+                    <label class="flex flex-col gap-xs"><span class="font-label text-label-md">Início</span><input name="dataInicio" type="datetime-local" required class="min-h-[44px] px-md py-sm rounded-md bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface"></label>
+                    <label class="flex flex-col gap-xs"><span class="font-label text-label-md">Fim</span><input name="dataFim" type="datetime-local" required class="min-h-[44px] px-md py-sm rounded-md bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface"></label>
+                    <div class="sm:col-span-2 flex flex-wrap gap-sm"><button id="schedule-save" type="submit" class="px-lg py-sm min-h-[44px] rounded-full bg-dark-primary-container text-white font-label">Adicionar apresentação</button><button id="schedule-cancel" type="button" class="hidden px-lg py-sm min-h-[44px] rounded-full border border-dark-outline">Cancelar edição</button></div>
+                </form>
+                <p id="schedule-message" role="status" aria-live="polite" class="text-body-sm"></p>
+                <div id="schedule-presentations" class="flex flex-col gap-sm" aria-live="polite"><p class="text-body-md text-dark-on-surface-variant">Selecione um evento para consultar a programação.</p></div>
+            </section>
+
+            <section class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-lg flex flex-col gap-md" aria-labelledby="checkin-title">
+                <div>
+                    <h2 id="checkin-title" class="font-headline text-headline-md text-dark-on-surface">Participantes e check-in</h2>
+                    <p class="font-body text-body-sm text-dark-on-surface-variant">Consulte inscrições do seu evento e registre a entrada usando o código do ingresso.</p>
+                </div>
+                <label class="flex flex-col gap-xs max-w-xl">
+                    <span class="font-label text-label-md text-dark-on-surface">Evento</span>
+                    <select id="checkin-event" required class="min-h-[44px] px-md py-sm rounded-md bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface">
+                        <option value="">Carregando eventos...</option>
+                    </select>
+                </label>
+                <div id="organizer-registrations" class="flex flex-col gap-sm" aria-live="polite">
+                    <p class="text-body-md text-dark-on-surface-variant">Selecione um evento para consultar participantes.</p>
+                </div>
+                <form id="checkin-form" class="flex flex-col sm:flex-row gap-sm items-end max-w-2xl">
+                    <label class="flex flex-col gap-xs w-full">
+                        <span class="font-label text-label-md text-dark-on-surface">Código do ingresso (48 caracteres hexadecimais)</span>
+                        <input id="checkin-code" name="codigo" type="text" minlength="48" maxlength="48" pattern="[A-Fa-f0-9]{48}" autocomplete="off" required class="min-h-[44px] px-md py-sm rounded-md bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-mono">
+                    </label>
+                    <button id="checkin-submit" type="submit" class="px-lg py-sm min-h-[44px] rounded-full bg-dark-primary-container text-white font-label text-label-md disabled:opacity-50">Registrar check-in</button>
+                </form>
+                <p id="checkin-message" role="status" aria-live="polite" class="hidden p-md rounded-md text-body-md"></p>
+            </section>
         </main>
     </div>
 

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Event Master — Simpósio AgroTech Cerrado 2026</title>
+    <title>Event Master — Detalhes do evento</title>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -182,115 +182,48 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
         </header>
 
         <main class="flex-1 max-w-[1280px] w-full mx-auto px-lg py-xl flex flex-col gap-xl">
-
-            <!-- Banner Principal do Evento -->
-            <section class="relative rounded-xl overflow-hidden border border-dark-outline-variant shadow-2xl shadow-black/60 min-h-[360px] flex items-end">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB0zQLqXXjGYqAuSC09mzk-4VaJ2iJYJbe-u6HmZx3YiKN15c3ZfSf9-OcW-x61Ehbw90uNtdv1YTA3zEOJ21zYOFxey4_UKJG_-0yDIFhkhvp2ch-aXsf5565oe631WaY8Hx4w_1_gATP_Z1ocrPe9-41bXTg1bXgmEWyY24SUp9mRLRSInQ7lDbGfOc_p9oIdtEsEIQqqjD0mOReoMHgPQYysjSfdnbPX8kdm7pfZEV-3r2biz5E" alt="Demonstração de agricultura de precisão com drone sobre lavoura em Campo Grande" class="absolute inset-0 w-full h-full object-cover">
-                <div class="absolute inset-0 bg-gradient-to-t from-dark-surface-container-lowest/95 via-dark-background/65 to-transparent"></div>
-
-                <div class="relative z-10 w-full p-xl flex flex-col gap-sm">
-                    <div class="flex flex-wrap items-center gap-sm">
-                        <span class="px-md py-xs rounded-full bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-md">Agronomia</span>
-                        <span class="px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-md">Inscrições abertas</span>
-                        <span data-design-text-token="mono-md" class="px-md py-xs rounded-full bg-black/55 border border-white/25 font-mono text-mono-md text-white tabular-nums">14 mar 2026 · 08h30 às 18h00</span>
-                    </div>
-                    <h1 data-design-text-token="headline-lg" class="font-display text-headline-lg text-white text-balance">
-                        Simpósio AgroTech Cerrado 2026
-                    </h1>
-                    <p data-design-text-token="body-lg" class="font-body text-body-lg text-white/90 flex items-center gap-xs">
-                        <span class="material-symbols-outlined text-[20px] text-dark-secondary" aria-hidden="true">location_on</span>
-                        <span>Centro de Convenções Albano Franco · Campo Grande, MS</span>
-                    </p>
-                </div>
-            </section>
-
-            <!-- Conteúdo em 12 colunas -->
-            <div class="grid grid-cols-12 gap-xl items-start">
-
-                <!-- Coluna Principal: Sobre, Programação e Palestrantes -->
-                <div class="col-span-8 flex flex-col gap-xl">
-
-                    <section aria-labelledby="sobre-title" class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-xl flex flex-col gap-md">
-                        <h2 id="sobre-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Sobre o evento</h2>
-                        <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant text-pretty">
-                            Encontro técnico dedicado a sensoriamento remoto, drones agrícolas, bioinsumos e manejo sustentável no Cerrado. Reúne pesquisadores, engenheiros agrônomos e produtores rurais em palestras práticas e demonstrações em campo.
-                        </p>
+            <p id="event-message" role="status" aria-live="polite" class="hidden p-md rounded-md text-body-md"></p>
+            <section id="event-content" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+                <div class="lg:col-span-8 flex flex-col gap-lg">
+                    <header class="rounded-xl bg-dark-surface-container-low border border-dark-outline-variant p-xl flex flex-col gap-md">
+                        <p id="event-id" class="font-mono text-mono-sm text-dark-on-surface-variant"></p>
+                        <h1 id="event-title" class="font-display text-headline-lg text-dark-on-surface text-balance"></h1>
+                        <p id="event-dates" class="font-mono text-mono-md text-dark-secondary"></p>
+                        <p id="event-category" class="font-body text-body-md text-dark-on-surface-variant"></p>
+                        <p id="event-place" class="font-body text-body-md text-dark-on-surface-variant"></p>
+                        <p id="event-capacity" class="font-body text-body-md text-dark-on-surface-variant"></p>
+                    </header>
+                    <section class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-xl flex flex-col gap-md">
+                        <h2 class="font-headline text-headline-md text-dark-on-surface">Sobre o evento</h2>
+                        <p id="event-description" class="font-body text-body-lg text-dark-on-surface-variant text-pretty"></p>
                     </section>
-
-                    <section aria-labelledby="programacao-title" class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-xl flex flex-col gap-md">
-                        <h2 id="programacao-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Programação</h2>
-                        <ul class="flex flex-col divide-y divide-dark-outline-variant">
-                            <li class="py-md flex items-start gap-lg">
-                                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-secondary tabular-nums shrink-0">08h30</span>
-                                <div class="flex flex-col gap-xs">
-                                    <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Credenciamento e café de abertura</span>
-                                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Recepção no hall principal com expositores de tecnologia agrícola.</span>
-                                </div>
-                            </li>
-                            <li class="py-md flex items-start gap-lg">
-                                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-secondary tabular-nums shrink-0">09h30</span>
-                                <div class="flex flex-col gap-xs">
-                                    <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Mapeamento multiespectral e aplicação localizada</span>
-                                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Com Dr. Carlos Mendes · Auditório Principal.</span>
-                                </div>
-                            </li>
-                            <li class="py-md flex items-start gap-lg">
-                                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-secondary tabular-nums shrink-0">14h00</span>
-                                <div class="flex flex-col gap-xs">
-                                    <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Bioinsumos e produtividade regenerativa</span>
-                                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Com Eng. Beatriz Nogueira · Painel interativo com estudos de caso.</span>
-                                </div>
-                            </li>
-                        </ul>
-                    </section>
-
-                    <section aria-labelledby="palestrantes-detalhe-title" class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-xl flex flex-col gap-md">
-                        <h2 id="palestrantes-detalhe-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Palestrantes confirmados</h2>
-                        <div class="grid grid-cols-2 gap-md">
-                            <div class="p-md rounded-md bg-dark-surface-container-high border border-dark-outline-variant flex flex-col gap-xs">
-                                <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Dr. Carlos Mendes</span>
-                                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Pesquisador em Engenharia Agronômica · Embrapa</span>
-                            </div>
-                            <div class="p-md rounded-md bg-dark-surface-container-high border border-dark-outline-variant flex flex-col gap-xs">
-                                <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Eng. Beatriz Nogueira</span>
-                                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Especialista em Agricultura Digital · UFMS</span>
-                            </div>
+                    <section class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-xl flex flex-col gap-md">
+                        <h2 class="font-headline text-headline-md text-dark-on-surface">Programação e palestrantes</h2>
+                        <div id="event-program" class="flex flex-col gap-sm" aria-live="polite">
+                            <p class="text-body-md text-dark-on-surface-variant">Carregando programação...</p>
                         </div>
                     </section>
                 </div>
-
-                <!-- Coluna Lateral: Cartão de Inscrição -->
-                <aside class="col-span-4 rounded-lg bg-dark-surface-container-low border border-dark-outline-variant shadow-xl shadow-black/45 p-xl flex flex-col gap-lg sticky top-[96px]">
-                    <div class="flex flex-col gap-xs">
-                        <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Ingresso individual</span>
-                        <div class="flex items-baseline justify-between">
-                            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-white tabular-nums">R$ 120,00</span>
-                            <span data-design-text-token="label-sm" class="px-sm py-xs rounded-full bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-sm">42 vagas</span>
+                <aside class="lg:col-span-4 rounded-lg bg-dark-surface-container-low border border-dark-outline-variant shadow-xl shadow-black/45 p-xl flex flex-col gap-lg lg:sticky lg:top-[96px]">
+                    <h2 class="font-headline text-title-lg text-dark-on-surface">Lotes de ingresso</h2>
+                    <form id="registration-form" class="flex flex-col gap-md">
+                        <div id="ticket-lots" class="flex flex-col gap-sm" aria-live="polite">
+                            <p class="text-body-md text-dark-on-surface-variant">Carregando lotes...</p>
                         </div>
-                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Inclui acesso às trilhas técnicas, feira de exposição e certificado digital.</p>
-                    </div>
-
-                    <div class="flex flex-col gap-sm">
-                        <!-- COMPONENT: button-primary -->
-                        <a href="/login" data-component-id="button-primary" class="w-full inline-flex items-center justify-center gap-sm px-lg py-md min-h-[48px] rounded-full bg-dark-primary-container text-white border border-dark-primary/50 font-label text-label-lg shadow-lg shadow-black/60 hover:bg-light-primary hover:-translate-y-0.5 transition-all duration-state-change">
+                        <button id="register-event" type="submit" disabled class="w-full inline-flex items-center justify-center gap-sm px-lg py-md min-h-[48px] rounded-full bg-dark-primary-container text-white border border-dark-primary/50 font-label text-label-lg disabled:opacity-50 disabled:cursor-not-allowed">
                             <span class="material-symbols-outlined text-[20px]" aria-hidden="true">confirmation_number</span>
-                            <span data-design-text-token="label-lg">Garantir inscrição</span>
-                        </a>
-
-                    </div>
-
-                    <div class="pt-md border-t border-dark-outline-variant flex flex-col gap-xs">
-                        <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Organização</span>
-                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Instituto AgroSul · contato@agrosul.org.br</span>
-                    </div>
+                            <span>Inscrever-se</span>
+                        </button>
+                    </form>
+                    <p class="text-body-sm text-dark-on-surface-variant">Inscrições exigem conta de participante. A API atual confirma somente lotes gratuitos.</p>
                 </aside>
-
-            </div>
+            </section>
         </main>
     </div>
 
 
     <script src="/js/app.js"></script>
+    <script src="/js/detalhes.js"></script>
 
 </body>
 </html>

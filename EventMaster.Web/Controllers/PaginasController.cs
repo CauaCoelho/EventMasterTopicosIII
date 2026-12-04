@@ -9,7 +9,7 @@ public sealed class PaginasController : Controller
     public IActionResult Catalogo() => Redirect("/index.html");
 
     [HttpGet("/login")]
-    public IActionResult Login() => Redirect("/login.html");
+    public IActionResult Login() => Redirect("/login.html" + Request.QueryString.Value);
 
     [HttpGet("/participante")]
     public IActionResult Participante() => Redirect("/participante.html");
@@ -20,6 +20,14 @@ public sealed class PaginasController : Controller
     [HttpGet("/administrativo")]
     public IActionResult Administrativo() => Redirect("/administrativo.html");
 
+    [HttpGet("/acesso-administrativo")]
+    public IActionResult AcessoAdministrativo() =>
+        Redirect("/login?area=administrativa&returnUrl=%2Fadministrativo");
+
+    [HttpGet("/eventos/{id:int}")]
+    public IActionResult DetalhesDoEvento(int id) =>
+        Redirect($"/detalhesDoEvento.html?id={id}");
+
     [HttpGet("/eventos/agrotech-2026")]
-    public IActionResult DetalhesDoEvento() => Redirect("/detalhesDoEvento.html");
+    public IActionResult DetalhesDoEventoLegado() => Redirect("/catalogo");
 }

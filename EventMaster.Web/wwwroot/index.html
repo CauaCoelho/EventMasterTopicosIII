@@ -176,31 +176,34 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
                         <a href="/catalogo" aria-current="page" class="px-md py-sm rounded-full bg-dark-surface-container-high text-white border border-dark-outline/50 font-label text-label-lg shadow-md shadow-black/30">
                             <span data-design-text-token="label-lg">Explorar</span>
                         </a>
-                        <a href="/participante" class="px-md py-sm rounded-full text-dark-on-surface-variant hover:bg-dark-surface-container font-label text-label-lg transition-colors duration-state-change">
-                            <span data-design-text-token="label-lg">Meus ingressos</span>
+                        <a href="/participante" data-allowed-roles="Participante" class="hidden px-md py-sm rounded-full text-dark-on-surface-variant hover:bg-dark-surface-container font-label text-label-lg transition-colors duration-state-change">
+                            <span data-design-text-token="label-lg">Área do participante</span>
                         </a>
-                        <a href="/organizador" class="px-md py-sm rounded-full text-dark-on-surface-variant hover:bg-dark-surface-container font-label text-label-lg transition-colors duration-state-change">
-                            <span data-design-text-token="label-lg">Organizador</span>
+                        <a href="/organizador" data-allowed-roles="Organizador" class="hidden px-md py-sm rounded-full text-dark-on-surface-variant hover:bg-dark-surface-container font-label text-label-lg transition-colors duration-state-change">
+                            <span data-design-text-token="label-lg">Área do organizador</span>
+                        </a>
+                        <a href="/administrativo" data-allowed-roles="Administrador" class="hidden px-md py-sm rounded-full text-dark-on-surface-variant hover:bg-dark-surface-container font-label text-label-lg transition-colors duration-state-change">
+                            <span data-design-text-token="label-lg">Área administrativa</span>
                         </a>
                     </nav>
                 </div>
 
                 <div class="flex items-center gap-sm" data-guest-only>
-                    <!-- COMPONENT: button-tertiary -->
                     <a href="/login" data-component-id="button-tertiary" class="inline-flex items-center justify-center gap-sm px-md py-sm min-h-[44px] rounded-full bg-dark-surface-container-high text-white border border-dark-outline shadow-md shadow-black/40 hover:-translate-y-0.5 transition-transform duration-state-change">
                         <span data-design-text-token="label-lg" class="font-label text-label-lg">Entrar</span>
                     </a>
-                    <!-- COMPONENT: button-primary -->
                     <a href="/login#cadastro" data-component-id="button-primary" class="inline-flex items-center justify-center gap-sm px-lg py-sm min-h-[44px] rounded-full bg-dark-primary-container text-white border border-dark-primary/50 shadow-lg shadow-black/60 hover:bg-light-primary hover:-translate-y-0.5 transition-all duration-state-change">
                         <span data-design-text-token="label-lg" class="font-label text-label-lg">Criar conta</span>
                     </a>
+                    <a href="/acesso-administrativo" class="font-label text-label-md text-dark-on-surface-variant hover:text-white">Acesso administrativo</a>
                 </div>
                 <div class="hidden items-center gap-sm" data-auth-only>
                     <div class="flex flex-col text-right">
                         <span data-user-name class="font-label text-label-md text-dark-on-surface">Conta</span>
                         <span data-user-profile class="font-body text-body-sm text-dark-on-surface-variant"></span>
                     </div>
-                    <a href="/participante" data-user-home class="inline-flex items-center px-md py-sm min-h-[40px] rounded-full bg-dark-primary-container text-white font-label text-label-md">Minha conta</a>
+                    <a href="/participante" data-user-home class="inline-flex items-center px-md py-sm min-h-[40px] rounded-full bg-dark-primary-container text-white font-label text-label-md">Minha área</a>
+                    <a href="/acesso-administrativo" data-admin-entry class="hidden font-label text-label-md text-dark-on-surface-variant hover:text-white">Acesso administrativo</a>
                     <button type="button" data-logout class="px-md py-sm rounded-full border border-dark-outline text-dark-on-surface-variant font-label text-label-md">Sair</button>
                 </div>
             </div>
@@ -228,51 +231,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
                                 <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Buscar eventos</span>
                                 <div class="relative flex items-center">
                                     <span class="material-symbols-outlined text-[20px] text-dark-outline absolute left-md pointer-events-none" aria-hidden="true">search</span>
-                                    <input type="search" placeholder="Busque por tema, cidade ou palestrante" class="w-full min-h-[44px] pl-[44px] pr-md py-sm rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-body-md text-dark-on-surface placeholder:text-dark-outline focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-dark-primary outline-none transition-colors duration-state-change">
+                                    <input id="event-search" type="search" placeholder="Busque por nome, descrição, categoria ou local" class="w-full min-h-[44px] pl-[44px] pr-md py-sm rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-body-md text-dark-on-surface placeholder:text-dark-outline focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-dark-primary outline-none transition-colors duration-state-change">
                                 </div>
                             </label>
                         </div>
 
-                        <div class="col-span-3">
-                            <label class="flex flex-col gap-xs w-full">
-                                <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Local</span>
-                                <select class="w-full min-h-[44px] px-md py-sm rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-body-md text-dark-on-surface focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-dark-primary outline-none">
-                                    <option>Todas as cidades</option>
-                                    <option>Campo Grande, MS</option>
-                                    <option>Porto Alegre, RS</option>
-                                    <option>São Paulo, SP</option>
-                                    <option>Online</option>
-                                </select>
-                            </label>
-                        </div>
+
 
                         <div class="col-span-3 flex justify-end">
                             <!-- COMPONENT: button-with-icon -->
-                            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-sm px-lg py-sm min-h-[44px] rounded-full bg-dark-primary-container text-white border border-dark-primary/50 shadow-lg shadow-black/60 hover:bg-light-primary hover:-translate-y-0.5 transition-all duration-state-change">
+                            <button id="filter-events" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-sm px-lg py-sm min-h-[44px] rounded-full bg-dark-primary-container text-white border border-dark-primary/50 shadow-lg shadow-black/60 hover:bg-light-primary hover:-translate-y-0.5 transition-all duration-state-change">
                                 <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tune</span>
                                 <span data-design-text-token="label-lg" class="font-label text-label-lg">Filtrar catálogo</span>
                             </button>
                         </div>
                     </div>
 
-                    <!-- Chips de Categoria Flutuantes -->
-                    <div class="flex flex-wrap items-center gap-sm pt-xs" role="group" aria-label="Filtrar por categoria">
-                        <button type="button" class="px-md py-xs rounded-full bg-dark-primary-container text-white border border-dark-primary/50 font-label text-label-md shadow-md shadow-black/50 hover:-translate-y-0.5 transition-transform duration-state-change">
-                            <span data-design-text-token="label-md">Todos (18)</span>
-                        </button>
-                        <button type="button" class="px-md py-xs rounded-full bg-dark-surface-container-high border border-dark-outline text-white font-label text-label-md shadow-md shadow-black/35 hover:-translate-y-0.5 transition-transform duration-state-change">
-                            <span data-design-text-token="label-md">Tecnologia</span>
-                        </button>
-                        <button type="button" class="px-md py-xs rounded-full bg-dark-surface-container-high border border-dark-outline text-white font-label text-label-md shadow-md shadow-black/35 hover:-translate-y-0.5 transition-transform duration-state-change">
-                            <span data-design-text-token="label-md">Agronomia</span>
-                        </button>
-                        <button type="button" class="px-md py-xs rounded-full bg-dark-surface-container-high border border-dark-outline text-white font-label text-label-md shadow-md shadow-black/35 hover:-translate-y-0.5 transition-transform duration-state-change">
-                            <span data-design-text-token="label-md">Psicologia</span>
-                        </button>
-                        <button type="button" class="px-md py-xs rounded-full bg-dark-surface-container-high border border-dark-outline text-white font-label text-label-md shadow-md shadow-black/35 hover:-translate-y-0.5 transition-transform duration-state-change">
-                            <span data-design-text-token="label-md">Festas e Cultura</span>
-                        </button>
-                    </div>
+                    <p class="text-body-sm text-dark-on-surface-variant">A busca considera nome, descrição, categoria e local retornados pela API.</p>
+                    <p id="catalog-status" role="status" aria-live="polite" class="text-body-md text-dark-on-surface-variant">Carregando eventos publicados...</p>
                 </div>
             </section>
 
@@ -280,53 +256,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
             <section aria-labelledby="destaque-title" class="flex flex-col gap-md">
                 <div class="flex items-center justify-between">
                     <h2 id="destaque-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Evento em destaque</h2>
-                    <span data-design-text-token="label-md" class="font-label text-label-md text-dark-secondary">Inscrições abertas</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-dark-secondary">Evento publicado pela API</span>
                 </div>
 
-                <article class="grid grid-cols-12 rounded-lg overflow-hidden bg-dark-surface-container-low border border-dark-outline-variant shadow-xl shadow-black/35">
-                    <div class="col-span-7 min-h-[300px]">
-                        <img src="https://lh3.googleusercontent.com/aida/ALJJyrB0zQLqXXjGYqAuSC09mzk-4VaJ2iJYJbe-u6HmZx3YiKN15c3ZfSf9-OcW-x61Ehbw90uNtdv1YTA3zEOJ21zYOFxey4_UKJG_-0yDIFhkhvp2ch-aXsf5565oe631WaY8Hx4w_1_gATP_Z1ocrPe9-41bXTg1bXgmEWyY24SUp9mRLRSInQ7lDbGfOc_p9oIdtEsEIQqqjD0mOReoMHgPQYysjSfdnbPX8kdm7pfZEV-3r2biz5E" alt="Demonstração de agricultura de precisão com drone sobre lavoura em Campo Grande" class="w-full h-full object-cover">
-                    </div>
-                    <div class="col-span-5 p-xl flex flex-col justify-between gap-lg">
-                        <div class="flex flex-col gap-sm">
-                            <div class="flex items-center gap-sm">
-                                <span class="px-md py-xs rounded-full bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-md">Agronomia</span>
-                                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums">14 mar 2026 · 08h30</span>
-                            </div>
-                            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface text-balance">
-                                Simpósio AgroTech Cerrado 2026
-                            </h3>
-                            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
-                                Sensoriamento remoto, bioinsumos e manejo sustentável apresentados por pesquisadores e produtores no Centro de Convenções Albano Franco.
-                            </p>
-                        </div>
-
-                        <div class="flex flex-col gap-md pt-md border-t border-dark-outline-variant">
-                            <div class="flex items-center justify-between">
-                                <span class="flex items-center gap-xs text-body-sm text-dark-on-surface-variant">
-                                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">location_on</span>
-                                    <span data-design-text-token="body-sm">Campo Grande, MS</span>
-                                </span>
-                                <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface tabular-nums">R$ 120,00</span>
-                            </div>
-                            <div class="flex items-center gap-sm">
-                                <a href="/eventos/agrotech-2026" class="flex-1 inline-flex items-center justify-center px-lg py-sm min-h-[44px] rounded-full bg-dark-primary-container text-white border border-dark-primary/50 font-label text-label-lg shadow-lg shadow-black/60 hover:bg-light-primary hover:-translate-y-0.5 transition-all duration-state-change">
-                                    <span data-design-text-token="label-lg">Ver detalhes e inscrever-se</span>
-                                </a>
-
-                            </div>
-                        </div>
-                    </div>
-                </article>
+                <div id="featured-event" class="hidden"></div>
             </section>
 
-            <!-- Próximos Eventos: 1 evento centralizado por vez com fundo de imagem, setas nas laterais e botão/valor em destaque -->
-            <section aria-labelledby="catalogo-title" class="flex flex-col gap-md">
-                <div class="flex items-center justify-between gap-md">
+                <!-- Próximos Eventos -->
+            <section aria-labelledby="catalogo-title" class="hidden flex flex-col gap-md">
+                    <div class="flex items-center justify-between gap-md">
                     <div>
                         <h2 id="catalogo-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Próximos eventos</h2>
                         <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">
-                            <span id="upcoming-counter">1 de 3 eventos publicados</span> · Role para os lados ou clique nas setas laterais
+                            <span id="upcoming-counter">Carregando eventos...</span>
                         </p>
                     </div>
                     <div class="flex items-center gap-xs" aria-hidden="true">
@@ -347,7 +289,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
                         <span class="material-symbols-outlined text-[24px]" aria-hidden="true">chevron_right</span>
                     </button>
 
-                    <div id="upcoming-track" class="flex overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar">
+                    <div id="upcoming-track" class="grid grid-cols-1 md:grid-cols-2 gap-lg">
                         <!-- Evento 1 -->
                         <article class="relative w-full shrink-0 snap-center min-h-[400px] flex items-center justify-center px-[96px] py-2xl">
                             <img src="https://lh3.googleusercontent.com/aida/ALJJyrAFvR7weuaKwu6kE3BIosO1ZNgSQ9MQs6vBizDwPjxVwBnvsl84iN5WY4qXo_5ArJo1SJW-GD4SccCPKSELJ6dNnGjWobuf75f0doC80I03uVmN9pobbA6fA48DXYMwZDmsaCSHbuK1KjZjFkhAsZs2AjyatXkmrFST3IjZuRvnuStgj40ITO6uxRSyLMAiDw3oqzbZxJBa-D-Oz4aWqjEIHwFqu4aX2NFSdyDEoD3spoMU2xWdzUd5BOOJ" alt="Auditório iluminado durante conferência de tecnologia" class="absolute inset-0 w-full h-full object-cover">
@@ -467,43 +409,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
         <footer class="bg-dark-surface-container-lowest border-t border-dark-outline-variant mt-2xl">
             <div class="max-w-[1280px] mx-auto px-lg py-lg flex items-center justify-between text-body-sm text-dark-on-surface-variant">
                 <span data-design-text-token="body-sm">Event Master · Plataforma de gestão e descoberta de eventos</span>
-                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">API: /api/eventos · /api/categoriasevento · /api/locaisevento</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">API: /api/eventos · /api/lotesingresso/evento/{id}</span>
             </div>
         </footer>
 
     </div>
 
-    <script>(function () {
-      var track = document.getElementById('upcoming-track');
-      var counter = document.getElementById('upcoming-counter');
-      var total = 3;
-      function updateDots(idx) {
-        for (var i = 0; i < total; i++) {
-          var dot = document.getElementById('d-dot-' + i);
-          if (dot) {
-            dot.className = i === idx
-              ? 'h-2 w-7 rounded-full bg-dark-primary transition-all duration-state-change'
-              : 'h-2 w-2.5 rounded-full bg-white/30 transition-all duration-state-change';
-          }
-        }
-      }
-      window.scrollDesktopUpcoming = function (dir) {
-        if (!track) return;
-        var step = track.clientWidth;
-        var current = Math.round(track.scrollLeft / step);
-        var next = (current + dir + total) % total;
-        track.scrollTo({ left: next * step, behavior: 'smooth' });
-      };
-      if (track && counter) {
-        track.addEventListener('scroll', function () {
-          var step = track.clientWidth || 1;
-          var idx = Math.min(total - 1, Math.max(0, Math.round(track.scrollLeft / step)));
-          counter.textContent = (idx + 1) + ' de ' + total + ' eventos publicados';
-          updateDots(idx);
-        });
-      }
-    })();</script>
     <script src="/js/app.js"></script>
+    <script src="/js/catalogo.js"></script>
 
 </body>
 </html>

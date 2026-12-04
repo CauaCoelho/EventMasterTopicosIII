@@ -1,4 +1,6 @@
 (function () {
+  var certificatesByEvent = new Map();
+
   function node(tag, className, text) {
     var element = document.createElement(tag);
     if (className) element.className = className;
@@ -42,6 +44,7 @@
         var footer = node('footer', 'flex items-center gap-sm pt-md border-t border-dark-outline-variant');
         var qrButton = node('button', 'inline-flex items-center gap-xs px-md py-sm min-h-[40px] rounded-full bg-dark-primary-container text-white border border-dark-primary/50 font-label text-label-md shadow-lg shadow-black/45', 'Baixar QR code');
         qrButton.type = 'button';
+        qrButton.disabled = ticket.checkInRealizado || ticket.status !== 1;
         qrButton.addEventListener('click', async function () {
           qrButton.disabled = true;
           try {
@@ -59,6 +62,36 @@
           }
         });
         footer.appendChild(qrButton);
+        if (ticket.checkInRealizado) {
+          var certificate = certificatesByEvent.get(ticket.eventoId);
+          if (certificate) {
+            var certificateLink = node('a', 'inline-flex items-center gap-xs px-md py-sm min-h-[40px] rounded-full border border-dark-outline-variant text-dark-on-surface font-label text-label-md', 'Ver certificado');
+            certificateLink.href = '#certificados';
+            certificateLink.addEventListener('click', function () {
+              if (typeof window.switchPartTab === 'function') window.switchPartTab('certificados');
+            });
+            footer.appendChild(certificateLink);
+          } else {
+            var certificateButton = node('button', 'inline-flex items-center gap-xs px-md py-sm min-h-[40px] rounded-full border border-dark-outline-variant text-dark-on-surface font-label text-label-md', 'Emitir certificado');
+            certificateButton.type = 'button';
+            certificateButton.addEventListener('click', async function () {
+              certificateButton.disabled = true;
+              try {
+                await window.EventMaster.apiFetch('/api/certificados', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ eventoId: ticket.eventoId })
+                });
+                await loadCertificates();
+                await loadTickets();
+              } catch (error) {
+                window.alert(error.message || 'Não foi possível emitir o certificado.');
+                certificateButton.disabled = false;
+              }
+            });
+            footer.appendChild(certificateButton);
+          }
+        }
         card.append(details, footer);
         container.appendChild(card);
       });
@@ -74,15 +107,22 @@
     try {
       var response = await window.EventMaster.apiFetch('/api/certificados/meus');
       var certificates = await response.json();
+      certificatesByEvent = new Map(certificates.map(function (certificate) { return [certificate.eventoId, certificate]; }));
       count.querySelector('[data-count]').textContent = certificates.length;
       if (!certificates.length) return state(container, 'Você ainda não possui certificados.');
 
       container.replaceChildren();
       certificates.forEach(function (certificate) {
         var card = node('article', 'rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-lg flex flex-col gap-sm');
-        card.appendChild(node('span', 'px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-md w-fit', formatDate(certificate.dataEmissao)));
-        card.appendChild(node('h2', 'font-headline text-title-lg text-dark-on-surface', certificate.titulo || certificate.nomeEvento));
-        card.appendChild(node('p', 'font-mono text-mono-sm text-dark-on-surface-variant', 'Código: ' + certificate.codigoValidacao));
+        card.appendChild(node('span', 'px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-md w-fit', 'Emitido em ' + formatDate(certificate.dataEmissao)));
+        card.appendChild(node('h2', 'font-headline text-title-lg text-dark-on-surface', certificate.titulo));
+        card.appendChild(node('p', 'font-body text-body-md text-dark-on-surface-variant', certificate.nomeEvento + ' · Participante: ' + certificate.nomeParticipante));
+        card.appendChild(node('p', 'font-mono text-mono-sm text-dark-on-surface-variant', 'Código de validação: ' + certificate.codigoValidacao));
+        var validationLink = node('a', 'text-dark-primary underline font-label text-label-md', 'Validar certificado');
+        validationLink.href = '/api/certificados/validar/' + encodeURIComponent(certificate.codigoValidacao);
+        validationLink.target = '_blank';
+        validationLink.rel = 'noopener';
+        card.appendChild(validationLink);
         container.appendChild(card);
       });
     } catch (error) {
@@ -91,7 +131,6 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    loadTickets();
-    loadCertificates();
+    loadCertificates().then(loadTickets);
   });
 })();

@@ -170,9 +170,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
                         <a href="/participante" aria-current="page" class="px-md py-sm rounded-full bg-dark-surface-container-high text-dark-primary font-label text-label-lg shadow-md shadow-black/30">
                             <span data-design-text-token="label-lg">Meus ingressos</span>
                         </a>
-                        <a href="/organizador" class="px-md py-sm rounded-full text-dark-on-surface-variant hover:bg-dark-surface-container font-label text-label-lg">
-                            <span data-design-text-token="label-lg">Organizador</span>
-                        </a>
                     </nav>
                 </div>
 
@@ -218,64 +215,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
             </div>
 
             <!-- Painel 1: Ingressos -->
-            <section id="p-panel-ingressos" class="grid grid-cols-2 gap-lg items-stretch">
-                <!-- COMPONENT: card-action -->
-                <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant shadow-xl shadow-black/35 p-lg flex flex-col justify-between gap-md">
-                    <div class="flex flex-col gap-sm">
-                        <div class="flex items-center justify-between">
-                            <span class="px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-md">Inscrição confirmada</span>
-                            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums">#AGV-8492</span>
-                        </div>
-                        <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Simpósio AgroTech Cerrado 2026</h2>
-                        <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">14 mar 2026 · 08h30 · Campo Grande, MS</p>
-                    </div>
-                    <footer class="flex flex-wrap items-center gap-sm pt-md border-t border-dark-outline-variant">
-                        <button type="button" class="inline-flex items-center gap-xs px-md py-sm min-h-[40px] rounded-full bg-dark-primary-container text-white border border-dark-primary/50 font-label text-label-md shadow-lg shadow-black/45 hover:-translate-y-0.5 transition-transform duration-state-change">
-                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">qr_code_2</span>
-                            <span data-design-text-token="label-md">Abrir ingresso QR</span>
-                        </button>
-                        <a href="/eventos/agrotech-2026" class="inline-flex items-center px-md py-sm min-h-[40px] rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-label text-label-md shadow-md shadow-black/35 hover:-translate-y-0.5 transition-transform duration-state-change">
-                            <span data-design-text-token="label-md">Ver programação</span>
-                        </a>
-                    </footer>
-                </article>
-
-                <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant shadow-xl shadow-black/35 p-lg flex flex-col justify-between gap-md">
-                    <div class="flex flex-col gap-sm">
-                        <div class="flex items-center justify-between">
-                            <span class="px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-md">Check-in liberado</span>
-                            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums">#AGV-7310</span>
-                        </div>
-                        <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Jornada de Psicologia Clínica</h2>
-                        <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">22 abr 2026 · 14h00 · São Paulo, SP</p>
-                    </div>
-                    <footer class="flex flex-wrap items-center gap-sm pt-md border-t border-dark-outline-variant">
-                        <button type="button" class="inline-flex items-center gap-xs px-md py-sm min-h-[40px] rounded-full bg-dark-primary-container text-white border border-dark-primary/50 font-label text-label-md shadow-lg shadow-black/45 hover:-translate-y-0.5 transition-transform duration-state-change">
-                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">qr_code_2</span>
-                            <span data-design-text-token="label-md">Abrir ingresso QR</span>
-                        </button>
-                        <button type="button" class="inline-flex items-center px-md py-sm min-h-[40px] rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-label text-label-md shadow-md shadow-black/35 hover:-translate-y-0.5 transition-transform duration-state-change">
-                            <span data-design-text-token="label-md">Cancelar inscrição</span>
-                        </button>
-                    </footer>
-                </article>
+            <section id="p-panel-ingressos" class="grid grid-cols-1 md:grid-cols-2 gap-lg items-stretch" aria-live="polite">
+                <p class="text-body-md text-dark-on-surface-variant">Carregando seus ingressos...</p>
             </section>
 
             <!-- Painel 2: Certificados -->
-            <section id="p-panel-certificados" class="hidden grid-cols-2 gap-lg">
-                <article class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-lg flex flex-col justify-between gap-md">
-                    <div class="flex flex-col gap-xs">
-                        <span data-design-text-token="label-md" class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-md w-fit">Emitido · 12h complementares</span>
-                        <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Summit Dev Sul 2025</h2>
-                        <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">Código de validação: CERT-2025-9941</p>
-                    </div>
-                    <footer class="flex items-center gap-sm pt-md border-t border-dark-outline-variant">
-                        <button type="button" class="inline-flex items-center gap-xs px-md py-sm min-h-[40px] rounded-full bg-dark-primary-container text-white border border-dark-primary/50 font-label text-label-md shadow-lg shadow-black/45">
-                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">workspace_premium</span>
-                            <span data-design-text-token="label-md">Visualizar certificado</span>
-                        </button>
-                    </footer>
-                </article>
+            <section id="p-panel-certificados" class="hidden grid-cols-1 md:grid-cols-2 gap-lg" aria-live="polite">
+                <p class="text-body-md text-dark-on-surface-variant">Carregando seus certificados...</p>
             </section>
         </main>
     </div>
