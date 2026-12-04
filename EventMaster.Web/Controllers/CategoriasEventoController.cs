@@ -149,14 +149,15 @@ namespace EventMaster.Web.Controllers
                 .AnyAsync(e => e.CategoriaEventoId == id);
 
             if (possuiEventos)
-                return BadRequest(new
+                return Conflict(new
                 {
                     mensagem = "Não é possível excluir uma categoria que possui eventos cadastrados."
                 });
 
             _context.CategoriasEvento.Remove(categoria);
 
-            await _context.SaveChangesAsync();
+            try { await _context.SaveChangesAsync(); }
+            catch (DbUpdateException) { return Conflict(new { mensagem = "Registro vinculado ou alterado por outra operação." }); }
 
             return NoContent();
         }

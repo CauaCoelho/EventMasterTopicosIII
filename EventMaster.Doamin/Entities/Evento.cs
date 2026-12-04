@@ -123,6 +123,13 @@ namespace EventMaster.Domain.Entities
             Status = StatusEvento.Publicado;
         }
 
+        public void Cancelar()
+        {
+            if (Status != StatusEvento.Publicado || DataInicio <= DateTime.Now)
+                throw new InvalidOperationException("Somente eventos publicados que ainda não começaram podem ser cancelados.");
+            Status = StatusEvento.Cancelado;
+        }
+
         private static void Validar(
             string nome,
             DateTime dataInicio,

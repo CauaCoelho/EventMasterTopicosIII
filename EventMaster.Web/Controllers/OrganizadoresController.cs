@@ -1,5 +1,4 @@
-﻿
-using EventMaster.Data.Context;
+﻿using EventMaster.Data.Context;
 using EventMaster.Domain.Entities;
 using EventMaster.Web.DTOs.Organizador;
 using Microsoft.AspNetCore.Mvc;
@@ -152,15 +151,16 @@ namespace EventMaster.Web.Controllers
             bool possuiEventos = await _context.Eventos
                 .AnyAsync(e => e.OrganizadorId == id);
 
-            if (possuiEventos)
-                return BadRequest(new
+            if (possuiEventos || await _context.Usuarios.AnyAsync(u => u.OrganizadorId == id))
+                return Conflict(new
                 {
-                    mensagem = "Não é possível excluir um organizador que possui eventos cadastrados."
+                    mensagem = "Não é possível excluir um organizador com eventos ou conta de usuário vinculada."
                 });
 
             _context.Organizadores.Remove(organizador);
 
-            await _context.SaveChangesAsync();
+            try { await _context.SaveChangesAsync(); }
+            catch (DbUpdateException) { return Conflict(new { mensagem = "Registro vinculado ou alterado por outra operação." }); }
 
             return NoContent();
         }

@@ -350,6 +350,26 @@ public class LotesIngressoController : ControllerBase
         }
     }
 
+    [Authorize(Roles = "Administrador,Organizador")]
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> Excluir(int id)
+    {
+        await using var transacao = await _context.Database.BeginTransactionAsync(IsolationLevel.Serializable);
+        var lote = await _context.LotesIngresso.Include(l => l.Evento).FirstOrDefaultAsync(l => l.Id == id);
+        if (lote == null) return NotFound(new { mensagem = "Lote não encontrado." });
+        if (!await _usuarioAtual.PodeGerenciarEventoAsync(lote.EventoId)) return Forbid();
+        if (lote.QuantidadeVendida > 0 || await _context.Inscricoes.AnyAsync(i => i.LoteIngressoId == id))
+            return Conflict(new { mensagem = "Lote com inscrições não pode ser excluído. Utilize desativar." });
+        try
+        {
+            _context.LotesIngresso.Remove(lote);
+            await _context.SaveChangesAsync();
+            await transacao.CommitAsync();
+            return NoContent();
+        }
+        catch (DbUpdateException) { return Conflict(new { mensagem = "Lote vinculado ou alterado por outra operação." }); }
+    }
+
     private async Task<int> QuantidadeReservadaAsync(
         int eventoId,
         int? ignorarLoteId = null)

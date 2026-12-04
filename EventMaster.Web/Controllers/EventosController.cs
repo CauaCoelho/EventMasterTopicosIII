@@ -1,5 +1,4 @@
-﻿
-using System.Data;
+﻿using System.Data;
 using EventMaster.Data.Context;
 using EventMaster.Domain.Entities;
 using EventMaster.Domain.Enums;
@@ -388,88 +387,59 @@ namespace EventMaster.Web.Controllers
             if (!await _usuarioAtual.PodeGerenciarEventoAsync(id))
                 return Forbid();
 
-            var podeExcluirPorData =
-                usuario.Perfil == PerfilUsuario.Administrador &&
-                (evento.DataInicio > DateTime.Now ||
-                 evento.DataFim <= DateTime.Now);
-
-            if (evento.Status != StatusEvento.Rascunho &&
-                !podeExcluirPorData)
-            {
-                return Conflict(new
-                {
-                    mensagem =
-                        "Somente rascunhos podem ser excluídos por organizadores. " +
-                        "Um administrador pode excluir eventos que ainda não começaram ou já terminaram."
-                });
-            }
-
-            var possuiInscricoes = await _context.Inscricoes
-                .AnyAsync(i => i.EventoId == id);
-
-            if (possuiInscricoes && !podeExcluirPorData)
-            {
-                return Conflict(new
-                {
-                    mensagem =
-                        "O evento possui inscrições vinculadas. " +
-                        "Somente um administrador pode excluir eventos antes do início ou após o término com inscrições."
-                });
-            }
-
+            if (evento.Status == StatusEvento.Publicado && evento.DataInicio <= DateTime.Now && evento.DataFim > DateTime.Now)
+                return Conflict(new { mensagem = "Não é possível excluir um evento em andamento." });
+            if (await _context.Inscricoes.AnyAsync(i => i.EventoId == id) ||
+                await _context.AvaliacoesEvento.AnyAsync(a => a.EventoId == id) ||
+                await _context.FavoritosEvento.AnyAsync(f => f.EventoId == id) ||
+                await _context.LotesIngresso.AnyAsync(l => l.EventoId == id && l.QuantidadeVendida > 0))
+                return Conflict(new { mensagem = "Evento com histórico vinculado. Preserve o registro ou cancele o evento futuro." });
             try
             {
-                await _context.Certificados
-                    .Where(c => c.CheckIn.Ingresso.Inscricao.EventoId == id)
-                    .ExecuteDeleteAsync();
-
-                await _context.CheckIns
-                    .Where(c => c.Ingresso.Inscricao.EventoId == id)
-                    .ExecuteDeleteAsync();
-
-                await _context.Ingressos
-                    .Where(i => i.Inscricao.EventoId == id)
-                    .ExecuteDeleteAsync();
-
-                await _context.Pagamentos
-                    .Where(p => p.Inscricao.EventoId == id)
-                    .ExecuteDeleteAsync();
-
-                await _context.Inscricoes
-                    .Where(i => i.EventoId == id)
-                    .ExecuteDeleteAsync();
-
-                await _context.AvaliacoesEvento
-                    .Where(a => a.EventoId == id)
-                    .ExecuteDeleteAsync();
-
-                await _context.FavoritosEvento
-                    .Where(f => f.EventoId == id)
-                    .ExecuteDeleteAsync();
-
-                await _context.EventoPalestrantes
-                    .Where(ep => ep.EventoId == id)
-                    .ExecuteDeleteAsync();
-
-                await _context.LotesIngresso
-                    .Where(l => l.EventoId == id)
-                    .ExecuteDeleteAsync();
-
+                // Apenas configurações sem histórico de participação são removidas.
+                await _context.EventoPalestrantes.Where(ep => ep.EventoId == id).ExecuteDeleteAsync();
+                await _context.LotesIngresso.Where(l => l.EventoId == id).ExecuteDeleteAsync();
                 _context.Eventos.Remove(evento);
                 await _context.SaveChangesAsync();
                 await transacao.CommitAsync();
-
                 return NoContent();
             }
             catch (DbUpdateException)
             {
-                return Conflict(new
-                {
-                    mensagem =
-                        "Não foi possível excluir o evento. " +
-                        "Verifique os registros vinculados."
-                });
+                return Conflict(new { mensagem = "Não foi possível excluir: existem vínculos ou alterações concorrentes." });
             }
+        }
+
+        [Authorize(Roles = "Organizador,Administrador")]
+        [HttpPatch("{id:int}/cancelar")]
+        public async Task<IActionResult> Cancelar(int id)
+        {
+            await using var transacao = await _context.Database.BeginTransactionAsync(IsolationLevel.Serializable);
+            var evento = await _context.Eventos.FirstOrDefaultAsync(e => e.Id == id);
+            if (evento == null) return NotFound(new { mensagem = "Evento não encontrado." });
+            if (!await _usuarioAtual.PodeGerenciarEventoAsync(id)) return Forbid();
+            if (await _context.CheckIns.AnyAsync(c => c.Ingresso.Inscricao.EventoId == id) ||
+                await _context.Ingressos.AnyAsync(i => i.Inscricao.EventoId == id && i.Status == StatusIngresso.Utilizado))
+                return Conflict(new { mensagem = "Evento com presença registrada não pode ser cancelado." });
+            if (await _context.Pagamentos.AnyAsync(p => p.Inscricao.EventoId == id && (p.Status == StatusPagamento.Aprovado || p.Status == StatusPagamento.Pendente)))
+                return Conflict(new { mensagem = "Resolva os pagamentos pendentes ou aprovados antes de cancelar." });
+            try
+            {
+                evento.Cancelar();
+                var inscricoes = await _context.Inscricoes.Include(i => i.Ingresso).Where(i => i.EventoId == id).ToListAsync();
+                foreach (var inscricao in inscricoes)
+                {
+                    if (inscricao.Status != StatusInscricao.Cancelada) inscricao.Cancelar();
+                    if (inscricao.Ingresso != null && inscricao.Ingresso.Status != StatusIngresso.Cancelado) inscricao.Ingresso.Cancelar();
+                }
+                var lotes = await _context.LotesIngresso.Where(l => l.EventoId == id).ToListAsync();
+                foreach (var lote in lotes) lote.Desativar();
+                await _context.SaveChangesAsync();
+                await transacao.CommitAsync();
+                return Ok(MapearResposta(evento));
+            }
+            catch (InvalidOperationException ex) { return Conflict(new { mensagem = ex.Message }); }
+            catch (DbUpdateException) { return Conflict(new { mensagem = "Não foi possível cancelar o evento." }); }
         }
 
         private static EventoResponseDTO MapearResposta(Evento evento)
