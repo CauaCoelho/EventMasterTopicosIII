@@ -4,7 +4,16 @@
   var categories = new Map();
   var locations = new Map();
   var searchInput = document.getElementById('event-search');
-  var featured = document.getElementById('featured-event');
+  var categoryFilter = document.getElementById('event-category-filter');
+  var cityFilter = document.getElementById('event-city-filter');
+  var sort = document.getElementById('event-sort');
+  var pagination = document.getElementById('catalog-pagination');
+  var prev = document.getElementById('catalog-prev');
+  var next = document.getElementById('catalog-next');
+  var page = 1, pageSize = 6;
+  function normalize(value) { return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR'); }
+  function city(location) { return location ? [location.cidade, location.estado].filter(Boolean).join(' - ') : ''; }
+  function options(select, values) { values.forEach(function (value) { var option = node('option', '', value[1]); option.value = value[0]; select.appendChild(option); }); }
   var list = document.getElementById('upcoming-track');
   var count = document.getElementById('upcoming-counter');
   var status = document.getElementById('catalog-status');
@@ -44,41 +53,34 @@
 
   function render() {
     if (!loaded) return;
-    var query = (searchInput.value || '').trim().toLocaleLowerCase('pt-BR');
-    var upcomingSection = list.closest('section');
-    var carousel = list.parentElement;
-    featured.classList.remove('hidden');
-    upcomingSection.classList.remove('hidden');
-    carousel.querySelectorAll('button').forEach(function (button) { button.remove(); });
-    var dots = upcomingSection.querySelector('[aria-hidden="true"]');
-    if (dots) dots.remove();
-    list.className = 'grid grid-cols-1 md:grid-cols-2 gap-lg';
+    var query = normalize(searchInput.value.trim());
     var filtered = events.filter(function (event) {
       var location = locations.get(event.localEventoId);
       var category = categories.get(event.categoriaEventoId);
-      var searchable = [event.nome, event.descricao, category && category.nome, location && location.nome, location && location.cidade, location && location.estado].filter(Boolean).join(' ');
-      return !query || searchable.toLocaleLowerCase('pt-BR').includes(query);
+      var searchable = [event.nome, event.descricao, category && category.nome, location && location.nome, city(location)].filter(Boolean).join(' ');
+      return (!query || normalize(searchable).includes(query)) &&
+        (!categoryFilter.value || String(event.categoriaEventoId) === categoryFilter.value) &&
+        (!cityFilter.value || city(location) === cityFilter.value);
     });
-    count.textContent = filtered.length + ' evento(s) publicado(s)';
-    featured.replaceChildren();
+    filtered.sort(function(a,b) {
+      if (sort.value === 'name') return a.nome.localeCompare(b.nome, 'pt-BR') || a.id-b.id;
+      return (sort.value === 'latest' ? -1 : 1) * (new Date(a.dataInicio)-new Date(b.dataInicio)) || a.id-b.id;
+    });
+    var pages = Math.max(1, Math.ceil(filtered.length / pageSize));
+    page = Math.max(1, Math.min(page, pages));
+    var start = (page-1)*pageSize;
     list.replaceChildren();
-
-    if (!filtered.length) {
-      featured.appendChild(node('p', 'p-lg text-body-md text-dark-on-surface-variant', events.length ? 'Nenhum evento corresponde à busca.' : 'Não há eventos publicados no momento.'));
-      return;
-    }
-
-    featured.appendChild(renderEvent(filtered[0], true));
-    filtered.slice(1).forEach(function (event) {
-      list.appendChild(renderEvent(event, false));
-    });
-    if (filtered.length === 1) {
-      list.appendChild(node('p', 'text-body-md text-dark-on-surface-variant', 'Não há outros eventos publicados.'));
-    }
+    count.textContent = filtered.length ? 'Mostrando ' + (start+1) + '–' + Math.min(start+pageSize, filtered.length) + ' de ' + filtered.length + ' eventos' : '0 eventos encontrados';
+    filtered.slice(start,start+pageSize).forEach(function(event) { list.appendChild(renderEvent(event,false)); });
+    if (!filtered.length) list.appendChild(node('p','text-dark-on-surface-variant',events.length ? 'Nenhum evento corresponde aos filtros.' : 'Não há eventos publicados no momento.'));
+    pagination.hidden = pages <= 1;
+    pagination.style.display = pages <= 1 ? 'none' : '';
+    prev.disabled = page === 1; next.disabled = page === pages;
+    document.getElementById('catalog-page').textContent = 'Página ' + page + ' de ' + pages;
   }
+  function resetPage() { page = 1; render(); }
 
   async function loadEvents() {
-    featured.replaceChildren();
     list.replaceChildren();
     status.textContent = 'Carregando eventos publicados...';
     try {
@@ -96,21 +98,27 @@
       }
       var results = await Promise.all(responses.map(function (response) { return response.json(); }));
       events = results[0];
-      if (!Array.isArray(events) || !Array.isArray(results[1]) || !Array.isArray(results[2])) throw new Error('A API retornou dados de catálogo inválidos.');
+      if (!Array.isArray(events) || !Array.isArray(results[1]) || !Array.isArray(results[2])) throw new Error('Não foi possível carregar o catálogo.');
       categories = new Map(results[1].map(function (item) { return [item.id, item]; }));
       locations = new Map(results[2].map(function (item) { return [item.id, item]; }));
+      options(categoryFilter, Array.from(categories.values()).sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR')).map(x=>[String(x.id),x.nome]));
+      options(cityFilter, Array.from(new Set(events.map(x=>city(locations.get(x.localEventoId))).filter(Boolean))).sort((a,b)=>a.localeCompare(b,'pt-BR')).map(x=>[x,x]));
       loaded = true;
       status.textContent = '';
       render();
     } catch (error) {
       status.textContent = error.message || 'Não foi possível carregar os eventos.';
-      featured.replaceChildren();
-      list.replaceChildren();
+        list.replaceChildren();
       count.textContent = 'Catálogo indisponível';
     }
   }
 
-  searchInput.addEventListener('input', render);
-  document.getElementById('filter-events').addEventListener('click', render);
+  searchInput.addEventListener('input', resetPage);
+  [categoryFilter,cityFilter,sort].forEach(x=>x.addEventListener('change',resetPage));
+  document.getElementById('catalog-filters').addEventListener('submit',function(e){e.preventDefault();resetPage();});
+  document.getElementById('clear-filters').addEventListener('click',function(){document.getElementById('catalog-filters').reset();resetPage();});
+  prev.addEventListener('click',function(){page--;render();});
+  next.addEventListener('click',function(){page++;render();});
+  pagination.style.display = 'none';
   loadEvents();
 })();
