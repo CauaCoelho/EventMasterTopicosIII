@@ -1,0 +1,76 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Certificado | EventMaster</title>
+    <style>
+        body {
+            font: 16px system-ui,sans-serif;
+            background: #edf1f5;
+            color: #172b40;
+            margin: 0;
+            padding: 24px
+        }
+
+        main {
+            max-width: 950px;
+            margin: auto
+        }
+
+        article {
+            background: white;
+            border: 6px double #284e70;
+            padding: clamp(20px,6vw,70px);
+            text-align: center
+        }
+
+        h1 {
+            font: bold clamp(26px,5vw,44px) Georgia,serif
+        }
+
+        h2 {
+            font-size: clamp(22px,4vw,36px)
+        }
+
+        p {
+            line-height: 1.6
+        }
+
+        small {
+            overflow-wrap: anywhere
+        }
+
+        button {
+            padding: 12px 20px;
+            margin: 16px 0;
+            cursor: pointer
+        }
+
+        @media print {
+            @page {
+                size: A4 landscape;
+                margin: 12mm
+            }
+
+            body {
+                background: white;
+                padding: 0
+            }
+
+            button, #status {
+                display: none
+            }
+
+            article {
+                break-inside: avoid;
+                padding: 35px
+            }
+        }
+    </style>
+</head>
+<body>
+    <main><p id="status" role="status">Validando certificado...</p><article id="certificate" hidden><p>EVENTMASTER • CERTIFICADO DE PARTICIPAÇÃO</p><h1 id="title"></h1><p>Certificamos que</p><h2 id="person"></h2><p>participou do evento</p><h2 id="event"></h2><p id="issued"></p><hr><p><small id="code"></small></p><p><a id="validation">Consultar autenticidade</a></p></article><button id="print" hidden>Imprimir / salvar como PDF</button></main>
+    <script src="/js/certificado-impressao.js"></script>
+</body>
+</html>

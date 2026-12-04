@@ -77,15 +77,17 @@
             var title = document.getElementById('meus-eventos-title');
             var eventSelect = document.getElementById('checkin-event');
             title.textContent = 'Meus eventos (' + events.length + ')';
+            var previousEvent = eventSelect.value;
             eventSelect.replaceChildren(new Option(events.length ? 'Selecione um evento' : 'Nenhum evento disponível', ''));
             events.forEach(function (item) { eventSelect.appendChild(new Option(item.nome, item.id)); });
             if (events.length) {
-                eventSelect.value = String(events[0].id);
+                eventSelect.value = events.some(x => String(x.id) === previousEvent) ? previousEvent : String(events[0].id);
                 await loadRegistrations(eventSelect.value);
             } else {
-                state(container, 'Ainda não há eventos associados à sua conta.');
+                await loadRegistrations('');
             }
             container.replaceChildren();
+            if (!events.length) state(container, 'Ainda não há eventos associados à sua conta.');
             if (events.length) events.forEach(function (item) {
                 var card = node('article', 'rounded-lg bg-dark-surface-container-low border border-dark-outline-variant shadow-xl shadow-black/30 p-lg flex flex-col gap-md');
                 var details = node('div', 'flex flex-col gap-xs');
@@ -279,7 +281,7 @@
                 var card = node('article', 'rounded-md bg-dark-surface-container-high border border-dark-outline-variant p-md flex flex-col gap-xs');
                 card.appendChild(node('span', 'font-label text-label-md text-dark-on-surface', registration.nomeParticipante));
                 card.appendChild(node('span', 'font-body text-body-sm text-dark-on-surface-variant', registration.nomeLote + ' · Ingresso ' + (ticket ? '#' + ticket.id : 'não emitido')));
-                card.appendChild(node('span', 'font-body text-body-sm ' + (ticket && ticket.checkInRealizado ? 'text-success' : 'text-dark-on-surface-variant'), ticket && ticket.checkInRealizado ? 'Check-in realizado' : 'Aguardando check-in'));
+                card.appendChild(node('span', 'font-body text-body-sm ' + (ticket && ticket.checkInRealizado ? 'text-success' : 'text-dark-on-surface-variant'), registration.status === 2 ? 'Inscrição cancelada' : ticket && ticket.checkInRealizado ? 'Check-in realizado' : 'Aguardando check-in'));
                 container.appendChild(card);
             });
         } catch (error) {

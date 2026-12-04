@@ -35,13 +35,13 @@
             tickets.forEach(function (ticket) {
                 var card = node('article', 'rounded-lg bg-dark-surface-container-low border border-dark-outline-variant shadow-xl shadow-black/35 p-lg flex flex-col justify-between gap-md');
                 var details = node('div', 'flex flex-col gap-sm');
-                var ticketStatus = ticket.checkInRealizado ? 'Check-in realizado' : ticket.status === 1 ? 'Válido' : ticket.status === 2 ? 'Utilizado' : 'Cancelado';
+                var ticketStatus = ticket.checkInRealizado ? 'Check-in realizado' : ticket.status === 1 ? (new Date(ticket.dataFimEvento) < new Date() ? 'Evento finalizado — ingresso não utilizado' : 'Válido') : ticket.status === 2 ? 'Utilizado' : 'Cancelado';
                 details.appendChild(node('span', 'px-md py-xs rounded-full bg-info-container text-on-info-container font-label text-label-md', ticketStatus));
                 details.appendChild(node('h2', 'font-headline text-title-lg text-dark-on-surface', ticket.nomeEvento));
                 details.appendChild(node('p', 'font-body text-body-md text-dark-on-surface-variant', formatDate(ticket.dataInicioEvento)));
                 details.appendChild(node('p', 'font-mono text-mono-sm text-dark-on-surface-variant', 'Ingresso #' + ticket.id));
 
-                if (ticket.codigo && ticket.status === 1 && !ticket.checkInRealizado) {
+                if (ticket.codigo && ticket.status === 1 && !ticket.checkInRealizado && new Date(ticket.dataFimEvento) >= new Date()) {
                     details.appendChild(node('p', 'font-label text-label-md', 'Código do ingresso'));
                     var code = node('p', 'font-mono text-mono-sm break-all select-all', ticket.codigo);
                     details.appendChild(code);
@@ -60,7 +60,7 @@
                 var footer = node('footer', 'flex flex-wrap items-center gap-sm pt-md border-t border-dark-outline-variant');
                 var qrButton = node('button', 'inline-flex items-center gap-xs px-md py-sm min-h-[40px] rounded-full bg-dark-primary-container text-white border border-dark-primary/50 font-label text-label-md shadow-lg shadow-black/45', 'Baixar QR code');
                 qrButton.type = 'button';
-                qrButton.disabled = ticket.checkInRealizado || ticket.status !== 1;
+                qrButton.disabled = ticket.checkInRealizado || ticket.status !== 1 || new Date(ticket.dataFimEvento) < new Date();
                 qrButton.addEventListener('click', async function () {
                     qrButton.disabled = true;
                     try {
@@ -74,7 +74,7 @@
                     } catch (error) {
                         window.alert(error.message);
                     } finally {
-                        qrButton.disabled = ticket.checkInRealizado || ticket.status !== 1;
+                        qrButton.disabled = ticket.checkInRealizado || ticket.status !== 1 || new Date(ticket.dataFimEvento) < new Date();
                     }
                 });
                 footer.appendChild(qrButton);
@@ -139,6 +139,9 @@
                 validationLink.target = '_blank';
                 validationLink.rel = 'noopener';
                 card.appendChild(validationLink);
+                var printLink = node('a', 'text-dark-primary underline font-label text-label-md', 'Imprimir / salvar PDF');
+                printLink.href = '/certificado.html?codigo=' + encodeURIComponent(certificate.codigoValidacao);
+                printLink.target = '_blank'; printLink.rel = 'noopener'; card.appendChild(printLink);
                 container.appendChild(card);
             });
         } catch (error) {

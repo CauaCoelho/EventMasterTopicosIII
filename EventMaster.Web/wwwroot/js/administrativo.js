@@ -141,6 +141,10 @@
                     var cancel = node('button', 'mr-sm px-md py-xs rounded-full border border-dark-outline', 'Cancelar');
                     cancel.onclick = async function () { if (!confirm('Cancelar evento preservando o histórico?')) return; try { await window.EventMaster.apiFetch('/api/eventos/' + item.id + '/cancelar', { method: 'PATCH' }); await loadEvents(); } catch (e) { alert(e.message); } }; actions.appendChild(cancel);
                 }
+                if (item.status === 2 && new Date(item.dataFim) <= new Date()) {
+                    var finish = node('button', 'mr-sm px-md py-xs rounded-full border border-dark-outline', 'Encerrar');
+                    finish.onclick = async function () { if (!confirm('Encerrar evento e preservar histórico?')) return; try { await window.EventMaster.apiFetch('/api/eventos/' + item.id + '/encerrar', { method: 'PATCH' }); await loadEvents(); } catch (e) { alert(e.message); } }; actions.appendChild(finish);
+                }
                 if (item.status === 1) {
                     var edit = node('button', 'mr-sm mb-xs px-md py-xs rounded-full border border-dark-outline text-sm', 'Editar');
                     edit.type = 'button';
