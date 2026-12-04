@@ -79,7 +79,7 @@
             details.appendChild(node('span', 'font-label text-label-md text-dark-on-surface', lot.nome + ' · ' + money(lot.preco)));
             details.appendChild(node('span', 'font-body text-body-sm text-dark-on-surface-variant', lot.quantidadeRestante + ' ingresso(s) restante(s) · vendas até ' + formatDate(lot.dataFim)));
             if (Number(lot.preco) !== 0) {
-                details.appendChild(node('span', 'font-body text-body-sm text-dark-on-surface-variant', 'A API aceita inscrições somente em lotes gratuitos; pagamento não está disponível.'));
+                details.appendChild(node('span', 'font-body text-body-sm text-dark-on-surface-variant', 'Inscrições pagas não estão disponíveis no momento.'));
             }
             item.append(radio, details);
             lotList.appendChild(item);
@@ -88,7 +88,7 @@
         var registerButton = document.getElementById('register-event');
         registerButton.disabled = !selectable.some(function (lot) { return Number(lot.preco) === 0; });
         if (registerButton.disabled) {
-            lotList.appendChild(node('p', 'text-body-sm text-dark-on-surface-variant', 'Não há lote gratuito disponível para inscrição pela API atual.'));
+            lotList.appendChild(node('p', 'text-body-sm text-dark-on-surface-variant', 'Não há ingressos disponíveis para inscrição no momento.'));
         }
     }
 
@@ -106,7 +106,7 @@
             document.getElementById('event-category').textContent = 'Categoria: ' + values[0].nome;
             document.getElementById('event-place').textContent = location.nome + ' · ' + location.logradouro + ', ' + location.numero + ' · ' + location.bairro + ', ' + location.cidade + ' - ' + location.estado;
         } catch (error) {
-            document.getElementById('event-category').textContent = 'Categoria/local indisponível: ' + (error.message || 'falha na API');
+            document.getElementById('event-category').textContent = 'Categoria/local indisponível: ' + (error.message || 'não foi possível carregar os dados');
             document.getElementById('event-place').textContent = '';
         }
 

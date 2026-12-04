@@ -51,3 +51,23 @@ configurados no EventMasterDbContext.
 O diagrama representa os relacionamentos conceituais.
 As propriedades, tipos e restrições completas estão
 nas entidades e nas migrations versionadas.
+
+## Chaves principais e estrangeiras
+
+Todas as entidades têm PK `Id`. FKs conforme o modelo:
+
+| Entidade | FKs |
+|---|---|
+| Usuario | ParticipanteId (opcional), OrganizadorId (opcional) |
+| Evento | OrganizadorId, LocalEventoId, CategoriaEventoId |
+| EventoPalestrante | EventoId, PalestranteId |
+| LoteIngresso | EventoId |
+| Inscricao | ParticipanteId, EventoId, LoteIngressoId |
+| Ingresso | InscricaoId |
+| CheckIn | IngressoId |
+| Certificado | CheckInId |
+| Pagamento | InscricaoId |
+| AvaliacaoEvento | ParticipanteId, EventoId |
+| FavoritoEvento | ParticipanteId, EventoId |
+| Notificacao | UsuarioId |
+| Organizador, Participante, CategoriaEvento, LocalEvento, Palestrante | Nenhuma |
