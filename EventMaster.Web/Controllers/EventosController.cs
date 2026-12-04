@@ -442,6 +442,27 @@ namespace EventMaster.Web.Controllers
             catch (DbUpdateException) { return Conflict(new { mensagem = "Não foi possível cancelar o evento." }); }
         }
 
+        [Authorize(Roles = "Organizador,Administrador")]
+        [HttpPatch("{id:int}/encerrar")]
+        public async Task<IActionResult> Encerrar(int id)
+        {
+            await using var transacao = await _context.Database.BeginTransactionAsync(IsolationLevel.Serializable);
+            var evento = await _context.Eventos.FirstOrDefaultAsync(e => e.Id == id);
+            if (evento == null) return NotFound(new { mensagem = "Evento não encontrado." });
+            if (!await _usuarioAtual.PodeGerenciarEventoAsync(id)) return Forbid();
+            try
+            {
+                evento.Encerrar();
+                var lotes = await _context.LotesIngresso.Where(l => l.EventoId == id).ToListAsync();
+                foreach (var lote in lotes) lote.Desativar();
+                await _context.SaveChangesAsync();
+                await transacao.CommitAsync();
+                return Ok(MapearResposta(evento));
+            }
+            catch (InvalidOperationException ex) { return Conflict(new { mensagem = ex.Message }); }
+            catch (DbUpdateException) { return Conflict(new { mensagem = "Não foi possível encerrar o evento." }); }
+        }
+
         private static EventoResponseDTO MapearResposta(Evento evento)
         {
             return new EventoResponseDTO

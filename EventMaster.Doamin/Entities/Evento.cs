@@ -130,6 +130,13 @@ namespace EventMaster.Domain.Entities
             Status = StatusEvento.Cancelado;
         }
 
+        public void Encerrar()
+        {
+            if (Status != StatusEvento.Publicado || DataFim > DateTime.Now)
+                throw new InvalidOperationException("Somente eventos publicados cujo período terminou podem ser encerrados.");
+            Status = StatusEvento.Encerrado;
+        }
+
         private static void Validar(
             string nome,
             DateTime dataInicio,
